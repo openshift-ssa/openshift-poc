@@ -1,6 +1,6 @@
-# OpenShift 5 documentation
+# OpenShift POC Documentation
 
-Red Hat–branded documentation site for OpenShift 5, built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material).
+Red Hat–branded site supporting OpenShift 5 proofs of concept (POCs), built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material).
 
 ## Local development
 
@@ -13,24 +13,30 @@ pip install -r requirements.txt
 mkdocs serve --livereload
 ```
 
-Open http://localhost:8000.
+Open http://localhost:8000/openshift-poc/.
 
 ## Layout
 
-| Path                                  | Contents                                  |
-| :---                                  | :---                                      |
-| `mkdocs.yaml`                         | Site configuration and navigation         |
-| `docs/index.md`                       | Home page                                 |
-| `docs/prerequisites/`                 | Prerequisites section                     |
-| `docs/installation/`                  | Installation section                      |
-| `docs/configuration/`                 | Configuration section                     |
-| `docs/operations/`                    | Operations section                        |
-| `docs/workloads/`                     | Workloads section                         |
-| `docs/assets/stylesheets/extra.css`   | Red Hat brand colors and typography       |
-| `docs/assets/images/`                 | Logo and favicon                          |
-| `.github/workflows/ci.yaml`           | Deploys to GitHub Pages on push to `main` |
+| Path                                | Contents                                   |
+| :---                                | :---                                       |
+| `mkdocs.yaml`                       | Site configuration and navigation          |
+| `AGENTS.md`                         | Project rules for people and AI assistants |
+| `CLAUDE.md`                         | Points Claude Code at `AGENTS.md`          |
+| `docs/index.md`                     | Home page                                  |
+| `docs/prerequisites/`               | Prerequisites section                      |
+| `docs/installation/`                | Installation section                       |
+| `docs/configuration/`               | Configuration section                      |
+| `docs/operations/`                  | Operations section                         |
+| `docs/workloads/`                   | Workloads section                          |
+| `docs/assets/stylesheets/extra.css` | Red Hat brand colors and typography        |
+| `docs/assets/images/`               | Logo and favicon                           |
+| `.github/workflows/ci.yaml`         | Deploys to GitHub Pages on push to `main`  |
 
 To add a page, create a Markdown file in the matching section folder and add it under that section in `nav` in `mkdocs.yaml`.
+
+## Project rules
+
+Writing, branding, and site conventions are in [`AGENTS.md`](AGENTS.md). It applies to everyone, whichever editor or AI assistant they use.
 
 ## Deployment
 

@@ -102,3 +102,14 @@
 .md-footer-meta {
   display: none;
 }
+
+/* Compact tables so short spec tables fit without wrapping or scrolling */
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.6em 0.9em;
+  min-width: 0;
+}
+
+.md-typeset table:not([class]) th {
+  white-space: nowrap;
+}

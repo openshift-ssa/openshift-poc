@@ -1,4 +1,4 @@
-site_name: OpenShift 5 documentation
+site_name: OpenShift POC Documentation
 site_url: https://openshift-ssa.github.io/openshift-poc/
 site_description: Prerequisites, installation, configuration, operations, and workloads for Red Hat OpenShift 5.
 
@@ -66,6 +66,7 @@ markdown_extensions:
       anchor_linenums: true
       line_spans: __span
       pygments_lang_class: true
+  - pymdownx.caret
   - pymdownx.inlinehilite
   - pymdownx.superfences:
       custom_fences:
@@ -84,6 +85,8 @@ nav:
   - Home: index.md
   - Prerequisites:
       - prerequisites/index.md
+      - Hardware: prerequisites/hardware.md
+      - Installation host: prerequisites/installation-host.md
   - Installation:
       - installation/index.md
   - Configuration:

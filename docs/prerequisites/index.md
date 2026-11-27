@@ -2,6 +2,7 @@
 
 Requirements to meet before you install OpenShift 5, including infrastructure, networking, DNS, and access.
 
-!!! note "In progress"
-
-    This section is being written.
+| Page                                      | Covers                                                      |
+| :---                                      | :---                                                        |
+| [Hardware](hardware.md)                   | Node counts, CPU, memory, disks, NICs, and storage capacity |
+| [Installation host](installation-host.md) | Host requirements and how to install the required tools     |
