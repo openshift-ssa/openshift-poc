@@ -113,3 +113,9 @@
 .md-typeset table:not([class]) th {
   white-space: nowrap;
 }
+
+/* Task list checks use Red Hat red as an accent */
+.md-typeset .task-list-indicator::before,
+.md-typeset [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--rh-red-50);
+}

@@ -68,6 +68,9 @@ Everything on this site uses Red Hat branding, following the [Red Hat brand stan
 
 - This is a site to support POCs, not full documentation. Aim for moderate detail, about 5 on a 1–10 verbosity scale: a short intro sentence or two, tables, bullets with a sentence of context where it helps the reader decide or act, and the commands needed. No long explanations or background theory.
 - Give each "More information" link a short description of what the reader will find there.
+- Write direct instructions to the reader ("Create these records", "Open these ports"). Do not refer to "the customer" or other third parties.
 - Do not repeat the official Red Hat documentation. Link to it under a "More information" heading at the end of the page.
 - Lead each page with what the reader needs, then commands, then links.
+- Prerequisites pages cover only what to gather, decide, or request. Put install procedures and configuration examples, such as `agent-config.yaml` snippets, in the Installation section.
+- Keep pages short: put rarely needed detail in collapsed admonitions (`???`) and group parallel topics in content tabs.
 - Tables: align the pipes in the raw file, use exactly three dashes in separator cells, and always include an alignment colon (`:---`, `:---:`, or `---:`).
