@@ -1,0 +1,104 @@
+/*
+ * Red Hat branding for Material for MkDocs.
+ * Colors and type follow https://www.redhat.com/en/about/brand/standards
+ * Red is used as a pop (accent, header rule), not as a full-bleed fill.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&display=swap");
+
+:root {
+  /* Red Hat core palette */
+  --rh-red-40: #f56e6e;
+  --rh-red-50: #ee0000;
+  --rh-red-60: #a60000;
+  --rh-gray-10: #f2f2f2;
+  --rh-gray-80: #292929;
+  --rh-gray-90: #1f1f1f;
+  --rh-gray-95: #151515;
+
+  /* Information palette */
+  --rh-interaction-blue-50: #0066cc;
+  --rh-interaction-blue-30: #92c5f9;
+  --rh-danger-orange-50: #f0561d;
+  --rh-success-green-50: #63993d;
+  --rh-purple-50: #5e40be;
+  --rh-teal-50: #37a3a3;
+}
+
+/* Light scheme */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--rh-gray-95);
+  --md-primary-fg-color--light: var(--rh-gray-80);
+  --md-primary-fg-color--dark: #000000;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: var(--rh-red-50);
+  --md-typeset-a-color: var(--rh-interaction-blue-50);
+}
+
+/* Dark scheme */
+[data-md-color-scheme="slate"] {
+  --md-hue: 0;
+  --md-default-bg-color: var(--rh-gray-95);
+  --md-primary-fg-color: #000000;
+  --md-primary-fg-color--light: var(--rh-gray-90);
+  --md-primary-fg-color--dark: #000000;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: var(--rh-red-40);
+  --md-typeset-a-color: var(--rh-interaction-blue-30);
+}
+
+/* Header: dark bar with a Red Hat red rule beneath it */
+.md-header {
+  border-bottom: 3px solid var(--rh-red-50);
+}
+
+.md-header__topic:first-child,
+.md-tabs__link {
+  font-family: "Red Hat Display", var(--md-text-font, sans-serif);
+}
+
+/* Headlines in Red Hat Display */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-family: "Red Hat Display", var(--md-text-font, sans-serif);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+}
+
+/* Underlined links per brand standards */
+.md-typeset a {
+  text-decoration: underline;
+}
+
+.md-typeset a.headerlink,
+.md-typeset .md-button {
+  text-decoration: none;
+}
+
+/* Brand red is not an error color: render danger-type admonitions in danger orange */
+.md-typeset .admonition:is(.danger, .error, .failure, .bug),
+.md-typeset details:is(.danger, .error, .failure, .bug) {
+  border-color: var(--rh-danger-orange-50);
+}
+
+.md-typeset :is(.danger, .error, .failure, .bug) > :is(.admonition-title, summary) {
+  background-color: rgb(240 86 29 / 10%);
+}
+
+.md-typeset :is(.danger, .error, .failure, .bug) > :is(.admonition-title, summary)::before {
+  background-color: var(--rh-danger-orange-50);
+}
+
+/* No copyright / generator footer bar */
+.md-footer-meta {
+  display: none;
+}
