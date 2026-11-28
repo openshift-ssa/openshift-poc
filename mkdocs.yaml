@@ -85,9 +85,10 @@ nav:
   - Home: index.md
   - Prerequisites:
       - prerequisites/index.md
-      - Hardware: prerequisites/hardware.md
       - Installation host: prerequisites/installation-host.md
+      - Hardware: prerequisites/hardware.md
       - Networking: prerequisites/networking.md
+      - Storage: prerequisites/storage.md
   - Installation:
       - installation/index.md
   - Configuration:

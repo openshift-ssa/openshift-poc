@@ -35,6 +35,7 @@ ip -br link                                            # NIC names, state, and M
 lsblk -d -o NAME,SIZE,ROTA,TRAN,MODEL,SERIAL,WWN       # Disks, type, serial numbers, and WWNs
 ls -l /dev/disk/by-path/ /dev/disk/by-id/              # Stable disk names
 /usr/lib64/ld-linux-x86-64.so.2 --help | grep x86-64-v # CPU instruction set levels
+cat /sys/class/fc_host/host*/port_name                 # Fibre Channel HBA WWPNs, if the node has FC HBAs
 ```
 
 RHEL 10 requires x86-64-v3 CPUs, while OpenShift 5.0 needs only x86-64-v2. If a node does not boot the RHEL 10 ISO, use a RHEL 9 ISO instead.

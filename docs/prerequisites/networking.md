@@ -121,6 +121,7 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
         | :--- | :---     | :---                               |
         | 3260 | TCP      | iSCSI                              |
         | 4420 | TCP      | NVMe over TCP                      |
+        | 8009 | TCP      | NVMe over TCP discovery            |
         | 2049 | TCP/UDP  | NFS                                |
         | 111  | TCP/UDP  | NFS rpcbind, if the array needs it |
 
