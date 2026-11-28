@@ -46,6 +46,8 @@ Before committing, run `mkdocs build --strict` and fix every warning.
 - The config file is `mkdocs.yaml`, never `mkdocs.yml`.
 - Record every Python dependency in `requirements.txt`. Do not install packages ad hoc.
 - Put images, stylesheets, and JavaScript under `docs/assets/`. Everything else under `docs/` is content.
+- Downloadable files, such as Word worksheets, are static files stored next to the page that links to them. Do not generate them with scripts.
+- Every mention of the prerequisites worksheet links to the Word file, `docs/prerequisites/prerequisites.docx`.
 - When you add a page, add it to `nav` in `mkdocs.yaml` under its section.
 - Prefer Markdown extensions and Material features (admonitions, content tabs, details, code annotations, Mermaid diagrams, grid cards) over custom HTML, CSS, or JavaScript.
 - Keep `README.md` up to date when setup, layout, or deployment changes.

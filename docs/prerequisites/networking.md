@@ -2,12 +2,7 @@
 
 The cluster needs one routable machine network for all six nodes, two virtual IP addresses (VIPs), DNS records, NTP, and outbound internet access. Request DNS and firewall changes early; they often take the longest to get approved.
 
-- [ ] Fill in the [cluster network plan](#cluster-network-planning) and the node table
-- [ ] Make the [network decisions](#decisions)
-- [ ] Request [DNS records, firewall rules, and internet access](#requests-for-other-teams)
-- [ ] Run the [verification checks](#verify)
-
-## Cluster Network Planning
+## Cluster network planning
 
 Fill in these tables before the install. The example values are used throughout this page.
 
@@ -39,35 +34,21 @@ OpenShift also uses internal pod (`10.128.0.0/14`, host prefix `/23`) and servic
 
 ## Decisions
 
-| Decision        | POC recommendation                                     | Alternative                                                                                    |
-| :---            | :---                                                   | :---                                                                                           |
-| Switch ports    | Access ports, untagged                                 | Trunk ports: record the VLAN ID; nodes need static network configuration with a VLAN interface |
-| NICs            | Single NIC, or one bond with `802.3ad` (LACP)          | `active-backup` bond if the switch has no LACP port channel                                    |
-| API and ingress | VIPs managed by OpenShift (cluster-managed networking) | External layer 4 load balancer (user-managed networking)                                       |
-| Outbound access | Direct internet access                                 | HTTP proxy, or a mirror registry for disconnected installs                                     |
+| Decision        | POC recommendation                            | Alternative                                                                                    |
+| :---            | :---                                          | :---                                                                                           |
+| Switch ports    | Access ports, untagged                        | Trunk ports: record the VLAN ID; nodes need static network configuration with a VLAN interface |
+| NICs            | Single NIC, or one bond with `802.3ad` (LACP) | `active-backup` bond if the switch has no LACP port channel                                    |
+| Outbound access | Direct internet access                        | HTTP proxy, or a mirror registry for disconnected installs                                     |
 
 With VIPs, all control plane nodes and both VIPs must be in the same subnet and layer 2 broadcast domain, because the VIPs fail over between nodes. Every node port must carry the machine network VLAN. VIPs are **cluster-managed networking** in the Assisted Installer and the **`baremetal` platform** in the Agent-based Installer.
-
-??? info "External load balancer"
-
-    Use **user-managed networking** in the Assisted Installer or the **`none` platform** in the Agent-based Installer. This is also required if nodes span multiple subnets. The load balancer must be layer 4 (TCP) and in place before the install:
-
-    | Front-end port | Back-end pool       | Health check    |
-    | :---           | :---                | :---            |
-    | 6443           | Control plane nodes | HTTPS `/readyz` |
-    | 22623          | Control plane nodes | TCP             |
-    | 443            | Worker nodes        | TCP             |
-    | 80             | Worker nodes        | TCP             |
-
-    Point the `api` and `api-int` records at the load balancer for ports 6443 and 22623, and the `*.apps` record at it for ports 443 and 80.
 
 ??? warning "MTU and storage"
 
     If a storage array or storage VLAN uses jumbo frames (MTU 9000), the node interface that carries storage traffic must also use MTU 9000 end to end. Either run storage on the same bond at MTU 1500 without jumbo frames on the array, or give storage a dedicated interface or VLAN at MTU 9000.
 
-??? info "Production: multiple bonds and VLANs"
+??? info "Multiple bonds and VLANs"
 
-    Production clusters with OpenShift Virtualization usually separate traffic across two bonds, with the machine network on its own VLAN. It is not needed for a POC. The VLANs on `bond1` are configured after the install.
+    Clusters with OpenShift Virtualization can separate traffic across multiple bonds, with the machine network on its own VLAN. It is not needed for a POC. The VLANs on `bond1` can be configured after the install.
 
     | Bond    | Purpose                    | Mode      | MTU  | Switch port     |
     | :---    | :---                       | :---      | ---: | :---            |
@@ -86,14 +67,14 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
 
     Create these records before you install. In each name, replace `<cluster>` with the cluster name and `<domain>` with the base domain.
 
-    | Record                       | Type       | Points to      | Example                                          |
-    | :---                         | :---       | :---           | :---                                             |
-    | `api.<cluster>.<domain>`     | A and PTR  | API VIP        | `api.poc.example.com`                            |
-    | `api-int.<cluster>.<domain>` | A and PTR  | API VIP        | `api-int.poc.example.com`                        |
-    | `*.apps.<cluster>.<domain>`  | Wildcard A | Ingress VIP    | `*.apps.poc.example.com`                         |
-    | `<node>.<cluster>.<domain>`  | A and PTR  | Each node's IP | `cp0.poc.example.com`, `worker0.poc.example.com` |
+    | Record                       | Type       | Points to      | Example                                                  |
+    | :---                         | :---       | :---           | :---                                                     |
+    | `api.<cluster>.<domain>`     | A and PTR  | API VIP        | `api.poc.ocp.example.com`                                |
+    | `api-int.<cluster>.<domain>` | A and PTR  | API VIP        | `api-int.poc.ocp.example.com`                            |
+    | `*.apps.<cluster>.<domain>`  | Wildcard A | Ingress VIP    | `*.apps.poc.ocp.example.com`                             |
+    | `<node>.<cluster>.<domain>`  | A and PTR  | Each node's IP | `cp0.poc.ocp.example.com`, `worker0.poc.ocp.example.com` |
 
-    - Do not create a wildcard for the whole cluster domain, such as `*.poc.example.com`. The installation does not proceed if one exists.
+    - Do not create a wildcard for the whole cluster domain, such as `*.poc.ocp.example.com`. The installation does not proceed if one exists.
     - PTR records let nodes get their host names from DNS. Without a PTR record or a DHCP-provided host name, the Assisted Installer names each node after its MAC address.
     - The Assisted Installer can finish a cluster-managed networking install before external DNS exists, but you still need the records to reach the cluster. Create them up front.
 
@@ -207,9 +188,9 @@ Run these from the installation host, or another machine on the machine network,
 
 ```shell
 # DNS: each name returns the expected VIP, and the PTR lookup returns the node name
-dig +short api.poc.example.com
-dig +short api-int.poc.example.com
-dig +short test.apps.poc.example.com
+dig +short api.poc.ocp.example.com
+dig +short api-int.poc.ocp.example.com
+dig +short test.apps.poc.ocp.example.com
 dig +short -x 10.1.0.11
 
 # Internet access: each host prints an HTTP status code, not 000
@@ -224,7 +205,7 @@ openssl s_client -connect quay.io:443 </dev/null 2>/dev/null | openssl x509 -noo
 ## More information
 
 - [Assisted Installer: networking requirements](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/prerequisites) — ports, DNS records, and example BIND zone files for Assisted Installer clusters.
-- [Agent-based Installer: preparing to install](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer) — rendezvous host ports, `none` platform DNS records, and load balancer requirements.
+- [Agent-based Installer: preparing to install](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer) — rendezvous host ports, static network configuration, and supported platforms.
 - [CIDR range definitions](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking_overview/cidr-range-definitions) — default and reserved internal network ranges and how they must not overlap.
 - [Configuring your firewall](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installation_configuration/configuring-firewall) — the full list of URLs the cluster needs for installation, updates, and Telemetry.
 - [Configuring the cluster-wide proxy](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/configuring_network_settings/enable-cluster-wide-proxy) — proxy settings, `noProxy` behavior, and trust bundles.

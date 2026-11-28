@@ -1,6 +1,8 @@
 # Hardware
 
-The values below are example values for a typical POC. Always size workers up for the targeted POC workloads.
+## Cluster node sizing
+
+The values below are example values for a typical POC. Always size workers up for the targeted POC workloads. The larger, the better.
 
 | Role          | Count | CPU^1^ | RAM   | Install Disk^2^ | Secondary Disk^3^ | NIC^4^     |
 | :---          | ---:  | ---:   | ---:  | ---:            | ---:              | :---       |
@@ -18,7 +20,24 @@ The values below are example values for a typical POC. Always size workers up fo
 
 !!! question "Do I need an installation host?"
 
-    No, as long as the computer you are working from can install the tools listed in [Installation Host](installation-host.md) without opening tickets (oc, openshift-install, nmstatectl, git, podman, and related utilities). Optional day-2 tools such as helm, kustomize, or istioctl are only needed for specific workloads. We highly recommend a centralized installation host so work does not stop if a laptop is unavailable.
+    No, as long as the computer you are working from can install the tools listed in [Installation Host](installation-host.md) without opening tickets (oc, openshift-install, nmstatectl, git, podman, and related utilities). Optional day-2 tools such as helm, kustomize, or istioctl are only needed for specific workloads. **We highly recommend a centralized installation host running a RHEL 10 Workstation so work does not stop if a laptop is unavailable.**
+
+## Gather hardware details
+
+To fill in the [prerequisites worksheet](prerequisites.docx) before the install, boot each node from a RHEL 10 ISO to read its actual NIC names, MAC addresses, and disk identifiers. Download the RHEL 10 boot ISO from the [Red Hat Customer Portal](https://access.redhat.com/downloads/content/rhel), attach it through the node's BMC virtual media, and select **Troubleshooting** > **Rescue a Red Hat Enterprise Linux system** > **Skip to shell**. Nothing is written to the node's disks.
+
+!!! warning "Unique naming for hardware"
+
+    With exactly identical servers, checking one node of each role is usually enough, but **MAC addresses and disk serial numbers can be unique to every node**. Do not guess or assume thinking it will save time.
+
+```shell
+ip -br link                                            # NIC names, state, and MAC addresses
+lsblk -d -o NAME,SIZE,ROTA,TRAN,MODEL,SERIAL,WWN       # Disks, type, serial numbers, and WWNs
+ls -l /dev/disk/by-path/ /dev/disk/by-id/              # Stable disk names
+/usr/lib64/ld-linux-x86-64.so.2 --help | grep x86-64-v # CPU instruction set levels
+```
+
+RHEL 10 requires x86-64-v3 CPUs, while OpenShift 5.0 needs only x86-64-v2. If a node does not boot the RHEL 10 ISO, use a RHEL 9 ISO instead.
 
 ## More information
 
@@ -29,3 +48,4 @@ The values below are example values for a typical POC. Always size workers up fo
 - [ODF: local storage device requirements](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html/deploying_openshift_data_foundation_using_bare_metal_infrastructure/preparing-to-deploy-odf-baremetal_rhodf) — node and raw block device requirements for ODF on local disks.
 - [Portworx Enterprise: system requirements](https://docs.portworx.com/portworx-enterprise/platform/prerequisites) — per-node CPU, memory, drive, and network requirements for PX-StoreV1 and PX-StoreV2.
 - [Control plane node sizing](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/scalability_and_performance/recommended-performance-and-scalability-practices) — how control plane CPU and memory scale with node and object counts.
+- [RHEL 10: recover a system with rescue mode](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/install-using_rescue_mode) — how to boot the installer's rescue mode and skip to a shell.

@@ -1,17 +1,17 @@
 # Installation host
 
-The installation host is the machine the POC team works from: it stores the install files, holds the ISO image the nodes boot from, and runs `oc` against the cluster after installation. We recommend a dedicated, shared Red Hat Enterprise Linux (RHEL) host so the POC team does not depend on any one laptop.
+The installation host is the machine the POC team works from: it stores the install files, holds the ISO image the nodes boot from, and runs `oc` against the cluster after installation. We recommend a dedicated, shared Red Hat Enterprise Linux (RHEL) 10 Workstation host so the POC team does not depend on any one laptop.
 
 The software you need depends on the install method. The **Assisted Installer** runs in the Red Hat Hybrid Cloud Console, so the host only needs a browser and a few tools to work with the finished cluster. The **Agent-based Installer** runs entirely on the host, so it also needs `openshift-install` and `nmstatectl` to build the boot ISO.
 
 ## Host requirements
 
-| Item             | Recommendation                                                                                   |
-| :---             | :---                                                                                             |
-| Operating system | RHEL 9 or RHEL 10 (recommended). macOS and Windows work for the Assisted Installer; see below.   |
-| CPU and memory   | 4 vCPU, 8 GB RAM                                                                                 |
-| Disk             | 100 GB free, for tools, install directories, and ISO images                                      |
-| Network access   | The cluster machine network, the node BMCs if you boot ISOs over virtual media, and the internet |
+| Item             | Recommendation                                                                                             |
+| :---             | :---                                                                                                       |
+| Operating system | RHEL 10 Workstation (recommended) or RHEL 9. macOS and Windows work for the Assisted Installer; see below. |
+| CPU and memory   | 4 vCPU, 8 GB RAM                                                                                           |
+| Disk             | 100 GB free, for tools, install directories, and ISO images                                                |
+| Network access   | The cluster machine network, the node BMCs if you boot ISOs over virtual media, and the internet           |
 
 ## Software by install method
 

@@ -34,6 +34,10 @@ Open http://localhost:8000/openshift-poc/.
 
 To add a page, create a Markdown file in the matching section folder and add it under that section in `nav` in `mkdocs.yaml`.
 
+## Worksheets
+
+`docs/prerequisites/prerequisites.docx` is a static Word file that covers every page in the Prerequisites section. When you change a prerequisites page, edit the worksheet in Word to match.
+
 ## Project rules
 
 Writing, branding, and site conventions are in [`AGENTS.md`](AGENTS.md). It applies to everyone, whichever editor or AI assistant they use.
