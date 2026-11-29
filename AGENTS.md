@@ -75,5 +75,7 @@ Everything on this site uses Red Hat branding, following the [Red Hat brand stan
 - Do not repeat the official Red Hat documentation. Link to it under a "More information" heading at the end of the page.
 - Lead each page with what the reader needs, then commands, then links.
 - Prerequisites pages cover only what to gather, decide, or request. Put install procedures and configuration examples, such as `agent-config.yaml` snippets, in the Installation section.
+- Install Operators after the cluster is installed, never during the install (for example, do not select Operators or bundles in the Assisted Installer).
+- Install Operators through the web console (**Ecosystem** > **Software Catalog**), including creating the Operator's instance. Do not give CLI steps for Operator installs. Use `oc` for verification and for configuration after the install.
 - Keep pages short: put rarely needed detail in collapsed admonitions (`???`) and group parallel topics in content tabs.
 - Tables: align the pipes in the raw file, use exactly three dashes in separator cells, and always include an alignment colon (`:---`, `:---:`, or `---:`).

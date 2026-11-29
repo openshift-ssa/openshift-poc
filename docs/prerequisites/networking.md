@@ -82,18 +82,19 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
 
     Open these ports for traffic that crosses a firewall:
 
-    | Port  | Protocol | From                     | To              | Purpose                                    |
-    | :---  | :---     | :---                     | :---            | :---                                       |
-    | 6443  | TCP      | Users, installation host | API VIP         | Kubernetes API and `oc`                    |
-    | 443   | TCP      | Users                    | Ingress VIP     | Web console and application routes (HTTPS) |
-    | 80    | TCP      | Users                    | Ingress VIP     | Application routes (HTTP)                  |
-    | 22623 | TCP      | Nodes                    | API VIP         | Machine Config Server (TLS)                |
-    | 22624 | TCP      | Nodes                    | API VIP         | Machine Config Server (non-TLS)            |
-    | 8090  | TCP      | All nodes                | Rendezvous host | Agent-based Installer only, during install |
-    | 123   | UDP      | Nodes                    | NTP servers     | Time synchronization                       |
-    | 53    | TCP/UDP  | Nodes                    | DNS servers     | Name resolution                            |
-    | 443   | TCP      | Installation host        | Node BMCs       | Redfish virtual media for booting the ISO  |
-    | 623   | UDP      | Installation host        | Node BMCs       | IPMI power control, if used                |
+    | Port     | Protocol | From                     | To              | Purpose                                    |
+    | :---     | :---     | :---                     | :---            | :---                                       |
+    | 6443     | TCP      | Users, installation host | API VIP         | Kubernetes API and `oc`                    |
+    | 443      | TCP      | Users                    | Ingress VIP     | Web console and application routes (HTTPS) |
+    | 80       | TCP      | Users                    | Ingress VIP     | Application routes (HTTP)                  |
+    | 22623    | TCP      | Nodes                    | API VIP         | Machine Config Server (TLS)                |
+    | 22624    | TCP      | Nodes                    | API VIP         | Machine Config Server (non-TLS)            |
+    | 8090     | TCP      | All nodes                | Rendezvous host | Agent-based Installer only, during install |
+    | 123      | UDP      | Nodes                    | NTP servers     | Time synchronization                       |
+    | 53       | TCP/UDP  | Nodes                    | DNS servers     | Name resolution                            |
+    | 443      | TCP      | Installation host        | Node BMCs       | Redfish virtual media for booting the ISO  |
+    | 623      | UDP      | Installation host        | Node BMCs       | IPMI power control, if used                |
+    | 623, 443 | UDP, TCP | All nodes                | Node BMCs       | Fence Agents Remediation, if you use it    |
 
     Allow all traffic between the cluster nodes if you can.
 

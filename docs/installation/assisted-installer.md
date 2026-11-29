@@ -74,7 +74,7 @@ Click **Next** after all six nodes are entered.
 
 ## 3. Operators
 
-Leave Operators unselected.
+Leave Operators unselected. Install them after the cluster is up, as described in the [Configuration](../configuration/index.md) section.
 
 Click **Next**.
 
@@ -162,6 +162,5 @@ Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, configur
 - [Installing with the Assisted Installer web console](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/installing-with-ui) — every wizard step and option, including static networks, Operators, and custom manifests.
 - [Booting hosts with the discovery image](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/assembly_booting-hosts-with-the-discovery-image) — booting from a USB drive, Redfish virtual media, or iPXE.
 - [Preinstallation validations](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/assembly_preinstallation-validations) — what each host and cluster validation checks, and which ones block the install.
-- [Customizing with Operators and bundles](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/customizing-with-bundles-and-operators) — requirements and dependencies for each Operator you can select during the install.
 - [Network configuration](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/assembly_network-configuration) — cluster-managed networking, VIPs, and NMState examples for static networks.
 - [Troubleshooting](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/assembly_troubleshooting) — discovery ISO problems, boot order, and partially successful installs.
