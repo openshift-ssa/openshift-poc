@@ -95,6 +95,7 @@ nav:
   - Installation:
       - installation/index.md
       - Assisted Installer: installation/assisted-installer.md
+      - Agent-based Installer: installation/agent-based-installer.md
   - Configuration:
       - configuration/index.md
   - Operations:
