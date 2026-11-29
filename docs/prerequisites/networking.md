@@ -28,7 +28,7 @@ Fill in these tables before the install. The example values are used throughout 
 | `worker1` | Worker        | `10.1.0.22` | `eno1` |                     |
 | `worker2` | Worker        | `10.1.0.23` | `eno1` |                     |
 
-Nodes can get their addresses from DHCP reservations or from static configuration in NMState format. With static addressing, both installers match each node's configuration to it by MAC address. Do not reuse node addresses for the VIPs, gateway, DNS servers, or installation host.
+Give every node a static IP address. Both installers apply each node's static network configuration by matching its MAC address. Do not reuse node addresses for the VIPs, gateway, DNS servers, or installation host.
 
 OpenShift also uses internal pod (`10.128.0.0/14`, host prefix `/23`) and service (`172.30.0.0/16`) networks. They are not routed outside the cluster, but they **must not overlap** with the machine network or any network the cluster needs to reach. Keep the defaults unless they overlap; you can change them only at install time.
 
@@ -75,7 +75,7 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
     | `<node>.<cluster>.<domain>`  | A and PTR  | Each node's IP | `cp0.poc.ocp.example.com`, `worker0.poc.ocp.example.com` |
 
     - Do not create a wildcard for the whole cluster domain, such as `*.poc.ocp.example.com`. The installation does not proceed if one exists.
-    - PTR records let nodes get their host names from DNS. Without a PTR record or a DHCP-provided host name, the Assisted Installer names each node after its MAC address.
+    - PTR records let nodes get their host names from DNS. Without a PTR record, the Assisted Installer names each node after its MAC address.
     - The Assisted Installer can finish a cluster-managed networking install before external DNS exists, but you still need the records to reach the cluster. Create them up front.
 
 === "Firewall"
