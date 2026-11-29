@@ -98,14 +98,15 @@ EOF
 
 `agent-config.yaml` holds the per-node settings: host name, role, install disk, and static network configuration in NMState format. Add one entry under `hosts` for each of the six nodes. The installer matches each entry to a node by MAC address.
 
-| Field             | Value                                                                                                                            |
-| :---              | :---                                                                                                                             |
-| `rendezvousIP`    | IP address of one control plane node, such as `cp0`. It must have the `master` role                                              |
-| `hostname`        | Node host name from the worksheet                                                                                                |
-| `role`            | `master` for control plane nodes, `worker` for workers                                                                           |
-| `interfaces`      | Each NIC the configuration uses: the name you refer to it by, and its MAC address                                                |
-| `rootDeviceHints` | The install disk, by `serialNumber` or by `deviceName` with a `/dev/disk/by-path/` link. WWN vendor extensions are not supported |
-| `networkConfig`   | The node's static IP address, DNS servers, and default route                                                                     |
+| Field                  | Value                                                                                                                            |
+| :---                   | :---                                                                                                                             |
+| `rendezvousIP`         | IP address of one control plane node, such as `cp0`. It must have the `master` role                                              |
+| `additionalNTPSources` | NTP servers from the worksheet, such as `10.1.0.3`. Nodes with static IP addresses do not get NTP servers from DHCP              |
+| `hostname`             | Node host name from the worksheet                                                                                                |
+| `role`                 | `master` for control plane nodes, `worker` for workers                                                                           |
+| `interfaces`           | Each NIC the configuration uses: the name you refer to it by, and its MAC address                                                |
+| `rootDeviceHints`      | The install disk, by `serialNumber` or by `deviceName` with a `/dev/disk/by-path/` link. WWN vendor extensions are not supported |
+| `networkConfig`        | The node's static IP address, DNS servers, and default route                                                                     |
 
 === "No bond"
 
@@ -115,6 +116,8 @@ EOF
     metadata:
       name: poc
     rendezvousIP: 10.1.0.11
+    additionalNTPSources:
+      - 10.1.0.3
     hosts:
       - hostname: cp0
         role: master
@@ -158,6 +161,8 @@ EOF
     metadata:
       name: poc
     rendezvousIP: 10.1.0.11
+    additionalNTPSources:
+      - 10.1.0.3
     hosts:
       - hostname: cp0
         role: master

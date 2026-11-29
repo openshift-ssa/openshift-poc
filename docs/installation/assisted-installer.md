@@ -102,6 +102,7 @@ When all six nodes are listed in the Host Inventory section:
 - **Host names:** check each name matches the worksheet. Without a PTR record, nodes are named after their MAC address; rename them from the host's options menu.
 - **Roles:** set each node to **Control plane node** or **Worker** instead of **Auto-assign**, so the roles match your plan.
 - **Run workloads on control plane nodes:** leave it off. With six nodes, workloads run on the workers.
+- **NTP sources:** with static IP addresses, nodes do not get NTP servers from DHCP. If a node shows an NTP synchronization failure, click its status, select **Add NTP sources**, and enter the NTP servers from the worksheet, such as `10.1.0.3`. They apply to every node.
 - **Status:** wait until every node shows **Ready**. Click a status to see which validation failed.
 
 ## 5. Storage
