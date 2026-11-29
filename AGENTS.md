@@ -50,6 +50,7 @@ Before committing, run `mkdocs build --strict` and fix every warning.
 - Every mention of the prerequisites worksheet links to the Word file, `docs/prerequisites/prerequisites.docx`.
 - When you add a page, add it to `nav` in `mkdocs.yaml` under its section.
 - Prefer Markdown extensions and Material features (admonitions, content tabs, details, code annotations, Mermaid diagrams, grid cards) over custom HTML, CSS, or JavaScript.
+- Links to other sites open in a new tab automatically through `docs/assets/javascripts/external-links.js`. Write them as plain Markdown links; do not add `target` attributes.
 - Keep `README.md` up to date when setup, layout, or deployment changes.
 - Pushing to `main` deploys the site via `.github/workflows/ci.yaml`.
 

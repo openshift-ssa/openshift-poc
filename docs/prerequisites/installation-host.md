@@ -24,6 +24,9 @@ The software you need depends on the install method. The **Assisted Installer** 
 | `git`               | Keeping install files and cluster configuration under version control        | Required           | Required              |
 | `podman`            | Running containers on the host, such as disk performance checks              | Required           | Required              |
 | `jq`                | Reading JSON output from `oc`, the installer, and the Assisted Installer API | Required           | Required              |
+| `ssh`, `ssh-keygen` | Creating the SSH key for the nodes and logging in to them as `core`          | Required           | Required              |
+
+OpenSSH (`ssh` and `ssh-keygen`) is included with macOS and Windows 10 and 11. On RHEL it comes from the `openssh-clients` package.
 
 ## Supported operating systems
 
@@ -48,7 +51,7 @@ Select your install method, then your operating system.
         1. Install the packages. The host must be registered with Red Hat Subscription Management.
 
             ```shell
-            sudo dnf install -y git podman jq
+            sudo dnf install -y git podman jq openssh-clients
             ```
 
         2. Download `oc`, verify the checksum, and extract it to `~/bin`, which is on the `PATH` by default on RHEL:
@@ -162,7 +165,7 @@ Select your install method, then your operating system.
     1. Install the packages, including `nmstatectl`. On RHEL, the host must be registered with Red Hat Subscription Management.
 
         ```shell
-        sudo dnf install -y git podman jq /usr/bin/nmstatectl
+        sudo dnf install -y git podman jq openssh-clients /usr/bin/nmstatectl
         ```
 
     2. Download `oc` and `openshift-install`, verify the checksums, and extract them to `~/bin`, which is on the `PATH` by default on RHEL and Fedora:

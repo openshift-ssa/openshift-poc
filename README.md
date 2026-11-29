@@ -29,6 +29,7 @@ Open http://localhost:8000/openshift-poc/.
 | `docs/operations/`                  | Operations section                         |
 | `docs/workloads/`                   | Workloads section                          |
 | `docs/assets/stylesheets/extra.css` | Red Hat brand colors and typography        |
+| `docs/assets/javascripts/`          | Opens links to other sites in a new tab    |
 | `docs/assets/images/`               | Logo and favicon                           |
 | `.github/workflows/ci.yaml`         | Deploys to GitHub Pages on push to `main`  |
 
