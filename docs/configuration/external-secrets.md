@@ -9,6 +9,7 @@ The External Secrets Operator for Red Hat OpenShift reads secrets from an extern
 - You have the secret store URL, a credential that can read secrets, and a test secret to sync, such as `poc/demo` with a `password` key in Vault.
 - The firewall lets the worker nodes reach the secret store, such as TCP 8200 or 443 to Vault.
 - The CA certificate of the secret store, if it uses a private CA.
+- These values are in the **Secret store** table of the [prerequisites worksheet](../prerequisites/prerequisites.docx).
 
 ## 1. Install the Operator
 
