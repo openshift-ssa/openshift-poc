@@ -112,6 +112,11 @@ nav:
         - Certificate Management: configuration/cert-manager.md
   - Operations:
       - operations/index.md
+      - Cluster update: operations/cluster-upgrade.md
+      - Add a worker node: operations/add-worker-node.md
   - Workloads:
       - workloads/index.md
+      - Deploy a web server: workloads/web-server.md
+      - Deploy a VM with a web server: workloads/vm-web-server.md
       - Microsegmentation: workloads/microsegmentation.md
+      - Pod autoscaling: workloads/autoscaling.md
