@@ -18,4 +18,5 @@ Post-installation configuration of an OpenShift 5 cluster.
 
 * [Identity Providers](identity.md): configure OAuth
 * [External Secrets Operator](external-secrets.md): sync secrets from an external secret store
+* [cert-manager](cert-manager.md): issue and renew trusted certificates for the web console, the API, and application routes
 
