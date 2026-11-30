@@ -17,4 +17,5 @@ Post-installation configuration of an OpenShift 5 cluster.
 ## Optional Configuration
 
 * [Identity Providers](identity.md): configure OAuth
+* [External Secrets Operator](external-secrets.md): sync secrets from an external secret store
 

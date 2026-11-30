@@ -108,6 +108,7 @@ nav:
         - Migration Toolkit for Virtualization: configuration/mtv.md
       - Optional Configuration:
         - Identity: configuration/identity.md
+        - External Secrets Operator: configuration/external-secrets.md
   - Operations:
       - operations/index.md
   - Workloads:

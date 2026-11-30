@@ -88,7 +88,7 @@ After the install, the cluster has no storage class for persistent volumes. Add 
 
     An external array is connected through the vendor's CSI driver, usually installed by a certified Operator, such as Dell Container Storage Modules, NetApp Trident, or Portworx. Steps and YAML differ by vendor, so follow the vendor's OpenShift guide for each step below.
 
-    1. **Prepare the nodes.** If the vendor guide needs multipathing, iSCSI, or NVMe/TCP services on the workers, apply its `MachineConfig`. The workers reboot one at a time. Some Operators do this for you.
+    1. **Prepare the nodes.** For Fibre Channel and iSCSI, configure [multipathing](#multipathing) on the workers. If the vendor guide needs other node services, such as NVMe/TCP, apply its `MachineConfig`. The workers reboot one at a time. Some Operators do this for you.
     2. **Install the Operator.** Go to **Ecosystem** > **Software Catalog**, search for the vendor name, pick the certified Operator, and click **Install**. Confirm that it is certified for OpenShift 5.0 in the [Red Hat Ecosystem Catalog](https://catalog.redhat.com/).
     3. **Create the driver instance.** On the Operator page, under **Provided APIs**, click **Create Instance** for the driver or cluster resource that the vendor guide names.
     4. **Connect the array.** Create the secret with the array API credentials and the backend resource, as the vendor guide describes.
@@ -167,16 +167,137 @@ oc delete project storage-test
 
 To test RWX, repeat with `accessModes: [ReadWriteMany]` and `storageClassName: ocs-storagecluster-cephfs`, or the vendor's file storage class.
 
+## Multipathing
+
+Fibre Channel and iSCSI arrays reach each worker over two or more paths, through separate HBAs or NICs and separate switches. `multipathd` on the node groups those paths into one device, so I/O continues if a path fails. Configure it on the workers before you install the vendor CSI driver, unless the vendor Operator does it for you.
+
+| Transport                                   | Multipathing                           | Configure                                               |
+| :---                                        | :---                                   | :---                                                    |
+| Fibre Channel                               | `multipathd` (device mapper multipath) | `multipath.conf` through a `MachineConfig`              |
+| iSCSI                                       | `multipathd` (device mapper multipath) | `multipath.conf` and `iscsid` through a `MachineConfig` |
+| NVMe/TCP and NVMe/FC                        | Native NVMe multipathing in the kernel | Nothing. Skip this section                              |
+| Vendor protocol, such as Dell PowerFlex SDC | Vendor kernel module                   | The vendor guide. Skip this section                     |
+
+### 1. Write multipath.conf
+
+Get the `devices` entry for your array from the vendor's OpenShift or RHEL host connectivity guide. Do not guess the tuning values; wrong values can hang I/O or fail over too early. This template claims only the array and ignores every other disk, including the boot disk:
+
+```text
+defaults {
+    user_friendly_names yes
+    find_multipaths no
+}
+
+blacklist {
+    device {
+        vendor  ".*"
+        product ".*"
+    }
+}
+
+blacklist_exceptions {
+    device {
+        vendor  "<vendor>"
+        product "<product>"
+    }
+}
+
+devices {
+    device {
+        vendor  "<vendor>"
+        product "<product>"
+        # path_grouping_policy, path_selector, prio, failback, no_path_retry,
+        # fast_io_fail_tmo, and dev_loss_tmo from the vendor guide
+    }
+}
+```
+
+| Section                | Purpose                                                                                                 |
+| :---                   | :---                                                                                                    |
+| `defaults`             | `find_multipaths no` makes `multipathd` claim only devices listed in `blacklist_exceptions`             |
+| `blacklist`            | Ignores every device by default, so local disks are never claimed                                       |
+| `blacklist_exceptions` | The SCSI vendor and product strings of the array, from the vendor guide                                 |
+| `devices`              | The vendor's tuning values for the array. With several arrays, add one entry per array to the same file |
+
+To read the vendor and product strings from a worker that already sees array LUNs:
+
+```shell
+oc debug node/worker0.poc.ocp.example.com -- chroot /host lsblk -S -o NAME,VENDOR,MODEL,TRAN
+```
+
+### 2. Apply it to the workers
+
+The `MachineConfig` writes `/etc/multipath.conf` and enables `multipathd`. For iSCSI, it also enables `iscsid`; remove that unit for Fibre Channel. Applying it reboots the workers one at a time.
+
+```shell
+oc apply -f - <<EOF
+apiVersion: machineconfiguration.openshift.io/v1
+kind: MachineConfig
+metadata:
+  name: 99-worker-multipath
+  labels:
+    machineconfiguration.openshift.io/role: worker
+spec:
+  config:
+    ignition:
+      version: 3.5.0
+    storage:
+      files:
+        - path: /etc/multipath.conf
+          mode: 0644
+          overwrite: true
+          contents:
+            source: data:text/plain;charset=utf-8;base64,$(base64 -w0 multipath.conf)
+    systemd:
+      units:
+        - name: multipathd.service
+          enabled: true
+        - name: iscsid.service
+          enabled: true
+EOF
+
+oc get mcp worker -w    # wait until UPDATED is True and UPDATING is False
+```
+
+Keep all arrays in one `multipath.conf` and one `MachineConfig`. A second `MachineConfig` that writes `/etc/multipath.conf` replaces the first. Add the same `MachineConfig` with the `master` role only if pods that use array volumes run on the control plane nodes.
+
+### 3. Verify
+
+After the CSI driver is installed and a volume from the array is attached to a pod on the worker:
+
+```shell
+oc debug node/worker0.poc.ocp.example.com -- chroot /host systemctl is-active multipathd   # active
+oc debug node/worker0.poc.ocp.example.com -- chroot /host multipath -ll
+```
+
+Each LUN shows one `mpath` device with two or more paths, all `active ready running`:
+
+```text
+mpatha (3600a098038303634722b4d59646c4436) dm-2 VENDOR,PRODUCT
+size=10G features='1 queue_if_no_path' hwhandler='1 alua' wp=rw
+| -+- policy='service-time 0' prio=50 status=active |
+| `- 3:0:0:1 sdb 8:16 active ready running          |
+`-+- policy='service-time 0' prio=10 status=enabled
+  `- 4:0:0:1 sdc 8:32 active ready running
+```
+
+??? info "Multipathing the boot disk"
+
+    This section covers volumes from the array. If the nodes boot from a SAN LUN, Red Hat recommends enabling multipathing for the boot disk at install time. Turning it on after the install needs the `rd.multipath=default` and `root=/dev/disk/by-label/dm-mpath-root` kernel arguments, and the `blacklist` above must not block the boot LUN. See [Enable multipathing with kernel arguments on RHCOS](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/machine_configuration/machine-configs-configure#rhcos-enabling-multipath-day-2_machine-configs-configure).
+
 ## Troubleshooting
 
-| Symptom                                         | Check                                                                                                                                                                            |
-| :---                                            | :---                                                                                                                                                                             |
-| The local volume set finds no disks             | The disks are not empty, or smaller than the minimum disk size. Run `oc debug node/worker0.poc.ocp.example.com -- chroot /host lsblk -f` and look for partitions or file systems |
-| The storage cluster stays `Progressing`         | Run `oc get pods -n openshift-storage` and look for pods that are `Pending` or crashing. Pending pods usually mean too little worker CPU or memory                               |
-| ODF deployed a minimal cluster                  | The selected nodes have less than 30 CPUs and 72 GiB of memory in total. Add worker resources; see the [Hardware](../prerequisites/hardware.md) page                             |
-| A PVC stays `Pending`                           | Run `oc describe pvc <name>` and read the events. Check that a default storage class exists, or that the PVC names a valid one                                                   |
-| A PVC is `Bound` but the pod cannot mount it    | For an external array, check the storage network, multipathing, and host registration on the array. Run `oc describe pod <name>` for the error                                   |
-| The `MultipleDefaultStorageClasses` alert fires | More than one storage class has the default annotation. Set it to `false` on all but one                                                                                         |
+| Symptom                                                 | Check                                                                                                                                                                            |
+| :---                                                    | :---                                                                                                                                                                             |
+| The local volume set finds no disks                     | The disks are not empty, or smaller than the minimum disk size. Run `oc debug node/worker0.poc.ocp.example.com -- chroot /host lsblk -f` and look for partitions or file systems |
+| The storage cluster stays `Progressing`                 | Run `oc get pods -n openshift-storage` and look for pods that are `Pending` or crashing. Pending pods usually mean too little worker CPU or memory                               |
+| ODF deployed a minimal cluster                          | The selected nodes have less than 30 CPUs and 72 GiB of memory in total. Add worker resources; see the [Hardware](../prerequisites/hardware.md) page                             |
+| A PVC stays `Pending`                                   | Run `oc describe pvc <name>` and read the events. Check that a default storage class exists, or that the PVC names a valid one                                                   |
+| A PVC is `Bound` but the pod cannot mount it            | For an external array, check the storage network, multipathing, and host registration on the array. Run `oc describe pod <name>` for the error                                   |
+| `multipath -ll` shows no devices                        | Run `oc get mcp worker` and check that the `MachineConfig` finished. Check `/etc/multipath.conf` on the node and that the vendor and product strings match the array             |
+| A LUN shows only one path, or `faulty` paths            | A zoning or network problem, not multipathing. Check FC zoning for every initiator and target WWPN, or iSCSI reachability of every target portal, and host groups on the array   |
+| The worker pool is `Degraded` after the `MachineConfig` | Run `oc describe mcp worker`. Decode the file with `oc get mc 99-worker-multipath -o yaml` and check for syntax errors                                                           |
+| The `MultipleDefaultStorageClasses` alert fires         | More than one storage class has the default annotation. Set it to `false` on all but one                                                                                         |
 
 ## More information
 
@@ -184,5 +305,6 @@ To test RWX, repeat with `accessModes: [ReadWriteMany]` and `storageClassName: o
 - [Verifying ODF deployment](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html/deploying_openshift_data_foundation_using_bare_metal_infrastructure/verifying-odf-deployment_local-bare-metal) — the expected pods, health checks, storage classes, and Multus verification.
 - [ODF: preparing to deploy on bare metal](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html/deploying_openshift_data_foundation_using_bare_metal_infrastructure/preparing-to-deploy-odf-baremetal_rhodf) — node and disk requirements for local storage devices.
 - [Dynamic provisioning](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/storage/dynamic-provisioning) — storage class parameters and changing the default storage class.
+- [Enable multipathing with kernel arguments on RHCOS](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/machine_configuration/machine-configs-configure#rhcos-enabling-multipath-day-2_machine-configs-configure) — multipathing the boot disk after the install, and how machine configs roll out.
 - [Using Container Storage Interface (CSI)](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/storage/using-container-storage-interface-csi) — how CSI drivers work, snapshots, cloning, and the drivers that ship with OpenShift.
 - [Red Hat Ecosystem Catalog](https://catalog.redhat.com/) — certified CSI drivers and Operators for your storage array.
