@@ -109,7 +109,7 @@ nav:
       - Optional Configuration:
         - Identity: configuration/identity.md
         - External Secrets Operator: configuration/external-secrets.md
-        - cert-manager: configuration/cert-manager.md
+        - Certificate Management: configuration/cert-manager.md
   - Operations:
       - operations/index.md
   - Workloads:

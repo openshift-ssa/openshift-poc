@@ -1,4 +1,4 @@
-# cert-manager
+# Certificate Management
 
 The cert-manager Operator for Red Hat OpenShift issues and renews TLS certificates in the cluster. This page installs it, creates a certificate authority (CA) issuer, and uses it to replace the self-signed certificates on the web console, routes, and the API, so browsers and `oc` trust the cluster without warnings.
 
