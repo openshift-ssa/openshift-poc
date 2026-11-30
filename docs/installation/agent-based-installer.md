@@ -257,7 +257,7 @@ oc get clusterversion     # Available is True
 oc get clusteroperators   # every Operator Available, none Degraded
 ```
 
-Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, configure an identity provider in the [Configuration](../configuration/index.md) section so you can stop using `kubeadmin`.
+Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, configure an [identity provider](../configuration/identity.md) so you can stop using `kubeadmin`.
 
 ## Troubleshooting
 

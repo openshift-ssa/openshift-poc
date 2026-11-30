@@ -16,6 +16,7 @@ Migration Toolkit for Virtualization (MTV) moves virtual machines from VMware vS
     | 902  | TCP      | OpenShift nodes | ESXi hosts | Disk transfer data copy                 |
 
 - vCenter runs vSphere 6.5 or later.
+- You have the vCenter URL and user, and the port groups and datastores to map, from the **Migration source (vCenter)** table of the [prerequisites worksheet](../prerequisites/prerequisites.docx).
 - You have a vCenter user, such as `mtv@vsphere.local`, with a role that has the [minimum MTV privileges](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html-single/planning_your_migration_to_red_hat_openshift_virtualization/index#ref_vmware-privileges_mtv) on the data center, propagated to child objects.
 
 ## 1. Install the MTV Operator

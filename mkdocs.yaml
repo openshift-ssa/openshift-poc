@@ -98,13 +98,16 @@ nav:
       - Agent-based Installer: installation/agent-based-installer.md
   - Configuration:
       - configuration/index.md
-      - Networking: configuration/networking.md
-      - Storage: configuration/storage.md
-      - Registry: configuration/registry.md
+      - Mandatory Configuration:
+        - Networking: configuration/networking.md
+        - Storage: configuration/storage.md
+        - Registry: configuration/registry.md
       - OpenShift Virtualization:
-          - Workload availability: configuration/workload-availability.md
-          - OpenShift Virtualization: configuration/virtualization.md
-          - Migration Toolkit for Virtualization: configuration/mtv.md
+        - Workload Availability: configuration/workload-availability.md
+        - OpenShift Virtualization: configuration/virtualization.md
+        - Migration Toolkit for Virtualization: configuration/mtv.md
+      - Optional Configuration:
+        - Identity: configuration/identity.md
   - Operations:
       - operations/index.md
   - Workloads:
