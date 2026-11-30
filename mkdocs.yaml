@@ -114,3 +114,4 @@ nav:
       - operations/index.md
   - Workloads:
       - workloads/index.md
+      - Microsegmentation: workloads/microsegmentation.md
