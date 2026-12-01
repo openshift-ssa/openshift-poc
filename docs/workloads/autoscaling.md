@@ -99,7 +99,8 @@ spec:
             name: scripts
 EOF
   [ $# -eq 0 ] || oc set env deployment/${name} -n autoscale-demo "$@"
-}```
+}
+```
 
 ## Part 1: Horizontal pod autoscaling
 

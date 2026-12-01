@@ -106,7 +106,7 @@ nav:
         - Workload Availability: configuration/workload-availability.md
         - OpenShift Virtualization: configuration/virtualization.md
         - Migration Toolkit for Virtualization: configuration/mtv.md
-      - Optional Configuration:
+      - Additional Configuration:
         - Identity: configuration/identity.md
         - External Secrets Operator: configuration/external-secrets.md
         - Certificate Management: configuration/cert-manager.md
@@ -118,5 +118,6 @@ nav:
       - workloads/index.md
       - Deploy a web server: workloads/web-server.md
       - Deploy a VM with a web server: workloads/vm-web-server.md
+      - Deploy a virtual appliance: workloads/virtual-appliance.md
       - Microsegmentation: workloads/microsegmentation.md
       - Pod autoscaling: workloads/autoscaling.md

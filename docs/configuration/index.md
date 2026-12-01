@@ -14,7 +14,7 @@ Post-installation configuration of an OpenShift 5 cluster.
 2. [OpenShift Virtualization](virtualization.md): install and configure OpenShift Virtualization
 3. [Migration Toolkit for Virtualization](mtv.md): install and configure Migration Toolkit for Virtualization
 
-## Optional Configuration
+## Additional Configuration
 
 * [Identity Providers](identity.md): configure OAuth
 * [External Secrets Operator](external-secrets.md): sync secrets from an external secret store
