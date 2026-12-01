@@ -57,7 +57,7 @@ The node health check points to a remediation template that tells the remediatio
     oc get ds -n openshift-workload-availability   # self-node-remediation-ds runs on every node
     ```
 
-    ??? info "Tuning Self Node Remediation"
+    !!! info "Tuning Self Node Remediation"
 
         The `self-node-remediation-config` resource holds the timing settings, such as `safeTimeToAssumeNodeRebootedSeconds` and `watchdogFilePath`. The OpenShift Virtualization docs recommend setting `safeTimeToAssumeNodeRebootedSeconds` to the node reboot time plus 20%. Do not create a second config: the Operator ignores any config with another name, and deleting it disables Self Node Remediation.
 
@@ -100,7 +100,7 @@ The node health check points to a remediation template that tells the remediatio
     | `retrycount`       | Optional. Retries of the fence command. Default `5`                                                                 |
     | `timeout`          | Optional. Timeout of the fence command. Default `60s`                                                               |
 
-    ??? info "Redfish and credentials in secrets"
+    !!! info "Redfish and credentials in secrets"
 
         The `fence_redfish` agent takes different parameters from `fence_ipmilan`. Check them in the supported fence agents list before you switch. To keep passwords out of the template, use `sharedSecretName` (default `fence-agents-credentials-shared`) and `nodeSecretNames` to point at secrets. See [Configure the Fence Agents Remediation Operator custom resource](https://docs.redhat.com/en/documentation/workload_availability_for_red_hat_openshift/5.8-0/configure-rhwa_fence_agents_remediation_operator_configure_cr).
 
@@ -183,7 +183,7 @@ The OpenShift Virtualization docs recommend these durations. Shorter durations r
 | Standard     | 60–180 seconds  |
 | Conservative | 180–360 seconds |
 
-??? info "Control plane nodes"
+!!! info "Control plane nodes"
 
     Never put control plane and worker nodes in the same node health check: the healthy-node count is evaluated wrongly. If you also want to remediate control plane nodes, create a second check with the `node-role.kubernetes.io/control-plane` selector. The Operator remediates at most one control plane node at a time.
 

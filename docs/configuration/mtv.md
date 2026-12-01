@@ -65,7 +65,7 @@ The local cluster is already available as a destination provider named `host` in
 
 The provider can take a few minutes to reach **Ready**.
 
-??? info "Use a dedicated migration network"
+!!! info "Use a dedicated migration network"
 
     By default, disks are copied over the ESXi management network. To use a faster network, click the number in the **Hosts** column of the provider, select hosts, click **Select migration network**, and enter the network and ESXi admin credentials. The network needs at least 10 Gbps, and a non-default MTU must match the OpenShift transfer network. See [Selecting a migration network for a VMware source provider](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html-single/planning_your_migration_to_red_hat_openshift_virtualization/index#proc_selecting-migration-network-for-vmware-source-provider_vmware).
 
@@ -109,7 +109,7 @@ A storage map sends the disks from each source datastore to a storage class.
 | Target storage                 | The virtualization default storage class from [OpenShift Virtualization](virtualization.md), such as `ocs-storagecluster-ceph-rbd-virtualization` |
 | Access mode (Advanced options) | **ReadWriteMany** if the storage class supports it, so migrated VMs can live migrate. The default is ReadWriteOnce                                |
 
-??? info "Other source providers"
+!!! info "Other source providers"
 
     MTV also migrates from these platforms. Each has its own prerequisites and provider form:
 

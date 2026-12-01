@@ -66,7 +66,7 @@ oc adm upgrade recommend
 
 New clusters use the `stable-5.0` channel, which receives patch releases after Red Hat has seen them run on other clusters. Choose only versions listed as recommended.
 
-??? info "Minor update, such as 5.0 to 5.1"
+!!! info "Minor update, such as 5.0 to 5.1"
 
     Updating to the latest patch release in your current channel first is recommended. Then switch to the channel for the next minor version and check the recommendations again:
 

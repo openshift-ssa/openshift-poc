@@ -4,10 +4,9 @@ Post-installation configuration of an OpenShift 5 cluster.
 
 ## Mandatory configuration
 
-1. [Identity](identity.md): add an HTPasswd break-glass user and your LDAP or OIDC directory, so you can stop using `kubeadmin`
-2. [Networking](networking.md): install the NMState Operator and configure extra node networks
-3. [Storage](storage.md): configure persistent storage
-4. [Registry](registry.md): configure the internal OpenShift registry to use persistent storage
+1. [Networking](networking.md): install the NMState Operator and configure extra node networks
+2. [Storage](storage.md): configure persistent storage
+3. [Registry](registry.md): configure the internal OpenShift registry to use persistent storage
 
 ## OpenShift Virtualization
 
@@ -17,6 +16,7 @@ Post-installation configuration of an OpenShift 5 cluster.
 
 ## Additional configuration
 
+- [Identity](identity.md): add an HTPasswd break-glass user and your LDAP or OIDC directory, so you can stop using `kubeadmin`
 - [Certificate management](cert-manager.md): issue and renew trusted certificates for the web console, the API, and application routes
 - [External Secrets](external-secrets.md): sync secrets from an external secret store
 

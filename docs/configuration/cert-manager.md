@@ -140,7 +140,7 @@ oc create configmap cluster-ca --from-file=ca-bundle.crt=ca.crt -n openshift-con
 oc patch proxy/cluster --type=merge -p '{"spec":{"trustedCA":{"name":"cluster-ca"}}}'
 ```
 
-??? info "The cluster already has a trusted CA config map"
+!!! info "The cluster already has a trusted CA config map"
 
     Append `ca.crt` to the existing bundle instead:
 
@@ -261,7 +261,7 @@ For a self-signed root, import `ca.crt` into the browser or operating system tru
 
 cert-manager renews each certificate 15 days before it expires and updates the same secret. The router and the API server load the new certificate without a restart or a rollout.
 
-??? info "Go back to the cluster-managed certificates"
+!!! info "Go back to the cluster-managed certificates"
 
     ```shell
     oc patch ingresscontroller default -n openshift-ingress-operator --type=json \
@@ -307,7 +307,7 @@ oc patch route shop -n poc-apps --type=merge -p '{"spec":{"tls":{"externalCertif
 curl -IsS --cacert ca.crt https://shop.apps.poc.ocp.example.com    # an HTTP response (403 from the httpd test page), with no certificate error
 ```
 
-??? info "Mount a certificate in a pod"
+!!! info "Mount a certificate in a pod"
 
     For an application that serves TLS itself, issue a certificate for its service name and mount the secret. The secret has `tls.crt`, `tls.key`, and `ca.crt`, and cert-manager updates it in place on renewal.
 

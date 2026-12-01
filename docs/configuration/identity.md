@@ -55,7 +55,7 @@ oc get pods -n openshift-authentication    # wait until the new pods are Running
 oc login -u admin https://api.poc.ocp.example.com:6443
 ```
 
-??? info "Add, change, or remove HTPasswd users"
+!!! info "Add, change, or remove HTPasswd users"
 
     ```shell
     oc get secret htpass-secret -n openshift-config -o jsonpath='{.data.htpasswd}' | base64 -d > users.htpasswd
@@ -178,7 +178,7 @@ oc apply -f oauth.yaml
 oc get pods -n openshift-authentication    # wait until the new pods are Running
 ```
 
-??? info "Mapping methods"
+!!! info "Mapping methods"
 
     `mappingMethod` controls how a login maps to an OpenShift user.
 
@@ -232,7 +232,7 @@ Logging in does not grant any access. Get the admin group into OpenShift, then b
     oc get groups
     ```
 
-    ??? info "Sync groups every 30 minutes with a cron job"
+    !!! info "Sync groups every 30 minutes with a cron job"
 
         Copy `ldap-secret` and `ca-config-map` from `openshift-config` to a new `ldap-sync` project, and store the sync file, with the paths shown above, in a config map:
 
@@ -350,7 +350,7 @@ oc get groups
 oc auth can-i '*' '*' --all-namespaces                  # yes for a cluster admin
 ```
 
-??? info "Remove `kubeadmin`"
+!!! info "Remove `kubeadmin`"
 
     After an identity provider user has `cluster-admin` and can log in, you can remove `kubeadmin`. This cannot be undone. Many POCs keep it until the end.
 

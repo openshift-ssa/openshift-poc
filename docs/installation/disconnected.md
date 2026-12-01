@@ -227,7 +227,7 @@ jq -c --arg reg "$REG" --arg auth "$AUTH" '.auths[$reg] = {auth: $auth}' \
 
 The installer passes the mirror rules and the trust bundle to every node and creates matching `ImageDigestMirrorSet` resources in the cluster.
 
-??? info "The registry is also reached through a proxy"
+!!! info "The registry is also reached through a proxy"
 
     If the nodes reach the registry or the cache through a proxy, add the `proxy` section from the [Agent-based Installer](agent-based-installer.md#1-create-install-configyaml) page. If they reach it directly, add the registry host to `noProxy`.
 
@@ -267,7 +267,7 @@ On each node, the agent console checks that it can pull the release image. In a 
 
     If an Operator pulls from a registry you have no remote for, its pod shows `ImagePullBackOff` with that registry in the event. Add a remote and an `ImageDigestMirrorSet` for it.
 
-??? info "Cluster updates while disconnected"
+!!! info "Cluster updates while disconnected"
 
     The cluster cannot reach the Red Hat update service or release signatures. With a mirror registry, `graph: true` mirrors the update graph image and oc-mirror writes an `UpdateService` resource and the release signatures, which you use with the OpenShift Update Service Operator. Without it, update to an explicit release digest. See [Updating a cluster in a disconnected environment](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html-single/disconnected_environments/index#updating-disconnected-cluster).
 

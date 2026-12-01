@@ -160,7 +160,7 @@ oc get hpa web -n autoscale-demo -w
 
 After a minute, `TARGETS` shows `cpu: 0%/50%` or close to it, with 1 replica. Until the first metrics arrive it shows `<unknown>`.
 
-??? info "Create the HPA from the web console instead"
+!!! info "Create the HPA from the web console instead"
 
     Go to **Workloads** > **HorizontalPodAutoscalers**, select the `autoscale-demo` project, click **Create HorizontalPodAutoscaler**, and switch to **YAML view** to paste the same YAML. You can also select the `web` deployment in the **Topology** view and choose **Add HorizontalPodAutoscaler** from the **Actions** menu.
 

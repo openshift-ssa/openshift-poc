@@ -101,7 +101,6 @@ nav:
   - Configuration:
       - configuration/index.md
       - Mandatory configuration:
-        - Identity: configuration/identity.md
         - Networking: configuration/networking.md
         - Storage: configuration/storage.md
         - Registry: configuration/registry.md
@@ -110,6 +109,7 @@ nav:
         - OpenShift Virtualization: configuration/virtualization.md
         - Migration Toolkit for Virtualization: configuration/mtv.md
       - Additional configuration:
+        - Identity: configuration/identity.md
         - Certificate management: configuration/cert-manager.md
         - External Secrets: configuration/external-secrets.md
   - Operations:

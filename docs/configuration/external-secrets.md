@@ -49,7 +49,7 @@ spec:
           - {}
 ```
 
-The `egress: [{}]` rule allows the controller to reach any address. To allow only the secret store port, see the collapsed section below.
+The `egress: [{}]` rule allows the controller to reach any address. To allow only the secret store port, see the box below.
 
 Wait until the controller, webhook, and certificate controller pods are running:
 
@@ -58,7 +58,7 @@ oc get pods -n external-secrets     # external-secrets, -webhook, and -cert-cont
 oc get externalsecretsconfig cluster -o jsonpath='{range .status.conditions[*]}{.type}={.status}{"\n"}{end}'   # Ready=True, Degraded=False
 ```
 
-??? info "Allow egress only to the secret store port"
+!!! info "Allow egress only to the secret store port"
 
     Replace the `egress` rule with the ports the secret store uses:
 
@@ -78,7 +78,7 @@ oc get externalsecretsconfig cluster -o jsonpath='{range .status.conditions[*]}{
     '
     ```
 
-??? info "The secret store uses a private CA"
+!!! info "The secret store uses a private CA"
 
     Create a config map with the PEM-encoded CA certificates in the `external-secrets` namespace, then point the instance at it. The config map must contain only CA certificates, not leaf certificates or keys.
 
@@ -88,7 +88,7 @@ oc get externalsecretsconfig cluster -o jsonpath='{range .status.conditions[*]}{
       -p '{"spec": {"controllerConfig": {"trustedCABundle": {"name": "user-ca-bundle", "key": "ca-bundle.crt"}}}}'
     ```
 
-??? info "The cluster uses a proxy"
+!!! info "The cluster uses a proxy"
 
     The Operator gets the cluster-wide proxy settings automatically, but the controller does not. Set the proxy on the instance; the Operator also creates a network policy that allows egress to the proxy:
 

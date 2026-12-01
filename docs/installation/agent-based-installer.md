@@ -70,7 +70,7 @@ EOF
 | `pullSecret`                     | Contents of the pull secret file                                                     |
 | `sshKey`                         | Contents of the SSH public key                                                       |
 
-??? info "Proxy"
+!!! info "Proxy"
 
     If outbound traffic must use a proxy, add a `proxy` section with the values from the worksheet. If the proxy intercepts TLS, also add its CA bundle as `additionalTrustBundle`.
 
@@ -248,7 +248,7 @@ oc get clusterversion     # Available is True
 oc get clusteroperators   # every Operator Available, none Degraded
 ```
 
-??? info "Check etcd disk performance"
+!!! info "Check etcd disk performance"
 
     Test each control plane disk. The output reports whether the 99th percentile fsync is fast enough for etcd:
 
@@ -257,7 +257,7 @@ oc get clusteroperators   # every Operator Available, none Degraded
       podman run --rm --volume /var/lib/etcd:/var/lib/etcd:Z quay.io/cloud-bulldozer/etcd-perf
     ```
 
-Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, configure an [identity provider](../configuration/identity.md) so you can stop using `kubeadmin`.
+Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, continue with [Configuration](../configuration/index.md).
 
 ## Troubleshooting
 
@@ -268,7 +268,7 @@ Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, configur
 | Nodes do not join, or bootstrap does not progress | Check that every node reaches the rendezvous host on TCP 8090, and that the rendezvous IP belongs to a control plane node |
 | A node boots the ISO after installing             | Fix the boot order; see [Boot the nodes](#4-boot-the-nodes)                                                               |
 
-??? info "Gather logs for a support case"
+!!! info "Gather logs for a support case"
 
     ```shell
     # If bootstrap fails, collect logs from the rendezvous host

@@ -88,7 +88,7 @@ oc get vmi -n poc-vm -o wide    # Running, with the node and the pod IP address
 
 The first VM from a boot source clones the golden image, which can take several minutes. Give cloud-init another minute after the VM is ready.
 
-??? info "Create the VM from the web console instead"
+!!! info "Create the VM from the web console instead"
 
     Go to **Virtualization** > **Catalog**, select the **Red Hat Enterprise Linux 9** boot source, choose the **u1.small** instance type, add your public SSH key, and click **Create VirtualMachine**. A VM created this way does not run the web server; install one after you log in.
 

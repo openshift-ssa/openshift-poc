@@ -468,7 +468,7 @@ check microseg-vm deploy/intruder http://web-vm:8080    # 000, blocked
 
 The policy also blocks every other port, such as SSH on 22, from every pod, including `client`. To allow SSH from an admin pod, add a rule with a different label and port 22.
 
-??? info "The policy follows the VM during live migration"
+!!! info "The policy follows the VM during live migration"
 
     Live-migrate the VM and run the tests again. The new `virt-launcher` pod gets the same labels, so the same policies apply on the new node. Traffic on the pod network pauses briefly during the migration.
 

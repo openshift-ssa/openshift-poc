@@ -70,7 +70,7 @@ oc get dv,pvc -n poc-appliance    # PHASE Succeeded, PVC Bound
 
 `virtctl` uploads through the CDI upload proxy route, so it must trust the ingress certificate. Until you replace it with [cert-manager](../configuration/cert-manager.md), add `--insecure`. For an appliance with several disks, upload each one to its own data volume.
 
-??? info "Import from a web server or upload in the web console"
+!!! info "Import from a web server or upload in the web console"
 
     If the image is on an HTTP or HTTPS server that the cluster can reach, import it without copying it to the installation host first:
 

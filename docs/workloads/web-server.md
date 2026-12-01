@@ -136,7 +136,7 @@ oc rollout status deployment/web -n poc-web
 
 The loop keeps printing `200` while the version changes from 1 to 2. OpenShift starts each new pod and waits for its readiness probe before it stops an old one.
 
-??? info "Roll back"
+!!! info "Roll back"
 
     Every rollout is a revision. Go back to the previous one:
 

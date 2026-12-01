@@ -174,7 +174,7 @@ oc get nncp                   # a new policy for worker3 shows Available
 oc get nnce | grep worker3
 ```
 
-??? info "Add the node from the Hybrid Cloud Console instead"
+!!! info "Add the node from the Hybrid Cloud Console instead"
 
     For a cluster installed with the Assisted Installer, you can also add a node from the Hybrid Cloud Console: open the cluster, click **Add hosts**, enter the host's static network configuration as in [Assisted Installer step 2](../installation/assisted-installer.md#2-static-network-configurations), download the discovery ISO, boot the server, set its role to **Worker**, and start the install. Approve the CSRs as in step 4. See [Expanding the cluster](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/expanding-the-cluster).
 

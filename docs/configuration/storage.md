@@ -56,11 +56,11 @@ After the install, the cluster has no storage class for persistent volumes. Add 
     | Disk Size (Advanced)   | Minimum 100 GB                                                               |
     | Maximum Disks Limit    | Empty to use every matching disk                                             |
 
-    ??? info "Use the storage VLAN for Ceph traffic (Multus)"
+    !!! info "Use the storage VLAN for Ceph traffic (Multus)"
 
         By default, Ceph traffic uses the pod network. To put it on the storage VLAN, such as `bond1.200`, create `NetworkAttachmentDefinition` objects in `openshift-storage` before you create the storage system, then select **Custom (Multus)** on the **Security and network** page and pick them as the public and cluster networks. See [Multus support](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html-single/planning_your_deployment/index#multi-network-plugin-multus-support_rhodf) in the ODF planning guide.
 
-    ??? info "Reusing disks from an earlier install"
+    !!! info "Reusing disks from an earlier install"
 
         ODF uses only empty disks with no partitions, LVM physical volumes, or file systems. If the disks hold data from an earlier ODF or Ceph cluster, select **Enable forceful deployment** on **Advanced settings** and type `CONFIRM`. This wipes every disk the storage system uses.
 
@@ -282,7 +282,7 @@ size=10G features='1 queue_if_no_path' hwhandler='1 alua' wp=rw
   `- 4:0:0:1 sdc 8:32 active ready running
 ```
 
-??? info "Multipathing the boot disk"
+!!! info "Multipathing the boot disk"
 
     This section covers volumes from the array. If the nodes boot from a SAN LUN, Red Hat recommends enabling multipathing for the boot disk at install time. Turning it on after the install needs the `rd.multipath=default` and `root=/dev/disk/by-label/dm-mpath-root` kernel arguments, and the `blacklist` above must not block the boot LUN. See [Enable multipathing with kernel arguments on RHCOS](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/machine_configuration/machine-configs-configure#rhcos-enabling-multipath-day-2_machine-configs-configure).
 

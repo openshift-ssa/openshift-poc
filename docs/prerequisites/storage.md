@@ -23,7 +23,7 @@ Both SDS options need the extra worker CPU and memory listed on the [Hardware](h
 | OpenShift Virtualization | RWX                          | Sum of virtual machine disks | Live migration requires RWX                                                                           |
 | Applications             | Per application              | Per application              | Most applications need RWO; shared file systems need RWX                                              |
 
-??? info "Object storage for logging"
+!!! info "Object storage for logging"
 
     Loki stores logs in an S3-compatible bucket: ODF (Ceph RGW or Multicloud Object Gateway) or an S3-compatible array such as NetApp StorageGRID. Gather the endpoint URL, bucket name, access key, and secret key. The key needs `ListBucket`, `PutObject`, `GetObject`, `DeleteObject`, `GetObjectTagging`, and `PutObjectTagging` permissions. If the endpoint uses an internal CA, get the CA certificate too, or Loki silently drops logs. Loki is a short-term store, supported for up to 30 days of retention.
 

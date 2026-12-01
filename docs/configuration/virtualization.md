@@ -62,7 +62,7 @@ oc get storageprofile
 oc describe storageprofile <storage_class_name>   # look for ReadWriteMany and Block under Claim Property Sets
 ```
 
-??? info "The storage profile status is empty"
+!!! info "The storage profile status is empty"
 
     An empty status means the Containerized Data Importer (CDI) does not recognize the provisioner, and you must set the access and volume modes yourself. Use only modes that the storage class supports, or provisioning fails.
 
@@ -154,7 +154,7 @@ oc apply -f nad-vlan100.yaml
 
 Do not add an `ipam` section: IP address management in a NAD for virtual machines is not supported. Virtual machines get addresses from DHCP on VLAN 100, or from their own static configuration.
 
-??? info "Create the NAD in the web console"
+!!! info "Create the NAD in the web console"
 
     Go to **Networking** > **NetworkAttachmentDefinitions**, select the project, and click **Create Network Attachment Definition**. Select **CNV Linux bridge** as the **Network Type**, enter `br1` as the **Bridge Name**, and enter the **VLAN Tag Number** only for the **Linux bridge** layout.
 

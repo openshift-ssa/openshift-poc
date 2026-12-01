@@ -146,7 +146,7 @@ oc get clusterversion     # Available is True
 oc get clusteroperators   # every Operator Available, none Degraded
 ```
 
-??? info "Check etcd disk performance"
+!!! info "Check etcd disk performance"
 
     Test each control plane disk. The output reports whether the 99th percentile fsync is fast enough for etcd:
 
@@ -155,7 +155,7 @@ oc get clusteroperators   # every Operator Available, none Degraded
       podman run --rm --volume /var/lib/etcd:/var/lib/etcd:Z quay.io/cloud-bulldozer/etcd-perf
     ```
 
-Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, configure an [identity provider](../configuration/identity.md) so you can stop using `kubeadmin`.
+Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, continue with [Configuration](../configuration/index.md).
 
 ## Troubleshooting
 

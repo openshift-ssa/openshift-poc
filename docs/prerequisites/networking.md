@@ -42,11 +42,11 @@ OpenShift also uses internal pod (`10.128.0.0/14`, host prefix `/23`) and servic
 
 With VIPs, all control plane nodes and both VIPs must be in the same subnet and layer 2 broadcast domain, because the VIPs fail over between nodes. Every node port must carry the machine network VLAN. VIPs are **cluster-managed networking** in the Assisted Installer and the **`baremetal` platform** in the Agent-based Installer.
 
-??? warning "MTU and storage"
+!!! warning "MTU and storage"
 
     If a storage array or storage VLAN uses jumbo frames (MTU 9000), the node interface that carries storage traffic must also use MTU 9000 end to end. Either run storage on the same bond at MTU 1500 without jumbo frames on the array, or give storage a dedicated interface or VLAN at MTU 9000.
 
-??? info "Multiple bonds and VLANs"
+!!! info "Multiple bonds and VLANs"
 
     Clusters with OpenShift Virtualization can separate traffic across multiple bonds, with the machine network on its own VLAN. It is not needed for a POC. The VLANs on `bond1` can be configured after the install.
 
@@ -98,7 +98,7 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
 
     Allow all traffic between the cluster nodes if you can.
 
-    ??? info "Node-to-node ports, if traffic between nodes is filtered"
+    !!! info "Node-to-node ports, if traffic between nodes is filtered"
 
         The [network flow matrix](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installation_configuration/configuring-firewall) has the complete list.
 
@@ -116,7 +116,7 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
         | ESP         | IP       | All nodes                  | IPsec, only if you enable OVN IPsec        |
         | ICMP        | IP       | All nodes                  | Network reachability tests                 |
 
-    ??? info "Storage protocol ports, if you use an external array"
+    !!! info "Storage protocol ports, if you use an external array"
 
         | Port | Protocol | Used for                           |
         | :--- | :---     | :---                               |
@@ -148,7 +148,7 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
     | `console.redhat.com`                       | Red Hat Hybrid Cloud Console and the Assisted Installer   |
     | `sso.redhat.com`                           | Red Hat account login                                     |
 
-    ??? info "Telemetry, cluster routes, and firewalls without wildcards"
+    !!! info "Telemetry, cluster routes, and firewalls without wildcards"
 
         Unless you disable Telemetry, also allow `cert-api.access.redhat.com`, `api.access.redhat.com`, and `infogw.api.openshift.com`.
 
@@ -169,7 +169,7 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
     | `localhost`, `127.0.0.1` | Loopback                               |
     | `.cluster.local`, `.svc` | In-cluster DNS names                   |
 
-    ??? info "TLS-intercepting proxy"
+    !!! info "TLS-intercepting proxy"
 
         Some proxies decrypt and re-sign HTTPS traffic with an internal certificate authority (CA). If yours does, the nodes must trust that CA, or image pulls from Red Hat registries fail during the install. The [verification checks](#verify) show whether this applies.
 
@@ -182,7 +182,7 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
         curl --cacert proxy-ca-bundle.pem -sI https://quay.io | head -1           # verify trust
         ```
 
-??? info "Disconnected install"
+!!! info "Disconnected install"
 
     If the nodes cannot reach the internet, use a [disconnected install](../installation/disconnected.md): the Agent-based Installer with a mirror registry or a pull-through cache. The nodes then need the registry instead of the internet hosts above. Add these requests:
 

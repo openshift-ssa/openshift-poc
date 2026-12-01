@@ -216,7 +216,7 @@ Install these only when a POC workload needs them.
 | `kustomize` | Applying Kustomize overlays              | Built into `oc`: use `oc kustomize` or `oc apply -k`                                       |
 | `istioctl`  | Troubleshooting OpenShift Service Mesh   | [Red Hat mirror: Service Mesh](https://mirror.openshift.com/pub/cgw/servicemesh/latest/)   |
 
-??? info "Disconnected install"
+!!! info "Disconnected install"
 
     A [disconnected install](../installation/disconnected.md) with a mirror registry also needs `oc-mirror` on a host that reaches the internet. Download it from the [Hybrid Cloud Console downloads](https://console.redhat.com/openshift/downloads) page, under **OpenShift disconnected installation tools**.
 
