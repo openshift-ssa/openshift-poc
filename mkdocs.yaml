@@ -116,9 +116,11 @@ nav:
       - operations/index.md
       - Cluster update: operations/cluster-upgrade.md
       - Add a worker node: operations/add-worker-node.md
+      - Node failure simulation: operations/node-failure.md
   - Workloads:
       - workloads/index.md
       - Deploy a web server: workloads/web-server.md
+      - Deploy Spring PetClinic: workloads/spring-petclinic.md
       - Deploy a VM with a web server: workloads/vm-web-server.md
       - Deploy a virtual appliance: workloads/virtual-appliance.md
       - Microsegmentation: workloads/microsegmentation.md

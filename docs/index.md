@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 # OpenShift POC documentation
 
 This site covers planning, installing, configuring, operating, and running workloads on Red Hat OpenShift 5.

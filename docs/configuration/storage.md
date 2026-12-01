@@ -123,7 +123,9 @@ With more than one default, new PVCs get the most recently created default class
 
 ## 3. Test a volume
 
-Create a PVC with the default storage class and a pod that writes to it:
+Write a file to a new PVC from one pod, then read it back from a second pod on a different worker. This tests the whole path: the storage class provisions the volume, and the CSI driver attaches, mounts, detaches, and reattaches it on another node.
+
+Create the PVC and the writer pod:
 
 ```shell
 oc new-project storage-test
@@ -142,12 +144,13 @@ spec:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: test-pod
+  name: pvc-writer
 spec:
+  restartPolicy: Never
   containers:
-    - name: test
+    - name: writer
       image: registry.access.redhat.com/ubi10/ubi-minimal
-      command: ["sh", "-c", "echo ok > /data/test && cat /data/test && sleep 3600"]
+      command: ["sh", "-c", "echo Written at $(date) > /data/test.txt && cat /data/test.txt"]
       volumeMounts:
         - name: data
           mountPath: /data
@@ -156,13 +159,53 @@ spec:
       persistentVolumeClaim:
         claimName: test-pvc
 EOF
+
+oc wait pod/pvc-writer --for=jsonpath='{.status.phase}'=Succeeded --timeout=300s
+oc get pvc test-pvc     # STATUS Bound
+oc logs pvc-writer      # Written at <date>
 ```
 
-Check that the PVC is `Bound` and the pod wrote the file, then clean up:
+Start the reader pod on a different worker, with the volume mounted read-only:
 
 ```shell
-oc get pvc test-pvc     # STATUS Bound
-oc logs test-pod        # ok
+NODE=$(oc get pod pvc-writer -o jsonpath='{.spec.nodeName}')
+oc apply -f - <<EOF
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pvc-reader
+spec:
+  restartPolicy: Never
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: NotIn
+                values: ["${NODE}"]
+  containers:
+    - name: reader
+      image: registry.access.redhat.com/ubi10/ubi-minimal
+      command: ["cat", "/data/test.txt"]
+      volumeMounts:
+        - name: data
+          mountPath: /data
+          readOnly: true
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: test-pvc
+EOF
+
+oc wait pod/pvc-reader --for=jsonpath='{.status.phase}'=Succeeded --timeout=300s
+oc get pods -o wide     # the two pods ran on different nodes
+oc logs pvc-reader      # the same line the writer wrote
+```
+
+Clean up:
+
+```shell
 oc delete project storage-test
 ```
 
