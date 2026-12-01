@@ -52,16 +52,15 @@ The local cluster is already available as a destination provider named `host` in
 2. Click **Create Provider**, select the `openshift-mtv` project, and click **VMware**.
 3. Fill in the fields below and click **Create provider**.
 
-| Field                       | Value                                                                                                                                            |
-| :---                        | :---                                                                                                                                             |
-| Provider resource name      | `vcenter`                                                                                                                                        |
-| Endpoint type               | **vCenter**                                                                                                                                      |
-| URL                         | `https://vcenter.example.com/sdk`. If you use a CA certificate, the host name must match it                                                      |
-| Username                    | The vCenter user, such as `mtv@vsphere.local`                                                                                                    |
-| Password                    | The vCenter user's password                                                                                                                      |
-| CA certificate              | Upload the vCenter CA, or click **Fetch certificate from URL**. Leave empty to use the system CA                                                 |
-| Skip certificate validation | Turn on only for a quick test against a self-signed vCenter                                                                                      |
-| VDDK init image             | Leave empty. This POC does not use the VMware Virtual Disk Development Kit (VDDK); see [Choose a disk copy method](#4-choose-a-disk-copy-method) |
+| Field                       | Value                                                                                            |
+| :---                        | :---                                                                                             |
+| Provider resource name      | `vcenter`                                                                                        |
+| Endpoint type               | **vCenter**                                                                                      |
+| URL                         | `https://vcenter.example.com/sdk`. If you use a CA certificate, the host name must match it      |
+| Username                    | The vCenter user, such as `mtv@vsphere.local`                                                    |
+| Password                    | The vCenter user's password                                                                      |
+| CA certificate              | Upload the vCenter CA, or click **Fetch certificate from URL**. Leave empty to use the system CA |
+| Skip certificate validation | Turn on only for a quick test against a self-signed vCenter                                      |
 
 The provider can take a few minutes to reach **Ready**.
 
@@ -71,7 +70,7 @@ The provider can take a few minutes to reach **Ready**.
 
 ## 4. Choose a disk copy method
 
-This POC does not use VDDK, which Broadcom no longer offers as a public download. MTV copies disks in one of two ways without it:
+MTV copies disks in one of two ways:
 
 | Method                       | Cold migration | Warm migration | Use when                                                                                                                            |
 | :---                         | :---:          | :---:          | :---                                                                                                                                |
@@ -81,9 +80,9 @@ This POC does not use VDDK, which Broadcom no longer offers as a public download
 - **Network copy:** MTV reads the disks from vSphere over HTTPS and converts them with `virt-v2v`. The VMs are powered off for the whole copy, so test with small VMs, or plan a longer downtime for large ones.
 - **Storage copy offload:** the ESXi host tells the array to clone each disk to a new OpenShift volume on the same array, so no disk data crosses the network. The supported arrays are Hitachi Vantara, NetApp ONTAP, Pure Storage FlashArray, Dell PowerMax, PowerFlex, and PowerStore, HPE 3PAR and Primera, Infinidat InfiniBox, and IBM FlashSystem. The target is the array's storage class, not OpenShift Data Foundation.
 
-!!! warning "What needs VDDK"
+!!! warning "Out of scope for this POC"
 
-    Without VDDK, you cannot migrate VMs on vSAN datastores, run warm migration without storage copy offload, or use Deep Inspection. If the POC needs any of these, get VDDK through your VMware account and follow [Creating a VDDK image](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html-single/planning_your_migration_to_red_hat_openshift_virtualization/index#proc_creating-vddk-image_mtv).
+    Leave out VMs on vSAN datastores, warm migration of VMs that are not on a supported array, and Deep Inspection. Neither copy method supports them.
 
 ### Set up storage copy offload
 
@@ -191,7 +190,6 @@ oc adm must-gather --image=registry.redhat.io/migration-toolkit-virtualization/m
 - [VMware prerequisites](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_provider-specific-requirements-for-migration_mtv) — source VM requirements, the full privilege list, and creating a vCenter role.
 - [Planning a migration from VMware vSphere](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-vmware_mtv) — adding providers, network and storage maps, migration networks, and creating migration plans.
 - [Migrating VMware virtual machines by using storage copy offload](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-vmware_mtv#con_about-storage-copy-offload_vmware) — supported arrays, the SSH and VIB clone methods, vendor secret keys, and the offload storage map.
-- [Your move to OpenShift Virtualization doesn't have to wait for VDDK](https://www.redhat.com/en/blog/your-move-red-hat-openshift-virtualization-doesnt-have-wait-vddk) — Red Hat's overview of migrating without VDDK and when you still need it.
 - [Mapping networks and storage in migration plans](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_mapping-networks-storage_mtv) — ownerless and plan-specific maps, and static IP options per vNIC.
 - [Troubleshooting migration](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/migrating_your_virtual_machines_to_red_hat_openshift_virtualization/assembly_troubleshooting-migration_mtv) — logs, error messages, and the must-gather tool.
 - [MTV 5.0 release notes](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/release_notes) — new features, known issues, and fixed issues.
