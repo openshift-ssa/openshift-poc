@@ -30,15 +30,15 @@ In the web console, check **Observe** > **Alerting** and resolve every **Critica
 
 ## 2. Back up etcd
 
-Take the backup on one control plane node, then copy it off the node:
+Take the backup at least 24 hours after the install: a backup taken before the first certificate rotation contains expired certificates. Take it on one control plane node, then copy it off the node:
 
 ```shell
-oc debug --as-root node/cp0.poc.ocp.example.com -- chroot /host bash -c \
+oc debug --as-root node/cp0 -- chroot /host bash -c \
   '/usr/local/bin/cluster-backup.sh /home/core/assets/backup && chown -R core:core /home/core/assets/backup'
 scp -i ~/.ssh/ocp-poc -r core@cp0.poc.ocp.example.com:/home/core/assets/backup ~/poc/etcd-backup-$(date +%F)
 ```
 
-The backup has a snapshot `.db` file and a static pod resources `.tar.gz` file. Keep both. If the cluster uses a proxy, export `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY` in the debug shell first.
+The backup has a snapshot `.db` file and a static pod resources `.tar.gz` file. Keep both. If the cluster uses a proxy, add `export HTTP_PROXY=<proxy_url> HTTPS_PROXY=<proxy_url> NO_PROXY=<no_proxy_list>;` at the start of the `bash -c` string.
 
 ## 3. Prepare Operators and workloads
 

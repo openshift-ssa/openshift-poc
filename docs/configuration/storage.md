@@ -58,7 +58,7 @@ After the install, the cluster has no storage class for persistent volumes. Add 
 
     !!! info "Use the storage VLAN for Ceph traffic (Multus)"
 
-        By default, Ceph traffic uses the pod network. To put it on the storage VLAN, such as `bond1.200`, create `NetworkAttachmentDefinition` objects in `openshift-storage` before you create the storage system, then select **Custom (Multus)** on the **Security and network** page and pick them as the public and cluster networks. See [Multus support](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html-single/planning_your_deployment/index#multi-network-plugin-multus-support_rhodf) in the ODF planning guide.
+        By default, Ceph traffic uses the pod network. To put it on the storage VLAN, such as `bond1.200`, create a `NetworkAttachmentDefinition` in `openshift-storage` before you create the storage system, as in [Creating network attachment definitions](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html-single/managing_and_allocating_storage_resources/index#creating-network-attachment-definitions_rhodf). Then select **Custom (Multus)** on the **Security and network** page. With one storage VLAN, select its NAD as the **Public Network Interface**, and leave **Cluster Network Interface** blank. See [Multus support](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html-single/planning_your_deployment/index#multi-network-plugin-multus-support_rhodf) in the ODF planning guide.
 
     !!! info "Reusing disks from an earlier install"
 
@@ -266,7 +266,7 @@ devices {
 To read the vendor and product strings from a worker that already sees array LUNs:
 
 ```shell
-oc debug node/worker0.poc.ocp.example.com -- chroot /host lsblk -S -o NAME,VENDOR,MODEL,TRAN
+oc debug node/worker0 -- chroot /host lsblk -S -o NAME,VENDOR,MODEL,TRAN
 ```
 
 ### 2. Apply it to the workers
@@ -310,8 +310,8 @@ Keep all arrays in one `multipath.conf` and one `MachineConfig`. A second `Machi
 After the CSI driver is installed and a volume from the array is attached to a pod on the worker:
 
 ```shell
-oc debug node/worker0.poc.ocp.example.com -- chroot /host systemctl is-active multipathd   # active
-oc debug node/worker0.poc.ocp.example.com -- chroot /host multipath -ll
+oc debug node/worker0 -- chroot /host systemctl is-active multipathd   # active
+oc debug node/worker0 -- chroot /host multipath -ll
 ```
 
 Each LUN shows one `mpath` device with two or more paths, all `active ready running`:
@@ -331,17 +331,17 @@ size=10G features='1 queue_if_no_path' hwhandler='1 alua' wp=rw
 
 ## Troubleshooting
 
-| Symptom                                                 | Check                                                                                                                                                                            |
-| :---                                                    | :---                                                                                                                                                                             |
-| The local volume set finds no disks                     | The disks are not empty, or smaller than the minimum disk size. Run `oc debug node/worker0.poc.ocp.example.com -- chroot /host lsblk -f` and look for partitions or file systems |
-| The storage cluster stays `Progressing`                 | Run `oc get pods -n openshift-storage` and look for pods that are `Pending` or crashing. Pending pods usually mean too little worker CPU or memory                               |
-| ODF deployed a minimal cluster                          | The selected nodes have less than 30 CPUs and 72 GiB of memory in total. Add worker resources; see the [Hardware](../prerequisites/hardware.md) page                             |
-| A PVC stays `Pending`                                   | Run `oc describe pvc <name>` and read the events. Check that a default storage class exists, or that the PVC names a valid one                                                   |
-| A PVC is `Bound` but the pod cannot mount it            | For an external array, check the storage network, multipathing, and host registration on the array. Run `oc describe pod <name>` for the error                                   |
-| `multipath -ll` shows no devices                        | Run `oc get mcp worker` and check that the `MachineConfig` finished. Check `/etc/multipath.conf` on the node and that the vendor and product strings match the array             |
-| A LUN shows only one path, or `faulty` paths            | A zoning or network problem, not multipathing. Check FC zoning for every initiator and target WWPN, or iSCSI reachability of every target portal, and host groups on the array   |
-| The worker pool is `Degraded` after the `MachineConfig` | Run `oc describe mcp worker`. Decode the file with `oc get mc 99-worker-multipath -o yaml` and check for syntax errors                                                           |
-| The `MultipleDefaultStorageClasses` alert fires         | More than one storage class has the default annotation. Set it to `false` on all but one                                                                                         |
+| Symptom                                                 | Check                                                                                                                                                                          |
+| :---                                                    | :---                                                                                                                                                                           |
+| The local volume set finds no disks                     | The disks are not empty, or smaller than the minimum disk size. Run `oc debug node/worker0 -- chroot /host lsblk -f` and look for partitions or file systems                   |
+| The storage cluster stays `Progressing`                 | Run `oc get pods -n openshift-storage` and look for pods that are `Pending` or crashing. Pending pods usually mean too little worker CPU or memory                             |
+| ODF deployed a minimal cluster                          | The selected nodes have less than 30 CPUs and 72 GiB of memory in total. Add worker resources; see the [Hardware](../prerequisites/hardware.md) page                           |
+| A PVC stays `Pending`                                   | Run `oc describe pvc <name>` and read the events. Check that a default storage class exists, or that the PVC names a valid one                                                 |
+| A PVC is `Bound` but the pod cannot mount it            | For an external array, check the storage network, multipathing, and host registration on the array. Run `oc describe pod <name>` for the error                                 |
+| `multipath -ll` shows no devices                        | Run `oc get mcp worker` and check that the `MachineConfig` finished. Check `/etc/multipath.conf` on the node and that the vendor and product strings match the array           |
+| A LUN shows only one path, or `faulty` paths            | A zoning or network problem, not multipathing. Check FC zoning for every initiator and target WWPN, or iSCSI reachability of every target portal, and host groups on the array |
+| The worker pool is `Degraded` after the `MachineConfig` | Run `oc describe mcp worker`. Decode the file with `oc get mc 99-worker-multipath -o yaml` and check for syntax errors                                                         |
+| The `MultipleDefaultStorageClasses` alert fires         | More than one storage class has the default annotation. Set it to `false` on all but one                                                                                       |
 
 ## More information
 

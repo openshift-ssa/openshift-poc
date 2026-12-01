@@ -54,7 +54,7 @@ Pick the tab below that matches the plan you chose on the [Networking prerequisi
       name: worker0-eno3
     spec:
       nodeSelector:
-        kubernetes.io/hostname: worker0.poc.ocp.example.com
+        kubernetes.io/hostname: worker0
       desiredState:
         interfaces:
           - name: eno3
@@ -82,7 +82,7 @@ Pick the tab below that matches the plan you chose on the [Networking prerequisi
       name: worker0-eno3-vlan200
     spec:
       nodeSelector:
-        kubernetes.io/hostname: worker0.poc.ocp.example.com
+        kubernetes.io/hostname: worker0
       desiredState:
         interfaces:
           - name: eno3
@@ -121,7 +121,7 @@ Pick the tab below that matches the plan you chose on the [Networking prerequisi
       name: worker0-bond1
     spec:
       nodeSelector:
-        kubernetes.io/hostname: worker0.poc.ocp.example.com
+        kubernetes.io/hostname: worker0
       desiredState:
         interfaces:
           - name: bond1
@@ -156,7 +156,7 @@ Pick the tab below that matches the plan you chose on the [Networking prerequisi
       name: worker0-bond1-vlan200
     spec:
       nodeSelector:
-        kubernetes.io/hostname: worker0.poc.ocp.example.com
+        kubernetes.io/hostname: worker0
       desiredState:
         interfaces:
           - name: bond1
@@ -202,7 +202,7 @@ Pick the tab below that matches the plan you chose on the [Networking prerequisi
       name: worker0-storage
     spec:
       nodeSelector:
-        kubernetes.io/hostname: worker0.poc.ocp.example.com
+        kubernetes.io/hostname: worker0
       desiredState:
         interfaces:
           - name: eno3
@@ -282,7 +282,7 @@ Pick the tab below that matches the plan you chose on the [Networking prerequisi
       name: worker0-bond1
     spec:
       nodeSelector:
-        kubernetes.io/hostname: worker0.poc.ocp.example.com
+        kubernetes.io/hostname: worker0
       desiredState:
         interfaces:
           - name: bond1
@@ -383,8 +383,8 @@ oc get nnce    # one enactment per node and policy, all Available
 Check the interfaces on a node, and test jumbo frames to the storage array without fragmentation:
 
 ```shell
-oc debug node/worker0.poc.ocp.example.com -- chroot /host ip -br addr show
-oc debug node/worker0.poc.ocp.example.com -- chroot /host ping -c 3 -M do -s 8972 <storage_array_ip>
+oc debug node/worker0 -- chroot /host ip -br addr show
+oc debug node/worker0 -- chroot /host ping -c 3 -M do -s 8972 <storage_array_ip>
 ```
 
 A `-s 8972` ping fills a 9000-byte frame. If it fails while a normal ping works, the MTU is not 9000 somewhere along the path.

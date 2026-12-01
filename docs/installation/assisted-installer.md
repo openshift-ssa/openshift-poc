@@ -151,7 +151,7 @@ oc get clusteroperators   # every Operator Available, none Degraded
     Test each control plane disk. The output reports whether the 99th percentile fsync is fast enough for etcd:
 
     ```shell
-    oc debug node/cp0.poc.ocp.example.com -- chroot /host \
+    oc debug node/cp0 -- chroot /host \
       podman run --rm --volume /var/lib/etcd:/var/lib/etcd:Z quay.io/cloud-bulldozer/etcd-perf
     ```
 

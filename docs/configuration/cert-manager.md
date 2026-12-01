@@ -2,11 +2,12 @@
 
 The cert-manager Operator for Red Hat OpenShift issues and renews TLS certificates in the cluster. This page installs it, creates a certificate authority (CA) issuer, and uses it to replace the self-signed certificates on the web console, routes, and the API, so browsers and `oc` trust the cluster without warnings.
 
-| Host name                     | Certificate after this page                      |
-| :---                          | :---                                             |
-| `*.apps.poc.ocp.example.com`  | cert-manager default ingress certificate         |
-| `api.poc.ocp.example.com`     | cert-manager named certificate on the API server |
-| `api-int.poc.ocp.example.com` | Cluster CA. Do not change it                     |
+| Host name                                            | Certificate after this page                      |
+| :---                                                 | :---                                             |
+| `*.apps.poc.ocp.example.com`                         | cert-manager default ingress certificate         |
+| `console-openshift-console.apps.poc.ocp.example.com` | cert-manager certificate on the console route    |
+| `api.poc.ocp.example.com`                            | cert-manager named certificate on the API server |
+| `api-int.poc.ocp.example.com`                        | Cluster CA. Do not change it                     |
 
 ## Before you start
 
@@ -152,7 +153,7 @@ oc patch proxy/cluster --type=merge -p '{"spec":{"trustedCA":{"name":"cluster-ca
       --dry-run=client -o yaml | oc replace -f -
     ```
 
-The machine config pools push the bundle to every node without a reboot. Wait until every pool shows `UPDATED` `True` and every node is `Ready`:
+The machine config pools push the bundle to every node without a reboot, but restart the kubelet and CRI-O, so each node is briefly `NotReady`. Wait until every pool shows `UPDATED` `True` and every node is `Ready`:
 
 ```shell
 oc get mcp -w
@@ -161,7 +162,7 @@ oc get nodes
 
 ## 4. Replace the default ingress certificate
 
-The default ingress certificate covers the web console and every route that does not have its own certificate. Create the certificate in `openshift-ingress`, then point the default Ingress Controller at its secret:
+The default ingress certificate covers every route that does not have its own certificate, except the web console. Create the certificate in `openshift-ingress`, then point the default Ingress Controller at its secret:
 
 ```shell
 oc apply -f - <<'EOF'
@@ -189,6 +190,41 @@ oc wait --for=condition=Ready certificate/ingress-cert -n openshift-ingress --ti
 oc patch ingresscontroller default -n openshift-ingress-operator --type=merge \
   -p '{"spec":{"defaultCertificate":{"name":"ingress-cert"}}}'
 oc rollout status deployment/router-default -n openshift-ingress
+```
+
+The web console route keeps its own self-signed certificate, so the ingress certificate does not cover it. Issue a certificate for the console host in `openshift-config`, and set it on the console route:
+
+```shell
+oc apply -f - <<'EOF'
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: console-cert
+  namespace: openshift-config
+spec:
+  secretName: console-cert
+  dnsNames:
+    - console-openshift-console.apps.poc.ocp.example.com
+  duration: 8760h
+  renewBefore: 360h
+  privateKey:
+    algorithm: RSA
+    size: 2048
+  issuerRef:
+    name: cluster-ca
+    kind: ClusterIssuer
+EOF
+oc wait --for=condition=Ready certificate/console-cert -n openshift-config --timeout=180s
+
+oc patch ingress.config.openshift.io cluster --type=merge -p '
+spec:
+  componentRoutes:
+    - name: console
+      namespace: openshift-console
+      hostname: console-openshift-console.apps.poc.ocp.example.com
+      servingCertKeyPairSecret:
+        name: console-cert
+'
 ```
 
 ## 5. Replace the API server certificate
@@ -251,7 +287,7 @@ Other workstations log in with `oc login https://api.poc.ocp.example.com:6443 --
 ## 6. Verify
 
 ```shell
-oc get certificate -A                           # ingress-cert and api-cert READY True, and cluster-ca for a self-signed root
+oc get certificate -A                           # ingress-cert, console-cert, and api-cert READY True, and cluster-ca for a self-signed root
 for host in console-openshift-console.apps.poc.ocp.example.com:443 api.poc.ocp.example.com:6443; do
   echo | openssl s_client -connect ${host} -servername ${host%:*} -CAfile ca.crt 2>&1 | grep -E 'issuer=|Verify return code'
 done                                            # issuer is your CA, Verify return code: 0 (ok)
@@ -266,6 +302,7 @@ cert-manager renews each certificate 15 days before it expires and updates the s
     ```shell
     oc patch ingresscontroller default -n openshift-ingress-operator --type=json \
       -p '[{"op":"remove","path":"/spec/defaultCertificate"}]'
+    oc patch ingress.config.openshift.io cluster --type=json -p '[{"op":"remove","path":"/spec/componentRoutes"}]'
     oc patch apiserver cluster --type=json -p '[{"op":"remove","path":"/spec/servingCerts/namedCertificates"}]'
     oc get clusteroperator kube-apiserver -w
     ```

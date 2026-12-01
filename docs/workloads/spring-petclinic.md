@@ -11,7 +11,7 @@ Build the Spring PetClinic sample application from source with Source-to-Image (
 
 ## 1. Create a project and the database secret
 
-The secret holds the database connection details. The database and the application both read it, so the password is never in a command line or a manifest:
+The secret holds the database connection details. The database and the application both read it, so you never type or see the password, and it is not in any manifest:
 
 ```shell
 oc new-project poc-petclinic

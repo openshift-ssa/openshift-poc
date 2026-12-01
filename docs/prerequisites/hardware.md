@@ -31,7 +31,7 @@ Set these on every node before the install. Changing them later means draining a
 | Virtualization extensions (Intel VT-x, AMD-V) | Enabled on workers                       | Required by OpenShift Virtualization                                       |
 | No-execute bit (Intel XD, AMD NX)             | Enabled on workers                       | Required by OpenShift Virtualization                                       |
 | System clock                                  | Current date and time                    | Large clock skew breaks certificate checks during the install              |
-| BMC                                           | Redfish or IPMI enabled, with an account | Attaches the ISO, and is used by Fence Agents Remediation if you choose it |
+| BMC                                           | Redfish or IPMI enabled, with an account | Attaches the ISO, and powers nodes on and off                              |
 
 Use the same CPU model on all workers if the POC runs virtual machines; live migration between different CPU models can fail.
 
@@ -47,7 +47,7 @@ To fill in the [prerequisites worksheet](prerequisites.docx) before the install,
 ip -br link                                            # NIC names, state, and MAC addresses
 lsblk -d -o NAME,SIZE,ROTA,TRAN,MODEL,SERIAL,WWN       # Disks, type, serial numbers, and WWNs
 ls -l /dev/disk/by-path/ /dev/disk/by-id/              # Stable disk names
-/usr/lib64/ld-linux-x86-64.so.2 --help | grep x86-64-v # CPU instruction set levels, from the RHEL 9 ISO
+/usr/lib64/ld-linux-x86-64.so.2 --help | grep x86-64-v # CPU instruction set levels, from a RHEL 9 ISO if RHEL 10 does not boot
 cat /sys/class/fc_host/host*/port_name                 # Fibre Channel HBA WWPNs, if the node has FC HBAs
 ```
 

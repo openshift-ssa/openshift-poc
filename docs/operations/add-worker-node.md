@@ -107,12 +107,12 @@ mkdir -p ~/poc/worker3 && cd ~/poc/worker3
                 table-id: 254
     ```
 
-| Field             | Value                                                                                                                            |
-| :---              | :---                                                                                                                             |
-| `hostname`        | The short host name. It must match the DNS record                                                                                |
-| `interfaces`      | Each NIC's name and MAC address. The installer matches the configuration to the server by MAC address                            |
-| `rootDeviceHints` | The install disk, by `serialNumber` or by `deviceName` with a `/dev/disk/by-path/` link. WWN vendor extensions are not supported |
-| `networkConfig`   | The node's static IP address, DNS servers, and default route, in NMState format                                                  |
+| Field             | Value                                                                                                                                                 |
+| :---              | :---                                                                                                                                                  |
+| `hostname`        | The short host name. It must match the DNS record                                                                                                     |
+| `interfaces`      | Each NIC's name and MAC address. The installer matches the configuration to the server by MAC address                                                 |
+| `rootDeviceHints` | The install disk, by `serialNumber`, `wwn` (use `ID_WWN_WITH_EXTENSION` if `udevadm info` shows it), or `deviceName` with a `/dev/disk/by-path/` link |
+| `networkConfig`   | The node's static IP address, DNS servers, and default route, in NMState format                                                                       |
 
 To add several workers at once, add one entry per node under `hosts`.
 
@@ -151,9 +151,9 @@ Run both commands again after a minute for the second round. Approve only CSRs y
 ## 5. Verify the node
 
 ```shell
-oc get nodes                  # worker3.poc.ocp.example.com Ready, role worker
+oc get nodes                  # worker3 Ready, role worker
 oc get mcp worker             # MACHINECOUNT and READYMACHINECOUNT both 4
-oc describe node worker3.poc.ocp.example.com | grep -A6 Allocatable
+oc describe node worker3 | grep -A6 Allocatable
 ```
 
 The node gets every cluster-wide setting automatically, including machine configs for the worker role. Workloads start landing on it as new pods are scheduled; running pods do not move by themselves.
@@ -189,7 +189,7 @@ Nodes added either way are not part of a machine set. To remove one later, drain
 | The monitor shows failed preflight checks                 | Read the message. Common causes are a wrong MAC address, no route to the API VIP, DNS that does not resolve, or no NTP           |
 | The node installs on the wrong disk, or fails to find one | Check `rootDeviceHints`. Boot the server from a RHEL ISO and run `lsblk -o NAME,SERIAL,SIZE` to read the serial number           |
 | No CSRs appear                                            | The node cannot reach `api-int` on port 6443 or the Machine Config Server on 22623. Check the BMC console, the firewall, and DNS |
-| The node is `NotReady` after joining                      | Run `oc describe node worker3.poc.ocp.example.com` and read the conditions. Check that the second round of CSRs is approved      |
+| The node is `NotReady` after joining                      | Run `oc describe node worker3` and read the conditions. Check that the second round of CSRs is approved                          |
 | The node boots the ISO again after installing             | Eject the virtual media and set the boot order to the install disk                                                               |
 
 ## More information

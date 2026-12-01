@@ -20,6 +20,7 @@ Open http://localhost:8000/openshift-poc/.
 | Path                                | Contents                                   |
 | :---                                | :---                                       |
 | `mkdocs.yaml`                       | Site configuration and navigation          |
+| `requirements.txt`                  | Python dependencies for MkDocs             |
 | `AGENTS.md`                         | Project rules for people and AI assistants |
 | `CLAUDE.md`                         | Points Claude Code at `AGENTS.md`          |
 | `docs/index.md`                     | Home page                                  |

@@ -210,7 +210,6 @@ Logging in does not grant any access. Get the admin group into OpenShift, then b
         baseDN: "OU=Groups,DC=example,DC=com"
         scope: sub
         derefAliases: never
-        filter: "(&(objectClass=group)(cn=ocp-*))"
       groupUIDAttribute: dn
       groupNameAttributes:
         - cn
@@ -224,23 +223,23 @@ Logging in does not grant any access. Get the admin group into OpenShift, then b
         - memberOf
     ```
 
-    Save it as `sync.yaml`. To run it from the installation host, change `bindPassword.file` and `ca` to local paths. Preview the sync, then run it:
+    Save it as `sync.yaml`. With `groupUIDAttribute: dn`, the sync cannot filter groups in `groupsQuery`, so list the groups to sync in `allowlist.txt`, one DN per line, such as `CN=ocp-admins,OU=Groups,DC=example,DC=com`. To run it from the installation host, change `bindPassword.file` and `ca` to local paths. Preview the sync, then run it:
 
     ```shell
-    oc adm groups sync --sync-config=sync.yaml             # dry run
-    oc adm groups sync --sync-config=sync.yaml --confirm
+    oc adm groups sync --sync-config=sync.yaml --whitelist=allowlist.txt             # dry run
+    oc adm groups sync --sync-config=sync.yaml --whitelist=allowlist.txt --confirm
     oc get groups
     ```
 
     !!! info "Sync groups every 30 minutes with a cron job"
 
-        Copy `ldap-secret` and `ca-config-map` from `openshift-config` to a new `ldap-sync` project, and store the sync file, with the paths shown above, in a config map:
+        Copy `ldap-secret` and `ca-config-map` from `openshift-config` to a new `ldap-sync` project, and store the sync file, with the paths shown above, and the allowlist in a config map:
 
         ```shell
         oc new-project ldap-sync
         oc create secret generic ldap-secret --from-literal=bindPassword='<bind_password>' -n ldap-sync
         oc create configmap ca-config-map --from-file=ca.crt=ldap-ca.crt -n ldap-sync
-        oc create configmap ldap-group-syncer --from-file=sync.yaml=sync.yaml -n ldap-sync
+        oc create configmap ldap-group-syncer --from-file=sync.yaml=sync.yaml --from-file=allowlist.txt=allowlist.txt -n ldap-sync
         ```
 
         If the LDAP server uses a public CA, skip `ca-config-map`, and remove the `ca:` line from `sync.yaml` and the `ldap-ca` volume and mount from the cron job.
@@ -299,7 +298,7 @@ Logging in does not grant any access. Get the admin group into OpenShift, then b
                       command:
                         - /bin/bash
                         - -c
-                        - oc adm groups sync --sync-config=/etc/config/sync.yaml --confirm
+                        - oc adm groups sync --sync-config=/etc/config/sync.yaml --whitelist=/etc/config/allowlist.txt --confirm
                       volumeMounts:
                         - name: ldap-sync-volume
                           mountPath: /etc/config

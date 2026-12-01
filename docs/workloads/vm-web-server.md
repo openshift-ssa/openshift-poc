@@ -13,7 +13,7 @@ Create a Red Hat Enterprise Linux (RHEL) 9 virtual machine that runs a web serve
 
 - `virtctl` is installed on the installation host. Download it from **?** > **Command Line Tools** in the web console.
 - You have the SSH key pair `~/.ssh/ocp-poc` from the installation.
-- To live-migrate in step 4, you need the `cluster-admin` role or the `kubevirt.io:migrate` cluster role. A cluster administrator can grant it with `oc create rolebinding kvmigrate --clusterrole=kubevirt.io:migrate --user=<user> -n poc-vm`.
+- To live-migrate in step 4, you need the `cluster-admin` role or the `kubevirt.io:migrate` cluster role. A cluster administrator can grant it after you create the project in step 1, with `oc create rolebinding kvmigrate --clusterrole=kubevirt.io:migrate --user=<user> -n poc-vm`.
 
 ## 1. Create the VM
 

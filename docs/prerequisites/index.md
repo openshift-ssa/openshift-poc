@@ -9,7 +9,7 @@ Requirements to meet before you install OpenShift 5, including infrastructure, n
 - [Hardware](hardware.md): node counts, CPU, memory, disks, NICs, BIOS settings, and how to read each node's hardware details
 - [Storage](storage.md): storage options, capacity for platform services, external array details
 - [Networking](networking.md): IP and node plan, network decisions, DNS, firewall, internet, and proxy
-- [Integrations](integrations.md): accounts, certificates, and firewall rules for the identity provider, secret store, PKI, vCenter, and BMCs
+- [Integrations](integrations.md): accounts, certificates, and firewall rules for the identity provider, secret store, PKI, vCenter, and the data plane switch ports
 - [Installation host](installation-host.md): host requirements and how to install the required tools
 
 ## Order of work

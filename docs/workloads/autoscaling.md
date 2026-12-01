@@ -320,12 +320,12 @@ The recommender reacts more slowly than the HPA by design: it works from a usage
 
 Do not let an HPA and a VPA both act on CPU or memory for the same deployment. The VPA raises the request, which lowers the HPA's utilization percentage, which removes pods, which raises use per pod: they fight. Instead:
 
-| Workload                                                    | Use                                                                                                              |
-| :---                                                        | :---                                                                                                             |
-| Stateless, and load varies, such as a web frontend          | HPA on CPU. Run a VPA in `Off` mode for a while first to set the right requests, then delete the VPA             |
-| A single instance that cannot scale out, such as a database | VPA in `InPlaceOrRecreate` or `Initial` mode. Run two replicas, or set `minReplicas` on the VPA instance for one |
-| Requests are unknown, such as an application being migrated | VPA in `Off` mode, then set the requests from its recommendation                                                 |
-| Scale on queue length or requests per second, not CPU       | The Custom Metrics Autoscaler Operator for horizontal scaling. A VPA on CPU and memory can then run alongside it |
+| Workload                                                    | Use                                                                                                                                                      |
+| :---                                                        | :---                                                                                                                                                     |
+| Stateless, and load varies, such as a web frontend          | HPA on CPU. Run a VPA in `Off` mode for a while first to set the right requests, then delete the VPA                                                     |
+| A single instance that cannot scale out, such as a database | VPA in `Initial` mode, or `InPlaceOrRecreate` after you set `minReplicas: 1` on the VPA instance. A resize that cannot happen in place recreates the pod |
+| Requests are unknown, such as an application being migrated | VPA in `Off` mode, then set the requests from its recommendation                                                                                         |
+| Scale on queue length or requests per second, not CPU       | The Custom Metrics Autoscaler Operator for horizontal scaling. A VPA on CPU and memory can then run alongside it                                         |
 
 ## Clean up
 
@@ -352,4 +352,4 @@ To remove the VPA, uninstall the Operator from **Ecosystem** > **Installed Opera
 - [Automatically scaling pods with the horizontal pod autoscaler](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/working-with-pods#nodes-pods-autoscaling) — supported metrics, scaling policies and stabilization windows, memory-based scaling, and HPA status conditions.
 - [Automatically adjust pod resource levels with the vertical pod autoscaler](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/working-with-pods#nodes-pods-vertical-autoscaler-about_nodes-pods-vertical-autoscaler) — VPA modes, the in-place mode and when it falls back to recreating pods, the instance settings such as `minReplicas`, and tuning the recommender.
 - [Adjust pod resource levels without pod disruption](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/working-with-pods#nodes-pods-adjust-resources-in-place) — in-place pod resize and container resize policies.
-- [Custom Metrics Autoscaler Operator](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/automatically-scaling-pods-with-the-custom-metrics-autoscaler-operator) — scaling on Prometheus queries, Kafka lag, and other event sources, including to zero.
+- [Custom Metrics Autoscaler Operator](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/automatically-scaling-pods-with-the-custom-metrics-autoscaler-operator) — scaling on Prometheus queries, Kafka lag, CPU, and memory, including scaling to zero.

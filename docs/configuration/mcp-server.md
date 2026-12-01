@@ -53,7 +53,7 @@ Cloud connectors need the gateway on the public internet on port 443, which is r
 
 - Your organization has approved the LLM provider and the assistant, as in the warning above.
 - You are logged in to the web console and with `oc` as a user with the `cluster-admin` role.
-- For per-user login: a Red Hat build of Keycloak or Microsoft Entra ID tenant, and the cluster configured to trust it as an external OIDC provider. Without one, you can test with your own OpenShift token, as shown in step 3.
+- For per-user login: a Red Hat build of Keycloak or Microsoft Entra ID tenant, and the cluster configured to trust it as an external OIDC provider. This is direct authentication, not the OAuth identity provider on the [Identity](identity.md) page; with the OAuth server, configure token exchange as described in the MCP server chapter. Without one, you can test with your own OpenShift token, as shown in step 3.
 - The installation host reaches the cluster's `*.apps` routes on port 443 and trusts the ingress certificate. If you replaced it as on the [Certificate management](cert-manager.md) page, distribute that CA.
 
 ## 1. Deploy the MCP server and gateway
@@ -62,7 +62,7 @@ Install the Operators in the web console from **Ecosystem** > **Software Catalog
 
 1. **MCP gateway:** install the Red Hat Connectivity Link Operator and the MCP gateway. See [Install the MCP gateway](https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.4/html/install_the_mcp_gateway/index).
 2. **MCP Lifecycle Operator:** install Red Hat OpenShift AI and enable MCP server lifecycle management. The OpenShift 5.0 docs require the **beta** channel and version **3.6.0-ae.2** for this step. See [Enable MCP server lifecycle management](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/working_with_the_mcp_catalog/enabling-mcp-lifecycle-management).
-3. **MCP server:** deploy **MCP server for Red Hat OpenShift** from the MCP Catalog in OpenShift AI. It runs in the `openshift-mcp-server` namespace. See [Deploy MCP servers from the MCP Catalog](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/working_with_the_mcp_catalog/deploying-and-managing-mcp-servers#deploying-mcp-servers-from-the-mcp-catalog_deploying-mcp-servers).
+3. **MCP server:** deploy **MCP server for Red Hat OpenShift** from the MCP Catalog in OpenShift AI. Deploy it into a project named `openshift-mcp-server`; the rest of this page uses that name. See [Deploy MCP servers from the MCP Catalog](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/working_with_the_mcp_catalog/deploying-and-managing-mcp-servers#deploying-mcp-servers-from-the-mcp-catalog_deploying-mcp-servers).
 4. **Register the server with the gateway:** create the `HTTPRoute` and the `MCPServerRegistration`, as in [Configure the MCP gateway](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/ai_applications/mcp-server).
 5. **Login:** set up gateway authentication and authorization with your identity provider, as in the same chapter.
 

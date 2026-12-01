@@ -14,7 +14,7 @@ Both options give the cluster the same thing: a registry host that serves Red Ha
 ## Before you start
 
 - Complete the [Prerequisites](../prerequisites/index.md) and fill in the disconnected rows of the [prerequisites worksheet](../prerequisites/prerequisites.docx). DNS and NTP must be served from inside your network.
-- The registry has a DNS name that the nodes and the installation host resolve, such as `registry.ocp.example.com`, and a TLS certificate. Get its CA certificate as a PEM file, such as `~/poc/registry-ca.pem`.
+- The registry has a DNS name that the nodes and the installation host resolve, such as `registry.ocp.example.com`, and a TLS certificate. Get its CA certificate as a PEM file, such as `~/poc/registry-ca.pem`. For a new mirror registry, step 1 creates it.
 - The firewall lets every node and the installation host reach the registry port, such as TCP 8443 for the mirror registry.
 - The installation host trusts the registry CA, because `openshift-install` reads release content from the registry: `sudo cp ~/poc/registry-ca.pem /etc/pki/ca-trust/source/anchors/ && sudo update-ca-trust`.
 - The installation host has `oc`, `openshift-install`, and `nmstatectl`, as on the [Installation host](../prerequisites/installation-host.md) page. On a fully air-gapped network, download them on a connected machine and carry them in with the images.
@@ -30,7 +30,7 @@ Both options give the cluster the same thing: a registry host that serves Red Ha
 
     Run the steps on a host that can reach both the internet and the registry. On a fully air-gapped network, run the mirror-to-disk step on a connected host, carry the archive in, and run disk-to-mirror inside.
 
-    **Install the mirror registry.** Skip this if you already have a registry, such as Red Hat Quay, Harbor, or Artifactory with a local Docker repository. The *mirror registry for Red Hat OpenShift* is included with the subscription. It needs RHEL 9 or later, Podman 4.4 or later, a fully qualified host name, and at least 50 GB of disk; plan for up to 1 TB if you mirror several releases and Operators. Download `mirror-registry-amd64.tar.gz` from the [Hybrid Cloud Console downloads](https://console.redhat.com/openshift/downloads#tool-mirror-registry) page.
+    **Install the mirror registry.** Skip this if you already have a registry, such as Red Hat Quay, Harbor, or Artifactory with a local Docker repository. The mirror registry for Red Hat OpenShift is included with the subscription. It needs RHEL 9 or later, Podman 4.4 or later, a fully qualified host name, and at least 50 GB of disk; plan for up to 1 TB if you mirror several releases and Operators. Download `mirror-registry-amd64.tar.gz` from the [Hybrid Cloud Console downloads](https://console.redhat.com/openshift/downloads#tool-mirror-registry) page.
 
     ```shell
     tar -xzf mirror-registry-amd64.tar.gz && chmod +x mirror-registry
@@ -61,7 +61,7 @@ Both options give the cluster the same thing: a registry host that serves Red Ha
     podman login --authfile $XDG_RUNTIME_DIR/containers/auth.json -u admin registry.ocp.example.com:8443
     ```
 
-    **Create the image set configuration.** Set `minVersion` and `maxVersion` to the version that `openshift-install version` reports, and list the Operators the POC uses. Find package names with `oc mirror list operators --catalog=registry.redhat.io/redhat/redhat-operator-index:v5.0 --v2`. oc-mirror v2 does not add dependencies, so also list every package an Operator depends on, such as the ODF packages below; check the Operator's documentation for its list. Save it as `imageset-config.yaml`:
+    **Create the image set configuration.** Set `minVersion` and `maxVersion` to the version that `openshift-install version` reports, and list the Operators the POC uses. Find package names with `oc mirror list operators --catalog=registry.redhat.io/redhat/redhat-operator-index:v5.0 --v2`. oc-mirror v2 does not add dependencies, so also list every package an Operator depends on, such as the ODF packages below; check the Operator's documentation for its list. Also add the packages for the other Operators you install from the Configuration and Workloads pages, such as cert-manager, External Secrets, Workload Availability, and the Vertical Pod Autoscaler. Save it as `imageset-config.yaml`:
 
     ```yaml
     kind: ImageSetConfiguration
@@ -87,6 +87,8 @@ Both options give the cluster the same thing: a registry host that serves Red Ha
             - name: recipe
             - name: rook-ceph-operator
             - name: cephcsi-operator
+            - name: odf-external-snapshotter-operator
+            - name: ocs-tls-profiles
             - name: local-storage-operator
             - name: kubevirt-hyperconverged
             - name: mtv-operator
@@ -253,7 +255,7 @@ On each node, the agent console checks that it can pull the release image. In a 
     oc get clustercatalog
     ```
 
-    With `graph: true`, the apply reports an error for the `UpdateService` file until the OpenShift Update Service Operator is installed; the other files still apply. The mirrored Operators then appear in **Ecosystem** > **Software Catalog**. To add Operators or a newer release later, edit `imageset-config.yaml`, run `oc mirror` again, and apply the new `cluster-resources` files.
+    With `graph: true`, the apply reports an error for the `UpdateService` file until the OpenShift Update Service Operator is installed; the other files still apply. The mirrored Operators then appear in **Ecosystem** > **Software Catalog**. OpenShift Data Foundation needs the catalog source to be named `redhat-operators`: if `oc get catalogsource -n openshift-marketplace` shows another name, create a copy named `redhat-operators` with the same `spec.image`. To add Operators or a newer release later, edit `imageset-config.yaml`, run `oc mirror` again, and apply the new `cluster-resources` files.
 
 === "Pull-through cache"
 

@@ -11,7 +11,8 @@ Microsegmentation limits which workloads can talk to each other, so a compromise
 ## Before you start
 
 - You are logged in with `oc` as a user who can create projects. Part 3 also needs the `cluster-admin` role once, to enable multi-network policy.
-- To live-migrate the VM in part 2, you need the `cluster-admin` role or the `kubevirt.io:migrate` cluster role. A cluster administrator can grant it with `oc create rolebinding kvmigrate --clusterrole=kubevirt.io:migrate --user=<user> -n microseg-vm`.
+- To live-migrate the VM in part 2, you need the `cluster-admin` role or the `kubevirt.io:migrate` cluster role. A cluster administrator can grant it after you create the project in part 2, with `oc create rolebinding kvmigrate --clusterrole=kubevirt.io:migrate --user=<user> -n microseg-vm`.
+- For parts 2 and 3: `virtctl` is installed, for the live migration and console steps.
 - For parts 2 and 3: OpenShift Virtualization is installed, and the `rhel9` boot source is available. See [OpenShift Virtualization](../configuration/virtualization.md). Check with:
 
     ```shell
@@ -664,7 +665,7 @@ EOF
 oc get multi-networkpolicy -n microseg-vm
 ```
 
-On a real VLAN, use the client subnet instead of a single address, such as a jump host range or an application tier's subnet.
+On a real VLAN, use the client subnet instead of a single address, such as a jump host range or an application tier's subnet. Without `subnets` in the NAD, OVN-Kubernetes does not stop a workload from using another workload's IP address on this network, so treat `ipBlock` rules here as segmentation, not identity.
 
 ### 3.6 Test again
 
@@ -699,7 +700,7 @@ Leave multi-network policy enabled if you plan to use it. To turn it off, set `u
 ## More information
 
 - [Network policy](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/network_security/network-policy) — creating, viewing, and editing network policies, default policies for new projects, and multitenant isolation.
-- [Admin network policy](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/network_security/admin-network-policy) — cluster-wide policies that a cluster administrator sets and project owners cannot override.
+- [Admin network policy](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/network_security/admin-network-policy) — AdminNetworkPolicy and BaselineAdminNetworkPolicy: cluster-wide rules that apply before and after project network policies.
 - [Secondary networks](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/multiple_networks/secondary-networks) — OVN-Kubernetes layer 2 and localnet networks, and configuring multi-network policy.
 - [Connecting a VM to an OVN-Kubernetes layer 2 secondary network](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/networking#virt-connecting-vm-to-ovn-secondary-network) — the layer 2 NAD for VMs, IP addressing, and multi-network policy limits for VMs.
 - [Zero trust networking](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/network_security/zero-trust-networking) — how network policy fits with other OpenShift security controls.

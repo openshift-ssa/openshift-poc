@@ -1,18 +1,19 @@
 # Migration Toolkit for Virtualization
 
-Migration Toolkit for Virtualization (MTV) moves virtual machines from VMware vSphere and other platforms to OpenShift Virtualization. This page installs MTV 5.0, connects it to vCenter, and creates the network and storage maps that migration plans use. Running migrations is covered in the Workloads section.
+Migration Toolkit for Virtualization (MTV) moves virtual machines from VMware vSphere and other platforms to OpenShift Virtualization. This page installs MTV 5.0, connects it to vCenter, and creates the network and storage maps that migration plans use. To create and run migration plans, see [Migrating from VMware vSphere](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/migrating_your_virtual_machines_to_red_hat_openshift_virtualization/assembly_migrating-from-vmware_mtv).
 
 ## Before you start
 
 - You are logged in to the web console and with `oc` as a user with the `cluster-admin` role.
 - OpenShift Virtualization is installed, and the VM network on VLAN 100 exists. See [OpenShift Virtualization](virtualization.md).
 - A default storage class exists. See [Storage](storage.md).
-- The firewall lets the OpenShift nodes reach vCenter and the ESXi hosts that run the source VMs. See [Firewall](../prerequisites/networking.md#requests-for-other-teams) on the Networking prerequisites page.
+- The firewall lets the OpenShift nodes reach vCenter and the ESXi hosts that run the source VMs. See [Firewall rules](../prerequisites/integrations.md#firewall-rules) on the Integrations prerequisites page.
 
     | Port | Protocol | From            | To                       | Purpose                                                  |
     | :--- | :---     | :---            | :---                     | :---                                                     |
     | 443  | TCP      | OpenShift nodes | vCenter                  | Provider inventory, disk transfer login                  |
-    | 443  | TCP      | OpenShift nodes | ESXi hosts               | Disk transfer                                            |
+    | 443  | TCP      | OpenShift nodes | ESXi hosts               | Disk transfer authentication                             |
+    | 902  | TCP      | OpenShift nodes | ESXi hosts               | Disk transfer data copy                                  |
     | 22   | TCP      | OpenShift nodes | ESXi hosts               | Storage copy offload, SSH clone method                   |
     | 443  | TCP      | OpenShift nodes | Storage array management | Storage copy offload, array API. Check the vendor's port |
 
@@ -34,7 +35,7 @@ The `ForkliftController` starts the MTV controller, API, validation, and console
 
 1. When the **Create ForkliftController** button becomes active, click it.
 2. Keep the default settings and click **Create**.
-3. When the console prompts you to reload the page, reload it. **Migration for Virtualization** appears under **Virtualization** in the navigation.
+3. When the console prompts you to reload the page, reload it. **Migration for Virtualization** appears in the navigation.
 
 Confirm that the Operator and its pods are running:
 
@@ -52,15 +53,16 @@ The local cluster is already available as a destination provider named `host` in
 2. Click **Create Provider**, select the `openshift-mtv` project, and click **VMware**.
 3. Fill in the fields below and click **Create provider**.
 
-| Field                       | Value                                                                                            |
-| :---                        | :---                                                                                             |
-| Provider resource name      | `vcenter`                                                                                        |
-| Endpoint type               | **vCenter**                                                                                      |
-| URL                         | `https://vcenter.example.com/sdk`. If you use a CA certificate, the host name must match it      |
-| Username                    | The vCenter user, such as `mtv@vsphere.local`                                                    |
-| Password                    | The vCenter user's password                                                                      |
-| CA certificate              | Upload the vCenter CA, or click **Fetch certificate from URL**. Leave empty to use the system CA |
-| Skip certificate validation | Turn on only for a quick test against a self-signed vCenter                                      |
+| Field                       | Value                                                                                                       |
+| :---                        | :---                                                                                                        |
+| Provider resource name      | `vcenter`                                                                                                   |
+| Endpoint type               | **vCenter**                                                                                                 |
+| URL                         | `https://vcenter.example.com/sdk`. If you use a CA certificate, the host name must match it                 |
+| Username                    | The vCenter user, such as `mtv@vsphere.local`                                                               |
+| Password                    | The vCenter user's password                                                                                 |
+| CA certificate              | Upload the vCenter CA, or click **Fetch certificate from URL**. Leave empty to use the system CA            |
+| Skip certificate validation | Turn on only for a quick test against a self-signed vCenter                                                 |
+| SDK acceleration            | Select the option to skip SDK acceleration. This POC copies disks with network copy or storage copy offload |
 
 The provider can take a few minutes to reach **Ready**.
 
@@ -70,19 +72,19 @@ The provider can take a few minutes to reach **Ready**.
 
 ## 4. Choose a disk copy method
 
-MTV copies disks in one of two ways:
+For cold migration, MTV copies disks in one of two ways:
 
-| Method                       | Cold migration | Warm migration | Use when                                                                                                                            |
-| :---                         | :---:          | :---:          | :---                                                                                                                                |
-| Network copy (default)       | Yes            | No             | Any VM on a VMFS or NFS datastore. Nothing extra to set up, but slower than storage copy offload                                    |
-| Storage copy offload (XCOPY) | Yes            | Yes            | The VMs are on an iSCSI or Fibre Channel datastore on a supported array, and the cluster uses the same array through its CSI driver |
+| Method                       | Use when                                                                                                                            |
+| :---                         | :---                                                                                                                                |
+| Network copy (default)       | Any VM that is not on vSAN. Nothing extra to set up, but slower than storage copy offload                                           |
+| Storage copy offload (XCOPY) | The VMs are on an iSCSI or Fibre Channel datastore on a supported array, and the cluster uses the same array through its CSI driver |
 
-- **Network copy:** MTV reads the disks from vSphere over HTTPS and converts them with `virt-v2v`. The VMs are powered off for the whole copy, so test with small VMs, or plan a longer downtime for large ones.
-- **Storage copy offload:** the ESXi host tells the array to clone each disk to a new OpenShift volume on the same array, so no disk data crosses the network. The supported arrays are Hitachi Vantara, NetApp ONTAP, Pure Storage FlashArray, Dell PowerMax, PowerFlex, and PowerStore, HPE 3PAR and Primera, Infinidat InfiniBox, and IBM FlashSystem. The target is the array's storage class, not OpenShift Data Foundation.
+- **Network copy:** MTV copies the disks from vSphere over the network and converts them with `virt-v2v`. The VMs are powered off for the whole copy, so test with small VMs, or plan a longer downtime for large ones.
+- **Storage copy offload:** the ESXi host tells the array to clone each disk to a new OpenShift volume on the same array, so no disk data crosses the network. The supported arrays are Hitachi Vantara, NetApp ONTAP, Pure Storage FlashArray, Dell PowerMax, PowerFlex, and PowerStore, HPE 3PAR and Primera, Infinidat InfiniBox, and IBM FlashSystem. The target is the array's storage class, not OpenShift Data Foundation. Storage copy offload also supports warm migration. Warm migration needs changed block tracking (CBT) on each source VM and each VM disk, snapshot management privileges for the vCenter user, and a disk transfer component outside this POC's scope.
 
 !!! warning "Out of scope for this POC"
 
-    Leave out VMs on vSAN datastores, warm migration of VMs that are not on a supported array, and Deep Inspection. Neither copy method supports them.
+    Plan cold migrations only. Leave out warm migration, VMs on vSAN datastores, and Deep Inspection: they need a disk transfer component that this POC does not use.
 
 ### Set up storage copy offload
 
@@ -152,6 +154,7 @@ A storage map sends the disks from each source datastore to a storage class.
     - **Microsoft Hyper-V** on Windows Server 2019 or later. See [Planning a migration from Microsoft Hyper-V](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-hyperv_mtv).
     - **Another OpenShift Virtualization cluster**, including live migration between clusters. See [Planning a migration from OpenShift Virtualization](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-cnv_mtv).
     - **Amazon EC2** (Technology Preview). See [Planning a migration from AWS EC2](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-aws_mtv).
+    - **Nutanix** (Technology Preview). See the [MTV 5.0 release notes](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/release_notes/ref_rn-5-0_release-notes).
 
 ## 7. Verify
 

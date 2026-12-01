@@ -30,7 +30,7 @@ Fill in these tables before the install. The example values are used throughout 
 
 Give every node a static IP address. Both installers apply each node's static network configuration by matching its MAC address. Do not reuse node addresses for the VIPs, gateway, DNS servers, or installation host.
 
-OpenShift also uses internal pod (`10.128.0.0/14`, host prefix `/23`) and service (`172.30.0.0/16`) networks. They are not routed outside the cluster, but they **must not overlap** with the machine network or any network the cluster needs to reach. Keep the defaults unless they overlap; you can change them only at install time.
+OpenShift also uses internal pod (`10.128.0.0/14`, host prefix `/23`) and service (`172.30.0.0/16`) networks. They are not routed outside the cluster, but they **must not overlap** with the machine network or any network the cluster needs to reach. Keep the defaults unless they overlap. You can expand the pod network after the install, but you cannot move either network to a different range, so choose now. OVN-Kubernetes also uses `100.64.0.0/16`, `100.88.0.0/16`, and `169.254.0.0/17` internally: the machine network and any network the cluster reaches **must not overlap** them either.
 
 ## Decisions
 
@@ -82,19 +82,18 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
 
     Open these ports for traffic that crosses a firewall:
 
-    | Port     | Protocol | From                     | To              | Purpose                                    |
-    | :---     | :---     | :---                     | :---            | :---                                       |
-    | 6443     | TCP      | Users, installation host | API VIP         | Kubernetes API and `oc`                    |
-    | 443      | TCP      | Users                    | Ingress VIP     | Web console and application routes (HTTPS) |
-    | 80       | TCP      | Users                    | Ingress VIP     | Application routes (HTTP)                  |
-    | 22623    | TCP      | Nodes                    | API VIP         | Machine Config Server (TLS)                |
-    | 22624    | TCP      | Nodes                    | API VIP         | Machine Config Server (non-TLS)            |
-    | 8090     | TCP      | All nodes                | Rendezvous host | Agent-based Installer only, during install |
-    | 123      | UDP      | Nodes                    | NTP servers     | Time synchronization                       |
-    | 53       | TCP/UDP  | Nodes                    | DNS servers     | Name resolution                            |
-    | 443      | TCP      | Installation host        | Node BMCs       | Redfish virtual media for booting the ISO  |
-    | 623      | UDP      | Installation host        | Node BMCs       | IPMI power control, if used                |
-    | 623, 443 | UDP, TCP | All nodes                | Node BMCs       | Fence Agents Remediation, if you use it    |
+    | Port  | Protocol | From                     | To              | Purpose                                    |
+    | :---  | :---     | :---                     | :---            | :---                                       |
+    | 6443  | TCP      | Users, installation host | API VIP         | Kubernetes API and `oc`                    |
+    | 443   | TCP      | Users                    | Ingress VIP     | Web console and application routes (HTTPS) |
+    | 80    | TCP      | Users                    | Ingress VIP     | Application routes (HTTP)                  |
+    | 22623 | TCP      | Nodes                    | API VIP         | Machine Config Server (TLS)                |
+    | 22624 | TCP      | Nodes                    | API VIP         | Machine Config Server (non-TLS)            |
+    | 8090  | TCP      | All nodes                | Rendezvous host | Agent-based Installer only, during install |
+    | 123   | UDP      | Nodes                    | NTP servers     | Time synchronization                       |
+    | 53    | TCP/UDP  | Nodes                    | DNS servers     | Name resolution                            |
+    | 443   | TCP      | Installation host        | Node BMCs       | Redfish virtual media for booting the ISO  |
+    | 623   | UDP      | Installation host        | Node BMCs       | IPMI power control, if used                |
 
     Allow all traffic between the cluster nodes if you can.
 
