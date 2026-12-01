@@ -23,6 +23,7 @@
   --rh-success-green-50: #63993d;
   --rh-purple-50: #5e40be;
   --rh-teal-50: #37a3a3;
+  --rh-orange-40: #f5921b;
 }
 
 /* Light scheme */
@@ -112,4 +113,30 @@
 
 .md-typeset table:not([class]) th {
   white-space: nowrap;
+}
+
+/* Admonitions in Red Hat colors instead of Material's defaults.
+ * Info and tip: purple. Note: interaction blue. Question: teal.
+ * Warning: orange-40. Success: success green. Danger types: see above. */
+.md-typeset .admonition:is(.note, .abstract, .info, .tip, .question, .warning, .success),
+.md-typeset details:is(.note, .abstract, .info, .tip, .question, .warning, .success) {
+  --rh-admonition-color: var(--rh-purple-50);
+  border-color: var(--rh-admonition-color);
+}
+
+.md-typeset :is(.admonition, details).note { --rh-admonition-color: var(--rh-interaction-blue-50); }
+.md-typeset :is(.admonition, details).question { --rh-admonition-color: var(--rh-teal-50); }
+.md-typeset :is(.admonition, details).warning { --rh-admonition-color: var(--rh-orange-40); }
+.md-typeset :is(.admonition, details).success { --rh-admonition-color: var(--rh-success-green-50); }
+
+.md-typeset :is(.note, .abstract, .info, .tip, .question, .warning, .success) > :is(.admonition-title, summary) {
+  background-color: color-mix(in srgb, var(--rh-admonition-color) 10%, transparent);
+}
+
+.md-typeset :is(.note, .abstract, .info, .tip, .question, .warning, .success) > :is(.admonition-title, summary)::before {
+  background-color: var(--rh-admonition-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset :is(.admonition, details).note {
+  --rh-admonition-color: var(--rh-interaction-blue-30);
 }

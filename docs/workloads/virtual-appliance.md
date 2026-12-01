@@ -94,7 +94,7 @@ oc get dv,pvc -n poc-appliance    # PHASE Succeeded, PVC Bound
 
 ## 4. Create the VM
 
-Set the CPU, memory, and firmware from step 1. This example attaches the appliance to the pod network, for access through a route, and to the `vlan100` virtual machine network, for a static IP address on your data center network. Create the `vlan100` network attachment definition in this project first, as on the [OpenShift Virtualization](../configuration/virtualization.md#4-create-the-virtual-machine-network) page, or remove it from the YAML.
+Set the CPU, memory, and firmware from step 1. This example attaches the appliance to the pod network, for access through a route, and to the `vlan100` virtual machine network, for a static IP address on your data center network. Create the `vlan100` network attachment definition in this project first, as on the [OpenShift Virtualization](../configuration/virtualization.md#4-create-the-virtual-machine-network) page with `metadata.namespace` changed to `poc-appliance`, or remove it from the YAML.
 
 ```shell
 oc apply -n poc-appliance -f - <<'EOF'

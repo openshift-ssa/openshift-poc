@@ -1,10 +1,11 @@
-# External Secrets Operator
+# External Secrets
 
 The External Secrets Operator for Red Hat OpenShift reads secrets from an external secret store, such as HashiCorp Vault or AWS Secrets Manager, and keeps them in sync as Kubernetes secrets. Applications use the Kubernetes secret and never talk to the secret store themselves.
 
 ## Before you start
 
 - You are logged in to the web console and with `oc` as a user with the `cluster-admin` role.
+- If the POC uses the cert-manager Operator, install it first, as on the [Certificate management](cert-manager.md) page. If you install it after this Operator, restart the `external-secrets-operator` pod.
 - The community External Secrets Operator is not installed. Run only one External Secrets Operator in a cluster; uninstall the community Operator first.
 - You have the secret store URL, a credential that can read secrets, and a test secret to sync, such as `poc/demo` with a `password` key in Vault.
 - The firewall lets the worker nodes reach the secret store, such as TCP 8200 or 443 to Vault.
@@ -248,4 +249,3 @@ oc annotate externalsecret demo -n poc-apps force-sync=$(date +%s) --overwrite
 
 - [External Secrets Operator for Red Hat OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/external-secrets-operator-for-red-hat-openshift) — supported secret stores, installing the Operator and the instance, network policies, proxy, private CAs, monitoring, and the `ExternalSecretsConfig` API.
 - [External Secrets Management Console Plug-in](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/external-secrets-management-console-plug-in) — a Technology Preview web console view of secret stores and external secrets.
-- [External Secrets provider guides](https://external-secrets.io/latest/provider/hashicorp-vault/) — upstream `SecretStore` options for each secret store, including Vault Kubernetes authentication.

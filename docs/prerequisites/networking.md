@@ -12,7 +12,7 @@ Fill in these tables before the install. The example values are used throughout 
 | Base domain     | `ocp.example.com` | The cluster domain is `<cluster_name>.<base_domain>`                                                   |
 | Machine network | `10.1.0.0/24`     | Must contain all node IPs and both VIPs; cannot be changed after install                               |
 | Default gateway | `10.1.0.1`        |                                                                                                        |
-| VLAN ID         | `100`             | Only if node switch ports are trunked; leave blank for access ports                                    |
+| VLAN ID         | `10`              | Only if node switch ports are trunked; leave blank for access ports                                    |
 | API VIP         | `10.1.0.5`        | Unused address in the machine network                                                                  |
 | Ingress VIP     | `10.1.0.6`        | Unused address in the machine network                                                                  |
 | DNS servers     | `10.1.0.2`        | Existing servers where you can create the [DNS records](#requests-for-other-teams)                     |

@@ -1,8 +1,12 @@
 # Installation host
 
-The installation host is the machine the POC team works from: it stores the install files, holds the ISO image the nodes boot from, and runs `oc` against the cluster after installation. We recommend a dedicated, shared Red Hat Enterprise Linux (RHEL) 10 Workstation host so the POC team does not depend on any one laptop.
+The installation host is the machine the POC team works from: it stores the install files, holds the ISO image the nodes boot from, and runs `oc` against the cluster after installation. Use a dedicated, shared Red Hat Enterprise Linux (RHEL) 10 Workstation host so the POC team does not depend on any one laptop.
 
 The software you need depends on the install method. The **Assisted Installer** runs in the Red Hat Hybrid Cloud Console, so the host only needs a browser and a few tools to work with the finished cluster. The **Agent-based Installer** runs entirely on the host, so it also needs `openshift-install` and `nmstatectl` to build the boot ISO.
+
+!!! question "Do I need an installation host?"
+
+    No, as long as the computer you work from can install the tools on this page without opening tickets. Optional tools such as `helm`, `kustomize`, or `istioctl` are only needed for specific workloads. **A shared RHEL 10 Workstation host is still the best choice, so work does not stop if a laptop is unavailable.**
 
 ## Host requirements
 
@@ -214,7 +218,7 @@ Install these only when a POC workload needs them.
 
 ## Visual Studio Code
 
-We recommend [Visual Studio Code](https://code.visualstudio.com/) (VS Code) for editing install files and manifests. With the Remote - SSH extension, you can run VS Code on your laptop and edit files directly on the installation host, so everything stays in one shared place.
+Use [Visual Studio Code](https://code.visualstudio.com/) (VS Code) to edit install files and manifests. With the Remote - SSH extension, you can run VS Code on your laptop and edit files directly on the installation host, so everything stays in one shared place.
 
 Install VS Code on a RHEL or Fedora workstation:
 

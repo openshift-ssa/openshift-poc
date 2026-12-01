@@ -74,13 +74,14 @@ After the install, the cluster has no storage class for persistent volumes. Add 
 
     In the web console, **Storage** > **Data Foundation** > **Storage Systems** > **ocs-storagecluster** shows a green tick when the cluster is healthy. ODF creates these storage classes:
 
-    | Storage class                 | Type                               | Use it for                                                |
-    | :---                          | :---                               | :---                                                      |
-    | `ocs-storagecluster-ceph-rbd` | Block (Ceph RBD), RWO              | **Default.** Monitoring, databases, and most applications |
-    | `ocs-storagecluster-cephfs`   | File (CephFS), RWX                 | The registry with 2 or more replicas, and shared volumes  |
-    | `ocs-storagecluster-ceph-rgw` | Object (Ceph RGW)                  | S3 buckets through object bucket claims                   |
-    | `openshift-storage.noobaa.io` | Object (Multicloud Object Gateway) | S3 buckets, such as for Loki                              |
-    | `localblock`                  | Local block volumes from the LSO   | ODF only. Do not use it for workloads                     |
+    | Storage class                                | Type                               | Use it for                                                                                                                  |
+    | :---                                         | :---                               | :---                                                                                                                        |
+    | `ocs-storagecluster-ceph-rbd`                | Block (Ceph RBD), RWO              | **Default.** Monitoring, databases, and most applications                                                                   |
+    | `ocs-storagecluster-ceph-rbd-virtualization` | Block (Ceph RBD), RWX block        | Virtual machine disks. Marked as the virtualization default if you selected **Set default StorageClass for virtualization** |
+    | `ocs-storagecluster-cephfs`                  | File (CephFS), RWX                 | The registry with 2 or more replicas, and shared volumes                                                                    |
+    | `ocs-storagecluster-ceph-rgw`                | Object (Ceph RGW)                  | S3 buckets through object bucket claims                                                                                     |
+    | `openshift-storage.noobaa.io`                | Object (Multicloud Object Gateway) | S3 buckets, such as for Loki                                                                                                |
+    | `localblock`                                 | Local block volumes from the LSO   | ODF only. Do not use it for workloads                                                                                       |
 
     ODF also creates a `VolumeSnapshotClass` for RBD and CephFS volumes, such as `ocs-storagecluster-rbdplugin-snapclass`. Check them with `oc get volumesnapshotclass`.
 
@@ -212,12 +213,12 @@ devices {
 }
 ```
 
-| Section                | Purpose                                                                                                 |
-| :---                   | :---                                                                                                    |
-| `defaults`             | `find_multipaths no` makes `multipathd` claim only devices listed in `blacklist_exceptions`             |
-| `blacklist`            | Ignores every device by default, so local disks are never claimed                                       |
-| `blacklist_exceptions` | The SCSI vendor and product strings of the array, from the vendor guide                                 |
-| `devices`              | The vendor's tuning values for the array. With several arrays, add one entry per array to the same file |
+| Section                | Purpose                                                                                                   |
+| :---                   | :---                                                                                                      |
+| `defaults`             | `find_multipaths no` creates a multipath device for every path that is not blacklisted, even single paths |
+| `blacklist`            | Ignores every device by default, so local disks are never claimed                                         |
+| `blacklist_exceptions` | The SCSI vendor and product strings of the array, from the vendor guide                                   |
+| `devices`              | The vendor's tuning values for the array. With several arrays, add one entry per array to the same file   |
 
 To read the vendor and product strings from a worker that already sees array LUNs:
 
@@ -275,8 +276,8 @@ Each LUN shows one `mpath` device with two or more paths, all `active ready runn
 ```text
 mpatha (3600a098038303634722b4d59646c4436) dm-2 VENDOR,PRODUCT
 size=10G features='1 queue_if_no_path' hwhandler='1 alua' wp=rw
-| -+- policy='service-time 0' prio=50 status=active |
-| `- 3:0:0:1 sdb 8:16 active ready running          |
+|-+- policy='service-time 0' prio=50 status=active
+| `- 3:0:0:1 sdb 8:16 active ready running
 `-+- policy='service-time 0' prio=10 status=enabled
   `- 4:0:0:1 sdc 8:32 active ready running
 ```

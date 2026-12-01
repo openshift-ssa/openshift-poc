@@ -1,4 +1,4 @@
-# OpenShift POC Documentation
+# OpenShift POC documentation
 
 This site covers planning, installing, configuring, operating, and running workloads on Red Hat OpenShift 5.
 
@@ -32,7 +32,7 @@ This site covers planning, installing, configuring, operating, and running workl
 
     ---
 
-    Day-2 tasks: monitoring, logging, backup, upgrades, and troubleshooting.
+    Day-2 tasks: updating the cluster and adding worker nodes.
 
     [Operate the cluster](operations/index.md)
 

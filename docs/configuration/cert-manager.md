@@ -1,4 +1,4 @@
-# Certificate Management
+# Certificate management
 
 The cert-manager Operator for Red Hat OpenShift issues and renews TLS certificates in the cluster. This page installs it, creates a certificate authority (CA) issuer, and uses it to replace the self-signed certificates on the web console, routes, and the API, so browsers and `oc` trust the cluster without warnings.
 
@@ -273,9 +273,12 @@ cert-manager renews each certificate 15 days before it expires and updates the s
 
 ## 7. Secure application routes
 
-A route can reference a certificate secret that cert-manager keeps renewed. This example issues a certificate for `shop.apps.poc.ocp.example.com` in the `poc-apps` project and uses it on an edge route for the `shop` service:
+A route can reference a certificate secret that cert-manager keeps renewed. This example issues a certificate for `shop.apps.poc.ocp.example.com` in the `poc-apps` project and uses it on an edge route for a `shop` service. Replace `shop` with an existing service, or deploy the sample web server shown first:
 
 ```shell
+oc new-project poc-apps 2>/dev/null || oc project poc-apps
+oc new-app --name shop registry.access.redhat.com/ubi10/httpd-24 -n poc-apps
+
 oc apply -f - <<'EOF'
 apiVersion: cert-manager.io/v1
 kind: Certificate

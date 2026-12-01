@@ -44,9 +44,10 @@ oc get pods -n openshift-cnv   # all pods Running
 
 OpenShift Virtualization uses the virt-default storage class for virtual machine disks and boot source images. It takes precedence over the cluster default storage class. Without a default storage class, boot source images are not imported and disks stay `Pending`.
 
-Check which storage classes are marked as default, then mark the class for virtual machines:
+With ODF, if you selected **Set default StorageClass for virtualization** when you created the storage system, the RBD virtualization class is already the virt-default: check it with the first command and skip the patch. Otherwise, check which storage classes are marked as default, then mark the class for virtual machines:
 
 ```shell
+oc get sc -o custom-columns=NAME:.metadata.name,VIRT-DEFAULT:.metadata.annotations.storageclass\.kubevirt\.io/is-default-virt-class     # the virt-default shows true
 oc get sc     # the cluster default shows "(default)"
 oc patch storageclass <storage_class_name> \
   -p '{"metadata": {"annotations": {"storageclass.kubevirt.io/is-default-virt-class": "true"}}}'
@@ -159,7 +160,7 @@ Do not add an `ipam` section: IP address management in a NAD for virtual machine
 
 ## 5. Configure the live migration network
 
-A dedicated network keeps live migration traffic from saturating virtual machine and storage traffic. The NAD uses `macvlan` on `bond1.300` and assigns an address to each `virt-handler` pod from a range with `whereabouts`. The range below is an example: use an unused subnet on VLAN 300 that does not overlap any other network.
+A dedicated network keeps live migration traffic from saturating virtual machine and storage traffic. It needs the `bond1.300` interface from the **Data plane bond** policy on the [Networking](networking.md) page. With the **Linux bridge** layout, skip this step, or add a VLAN 300 interface to that policy and use it as `master`. The NAD uses `macvlan` on `bond1.300` and assigns an address to each `virt-handler` pod from a range with `whereabouts`. The range below is an example: use an unused subnet on VLAN 300 that does not overlap any other network.
 
 Save as `nad-live-migration.yaml` and create it:
 

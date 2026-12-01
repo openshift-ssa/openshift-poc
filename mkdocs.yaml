@@ -1,4 +1,4 @@
-site_name: OpenShift POC Documentation
+site_name: OpenShift POC documentation
 site_url: https://openshift-ssa.github.io/openshift-poc/
 site_description: Prerequisites, installation, configuration, operations, and workloads for Red Hat OpenShift 5.
 
@@ -92,24 +92,25 @@ nav:
       - Hardware: prerequisites/hardware.md
       - Networking: prerequisites/networking.md
       - Storage: prerequisites/storage.md
+      - Integrations: prerequisites/integrations.md
   - Installation:
       - installation/index.md
       - Assisted Installer: installation/assisted-installer.md
       - Agent-based Installer: installation/agent-based-installer.md
   - Configuration:
       - configuration/index.md
-      - Mandatory Configuration:
+      - Mandatory configuration:
+        - Identity: configuration/identity.md
         - Networking: configuration/networking.md
         - Storage: configuration/storage.md
         - Registry: configuration/registry.md
       - OpenShift Virtualization:
-        - Workload Availability: configuration/workload-availability.md
+        - Workload availability: configuration/workload-availability.md
         - OpenShift Virtualization: configuration/virtualization.md
         - Migration Toolkit for Virtualization: configuration/mtv.md
-      - Additional Configuration:
-        - Identity: configuration/identity.md
-        - External Secrets Operator: configuration/external-secrets.md
-        - Certificate Management: configuration/cert-manager.md
+      - Additional configuration:
+        - Certificate management: configuration/cert-manager.md
+        - External Secrets: configuration/external-secrets.md
   - Operations:
       - operations/index.md
       - Cluster update: operations/cluster-upgrade.md

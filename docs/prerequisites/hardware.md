@@ -1,26 +1,39 @@
 # Hardware
 
+Size the six nodes, set their BIOS, and record each node's NIC and disk details in the [prerequisites worksheet](prerequisites.docx) before the install.
+
 ## Cluster node sizing
 
 The values below are example values for a typical POC. Always size workers up for the targeted POC workloads. The larger, the better.
 
-| Role          | Count | CPU^1^ | RAM   | Install Disk^2^ | Secondary Disk^3^ | NIC^4^     |
+| Role          | Count | CPU^1^ | RAM   | Install disk^2^ | Secondary disk^3^ | NIC^4^     |
 | :---          | ---:  | ---:   | ---:  | ---:            | ---:              | :---       |
 | Control plane | 3     | 12     | 32 GB | 120 GB          | None              | 1 x 10 GbE |
 | Worker        | 3     | 12     | 64 GB | 120 GB          | 1 TiB (opt)       | 1 x 10 GbE |
 
-1. x86-64 CPUs must support x86-64-v2
+1. x86-64 CPUs must support x86-64-v3. OpenShift 5.0 installs RHCOS 10, which is based on RHEL 10
 2. Control plane disks must be local SSD or NVMe, not network-attached, with write speeds of at least 50 IOPS of 8KB sequentially, including fdatasync, in under 10ms
 3. Worker secondary disks are local SSD or NVMe for software-defined storage (SDS), such as OpenShift Data Foundation (ODF) or Portworx. They must be empty raw block devices.
-4. Minimum of 1 x 10 GbE NIC per node is needed. We can support as many NICs as desired to support multiple bonds and vlan configurations
+4. Each node needs at least one 10 GbE NIC. Add more NICs if you plan multiple bonds and VLANs
 
 !!! warning "Software-defined storage needs extra worker capacity"
 
     If the POC uses SDS, add **16 cores and 24 GiB RAM per worker** on top of the worker sizing above to cover SDS requirements.
 
-!!! question "Do I need an installation host?"
+## BIOS settings
 
-    No, as long as the computer you are working from can install the tools listed in [Installation Host](installation-host.md) without opening tickets (oc, openshift-install, nmstatectl, git, podman, and related utilities). Optional day-2 tools such as helm, kustomize, or istioctl are only needed for specific workloads. **We highly recommend a centralized installation host running a RHEL 10 Workstation so work does not stop if a laptop is unavailable.**
+Set these on every node before the install. Changing them later means draining and rebooting each node.
+
+| Setting                                       | Value                                    | Why                                                                        |
+| :---                                          | :---                                     | :---                                                                       |
+| Boot mode                                     | UEFI                                     | Recommended for booting the ISO through BMC virtual media                  |
+| Boot order                                    | Install disk first, then virtual media   | Nodes must boot from the install disk, not the ISO, after the first reboot |
+| Virtualization extensions (Intel VT-x, AMD-V) | Enabled on workers                       | Required by OpenShift Virtualization                                       |
+| No-execute bit (Intel XD, AMD NX)             | Enabled on workers                       | Required by OpenShift Virtualization                                       |
+| System clock                                  | Current date and time                    | Large clock skew breaks certificate checks during the install              |
+| BMC                                           | Redfish or IPMI enabled, with an account | Attaches the ISO, and is used by Fence Agents Remediation if you choose it |
+
+Use the same CPU model on all workers if the POC runs virtual machines; live migration between different CPU models can fail.
 
 ## Gather hardware details
 
@@ -38,7 +51,7 @@ ls -l /dev/disk/by-path/ /dev/disk/by-id/              # Stable disk names
 cat /sys/class/fc_host/host*/port_name                 # Fibre Channel HBA WWPNs, if the node has FC HBAs
 ```
 
-RHEL 10 requires x86-64-v3 CPUs, while OpenShift 5.0 needs only x86-64-v2. If a node does not boot the RHEL 10 ISO, use a RHEL 9 ISO instead.
+If a node does not boot the RHEL 10 ISO, its CPU likely does not support x86-64-v3, and it cannot run OpenShift 5.0 either. Check the CPU level with a RHEL 9 ISO and replace the node.
 
 ## More information
 

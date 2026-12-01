@@ -16,6 +16,7 @@ Migration Toolkit for Virtualization (MTV) moves virtual machines from VMware vS
     | 902  | TCP      | OpenShift nodes | ESXi hosts | Disk transfer data copy                 |
 
 - vCenter runs vSphere 6.5 or later.
+- You have the VMware Virtual Disk Development Kit (VDDK) archive from Broadcom, built into a [VDDK image](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html-single/planning_your_migration_to_red_hat_openshift_virtualization/index#proc_creating-vddk-image_mtv) in a registry the cluster can pull from. MTV needs it for warm migration and for fast disk copies.
 - You have the vCenter URL and user, and the port groups and datastores to map, from the **Migration source (vCenter)** table of the [prerequisites worksheet](../prerequisites/prerequisites.docx).
 - You have a vCenter user, such as `mtv@vsphere.local`, with a role that has the [minimum MTV privileges](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html-single/planning_your_migration_to_red_hat_openshift_virtualization/index#ref_vmware-privileges_mtv) on the data center, propagated to child objects.
 
@@ -51,15 +52,16 @@ The local cluster is already available as a destination provider named `host` in
 2. Click **Create Provider**, select the `openshift-mtv` project, and click **VMware**.
 3. Fill in the fields below and click **Create provider**.
 
-| Field                       | Value                                                                                            |
-| :---                        | :---                                                                                             |
-| Provider resource name      | `vcenter`                                                                                        |
-| Endpoint type               | **vCenter**                                                                                      |
-| URL                         | `https://vcenter.example.com/sdk`. If you use a CA certificate, the host name must match it      |
-| Username                    | The vCenter user, such as `mtv@vsphere.local`                                                    |
-| Password                    | The vCenter user's password                                                                      |
-| CA certificate              | Upload the vCenter CA, or click **Fetch certificate from URL**. Leave empty to use the system CA |
-| Skip certificate validation | Turn on only for a quick test against a self-signed vCenter                                      |
+| Field                       | Value                                                                                                                                        |
+| :---                        | :---                                                                                                                                         |
+| Provider resource name      | `vcenter`                                                                                                                                    |
+| Endpoint type               | **vCenter**                                                                                                                                  |
+| URL                         | `https://vcenter.example.com/sdk`. If you use a CA certificate, the host name must match it                                                  |
+| Username                    | The vCenter user, such as `mtv@vsphere.local`                                                                                                |
+| Password                    | The vCenter user's password                                                                                                                  |
+| CA certificate              | Upload the vCenter CA, or click **Fetch certificate from URL**. Leave empty to use the system CA                                             |
+| Skip certificate validation | Turn on only for a quick test against a self-signed vCenter                                                                                  |
+| VDDK init image             | The VDDK image you built and pushed to a registry, or upload the VDDK archive. Skip VDDK only for cold migration of VMs that are not on vSAN |
 
 The provider can take a few minutes to reach **Ready**.
 

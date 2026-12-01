@@ -10,10 +10,10 @@ The Assisted Installer runs in the Red Hat Hybrid Cloud Console. You create the 
 - You can reach each node's BMC to attach virtual media and power it on.
 - Create an SSH key on the installation host so you can log in to the nodes as `core`:
 
-```shell
-ssh-keygen -t ed25519 -N '' -f ~/.ssh/ocp-poc
-cat ~/.ssh/ocp-poc.pub
-```
+    ```shell
+    ssh-keygen -t ed25519 -N '' -f ~/.ssh/ocp-poc
+    cat ~/.ssh/ocp-poc.pub
+    ```
 
 ## 1. Cluster details
 
@@ -31,7 +31,7 @@ In the Hybrid Cloud Console, go to **OpenShift** > click **Create cluster with A
 | Hosts' network configuration              | Static IP, bridges, and bonds                             |
 | Encryption of installation disks          | Off                                                       |
 
-Click **Next**
+Click **Next**.
 
 ## 2. Static network configurations
 
@@ -43,7 +43,7 @@ Enter the static network configuration for every node. In **Configure via**, sel
 | :---                  | :---                                                      |
 | Networking stack type | IPv4                                                      |
 | Use VLAN              | Selected only if the switch ports are trunks              |
-| VLAN ID               | VLAN ID from the worksheet, such as `100`                 |
+| VLAN ID               | VLAN ID from the worksheet, such as `10`                  |
 | DNS                   | DNS servers from the worksheet                            |
 | Machine network       | Machine network from the worksheet, such as `10.1.0.0/24` |
 | Default gateway       | Default gateway from the worksheet, such as `10.1.0.1`    |

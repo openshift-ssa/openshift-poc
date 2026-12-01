@@ -1,4 +1,4 @@
-# OpenShift POC Documentation
+# OpenShift POC documentation
 
 Red Hat–branded site supporting OpenShift 5 proofs of concept (POCs), built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material).
 

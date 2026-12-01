@@ -145,7 +145,7 @@ spec:
 EOF
 ```
 
-Run the tests from step 1.2 again. Every line prints `000`, including the route: users cannot reach the frontend either.
+Run the tests from step 1.2 again. Every `check` line prints `000`. The route returns `503`: the router answers, but it cannot reach the frontend, so users cannot either.
 
 ### 1.4 Allow the router to reach the frontend
 
@@ -173,7 +173,7 @@ spec:
           port: 8080
 EOF
 
-curl -s -o /dev/null -w 'route -> frontend %{http_code}\n' ${FRONTEND}    # a status code again
+curl -s -o /dev/null -w 'route -> frontend %{http_code}\n' ${FRONTEND}    # 200 again
 ```
 
 ### 1.5 Allow frontend to API and API to database

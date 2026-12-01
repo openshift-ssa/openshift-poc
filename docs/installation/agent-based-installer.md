@@ -207,7 +207,7 @@ EOF
       # Repeat the entry for cp1, cp2, worker0, worker1, and worker2
     ```
 
-    Use `active-backup` instead of `802.3ad` if the switch has no LACP port channel. If the switch ports are trunks, put the IP address on a VLAN interface on top of the bond, such as `bond0.100`, as in the [bond and VLAN example](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer).
+    Use `active-backup` instead of `802.3ad` if the switch has no LACP port channel. If the switch ports are trunks, put the IP address on a VLAN interface on top of the bond, such as `bond0.10`, as in the [bond and VLAN example](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer).
 
 ## 3. Create the agent ISO
 
@@ -223,7 +223,7 @@ The installer checks both files, validates each node's network configuration wit
 
 ## 4. Boot the nodes
 
-Boot every node from `agent.x86_64.iso` through its BMC: attach the ISO as virtual media, set a one-time boot from the virtual CD, and power on the node. The Redfish commands on the [Assisted Installer](assisted-installer.md#4-host-discovery) page work here too.
+Boot every node from `agent.x86_64.iso` through its BMC: attach the ISO as virtual media, set a one-time boot from the virtual CD, and power on the node.
 
 !!! warning "Serve the ISO from the same network as the nodes"
 
@@ -290,4 +290,4 @@ Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, configur
 - [Installation configuration parameters](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/installation-config-parameters-agent) — every field in `install-config.yaml` and `agent-config.yaml`.
 - [Mirroring for a disconnected installation](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/understanding-disconnected-installation-mirroring) — mirroring release images and configuring the installer to use them.
 - [Configuring the cluster-wide proxy](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/configuring_network_settings/enable-cluster-wide-proxy) — proxy settings, `noProxy` behavior, and trust bundles.
-- [NMState examples](https://nmstate.io/examples.html) — NMState syntax for interfaces, bonds, VLANs, and routes.
+- [NMState example policy configurations](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/kubernetes_nmstate/k8s-nmstate-updating-node-network-config#virt-nmstate-example-policy-configurations_k8s-nmstate-updating-node-network-config) — NMState syntax for Ethernet, bond, VLAN, and bridge interfaces; `networkConfig` in `agent-config.yaml` uses the same format.

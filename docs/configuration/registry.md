@@ -10,11 +10,11 @@ On bare metal, the Image Registry Operator starts with `managementState: Removed
 
 Pick the storage type for the registry:
 
-| Storage                   | Replicas | High availability | Use when                                                                                               |
-| :---                      | ---:     | :---:             | :---                                                                                                   |
-| Object storage (ODF S3)   | 2        | Yes               | You have ODF. Red Hat recommends object storage over a PVC when it's available                         |
-| Shared file storage (RWX) | 2        | Yes               | You have an RWX file storage class, such as ODF CephFS                                                 |
-| Block storage (RWO)       | 1        | No                | You have only RWO storage, such as LVM Storage or a SAN. Supported, but not recommended for production |
+| Storage                   | Replicas | High availability | Use when                                                                                                       |
+| :---                      | ---:     | :---:             | :---                                                                                                           |
+| Object storage (ODF S3)   | 2        | Yes               | You have ODF. Red Hat recommends object storage over a PVC when it's available                                 |
+| Shared file storage (RWX) | 2        | Yes               | You have an RWX file storage class, such as ODF CephFS                                                         |
+| Block storage (RWO)       | 1        | No                | You have only RWO storage, such as a vendor block storage class. Supported, but not recommended for production |
 
 ## 1. Check the registry state
 
@@ -116,7 +116,7 @@ Each option ends with a patch that sets `managementState` to `Managed`, which st
       storageClassName: <rwo_storage_class>
     EOF
 
-    oc patch configs.imageregistry.operator.openshift.io cluster --type merge -p '{"spec":{"managementState":"Managed","rolloutStrategy":"Recreate","replicas":1,"storage":{"pvc":{"claim":"image-registry-storage"}}}}'
+    oc patch configs.imageregistry.operator.openshift.io cluster --type merge -p '{"spec":{"managementState":"Managed","rolloutStrategy":"Recreate","replicas":1,"storage":{"managementState":"Unmanaged","pvc":{"claim":"image-registry-storage"}}}}'
     ```
 
 | Field                          | Value                                                                        |

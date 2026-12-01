@@ -38,7 +38,7 @@ oc get pods -n openshift-nmstate   # all pods Running
 
 ## 3. Create the node network policy
 
-Pick the example that matches your plan from the [Networking prerequisites](../prerequisites/networking.md#decisions) page, save it as `nncp-worker0.yaml`, and change the values to match the worksheet.
+Pick the tab below that matches the plan you chose on the [Networking prerequisites](../prerequisites/networking.md#decisions) page, save it as `nncp-worker0.yaml`, and change the values to match the worksheet.
 
 - **One policy per node when it sets IP addresses.** Each example that assigns an IP address targets one node with `kubernetes.io/hostname`. Create a copy for each worker, changing the policy name, the node name, and the IP address. Get node names with `oc get nodes`.
 - **Keep related interfaces in one policy.** Put a bond and its VLANs, or a VLAN and its bridge, in the same policy. The Operator does not control the order in which separate policies are applied after a reboot, so splitting them can leave a node with a broken network.
@@ -366,7 +366,7 @@ oc apply -f nncp-worker0.yaml
 
 | Field                   | Value                                                                                                                  |
 | :---                    | :---                                                                                                                   |
-| `metadata.name`         | A name that sorts in the order you want policies applied, such as `worker0-bond1`                                      |
+| `metadata.name`         | A unique name per node and purpose, such as `worker0-bond1`                                                            |
 | `spec.nodeSelector`     | `kubernetes.io/hostname` with a node name from `oc get nodes`, or `node-role.kubernetes.io/worker: ""` for all workers |
 | `link-aggregation.mode` | `802.3ad` with an LACP port channel, or `active-backup` without one. `balance-xor` is the only other supported mode    |
 | `link-aggregation.port` | The NIC names from the worksheet                                                                                       |
@@ -415,4 +415,3 @@ oc delete nncp worker0-bond1
 - [Kubernetes NMState Operator](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking_operators/k8s-nmstate-about-the-k8s-nmstate-operator) — installing, monitoring, and uninstalling the Operator.
 - [Observing and updating the node network state and configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/kubernetes_nmstate/k8s-nmstate-updating-node-network-config) — policy rules, reserved interface names, and examples for bonds, VLANs, bridges, and static IP addresses.
 - [Troubleshooting node network configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/kubernetes_nmstate/k8s-nmstate-troubleshooting-node-network) — reading enactments and fixing failed policies.
-- [NMState examples](https://nmstate.io/examples.html) — NMState syntax for every interface type.

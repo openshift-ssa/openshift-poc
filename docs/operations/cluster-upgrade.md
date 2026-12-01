@@ -6,9 +6,9 @@ Plan for about 2 hours. The Operators take about an hour, then each node drains 
 
 ## Before you start
 
-- You are logged in with `oc` as a user with the `cluster-admin` role, using a token, such as `oc login -u kubeadmin`. The `oc adm upgrade recommend` command needs a token, and fails with the certificate in the installer's `kubeconfig`.
+- You are logged in with `oc` as a user with the `cluster-admin` role, using a token, such as `oc login -u kubeadmin`. The `oc adm upgrade recommend` command needs a token to check firing alerts; with the certificate in the installer's `kubeconfig`, it skips those checks.
 - Your `oc` matches the target version or is newer. Download it from **?** > **Command Line Tools** in the web console after the update, or from the [OpenShift downloads](https://console.redhat.com/openshift/downloads) page before.
-- Run a workload you can watch during the update, such as the application from [Microsegmentation](../workloads/microsegmentation.md) or a VM with a ReadWriteMany disk.
+- Run a workload you can watch during the update, such as the two-replica application from [Deploy a web server](../workloads/web-server.md) or a VM with a ReadWriteMany disk.
 - For a disconnected cluster, the target release is mirrored to your mirror registry.
 
 !!! warning "There is no rollback"
@@ -45,7 +45,7 @@ The backup has a snapshot `.db` file and a static pod resources `.tar.gz` file. 
 | Check                  | Command or location                                  | What to do                                                                                                                               |
 | :---                   | :---                                                 | :---                                                                                                                                     |
 | Installed Operators    | **Ecosystem** > **Installed Operators**              | Approve any pending Operator updates. For a minor update, update every Operator to a version that supports the target release            |
-| Machine health checks  | `oc get machinehealthcheck -n openshift-machine-api` | Pause any you created. The default `machine-api-termination-handler` does not need pausing                                               |
+| Machine health checks  | `oc get machinehealthcheck -n openshift-machine-api` | Pause every one listed. On bare metal clusters the list is usually empty                                                                 |
 | Node health checks     | `oc get nodehealthcheck`                             | Nothing to do. Node Health Check stops remediating worker nodes while the cluster updates                                                |
 | Pod disruption budgets | `oc get pdb -A`                                      | A budget with `ALLOWED DISRUPTIONS` of `0` blocks the node drain. Scale up the application, or relax the budget for the update           |
 | VMs                    | `oc get vmi -A`                                      | VMs live-migrate off each node. A VM that cannot live-migrate, such as one with a ReadWriteOnce disk, blocks the drain until you stop it |
@@ -110,11 +110,11 @@ The update runs in two phases:
 | Cluster Operators | The Cluster Version Operator updates each Operator in order. The API stays available | `Completion` rises in the control plane section                    |
 | Nodes             | Each node is cordoned, drained, updated, rebooted, and uncordoned                    | Nodes go `Ready,SchedulingDisabled`, then `NotReady`, then `Ready` |
 
-While the nodes update, check that the workload keeps serving. For the microsegmentation application, poll its route; for VMs, watch them move between nodes:
+While the nodes update, check that the workload keeps serving. For the web server, poll its route; for VMs, watch them move between nodes:
 
 ```shell
-FRONTEND=http://$(oc get route frontend -n microseg-app -o jsonpath='{.spec.host}')
-while true; do curl -s -o /dev/null -w "$(date +%T) %{http_code}\n" --max-time 3 ${FRONTEND}; sleep 5; done
+WEB=https://$(oc get route web -n poc-web -o jsonpath='{.spec.host}')
+while true; do curl -sk -o /dev/null -w "$(date +%T) %{http_code}\n" --max-time 3 ${WEB}; sleep 5; done
 oc get vmi -A -o wide -w
 ```
 
@@ -138,15 +138,15 @@ Then finish up:
 
 ## Troubleshooting
 
-| Symptom                                          | Check                                                                                                                                    |
-| :---                                             | :---                                                                                                                                     |
-| `oc adm upgrade recommend` fails with `no token` | Log in with a token, such as `oc login -u kubeadmin`, instead of the installer's `kubeconfig`                                            |
-| No updates are listed                            | Check the channel with `oc get clusterversion -o jsonpath='{.items[0].spec.channel}'`. A disconnected cluster needs the release mirrored |
-| The update stops at a percentage                 | Run `oc adm upgrade status --details=all` and `oc get co` to find the Operator that is progressing or degraded, then read its conditions |
-| A node stays `SchedulingDisabled`                | The drain is blocked. Run `oc get pdb -A` and look for `0` allowed disruptions, and check for VMs that cannot live-migrate               |
-| A node does not come back after the reboot       | Open the server's BMC console and check the boot. Then run `oc describe mcp worker` or `oc describe mcp master`                          |
-| A pool shows `DEGRADED` `True`                   | Run `oc describe mcp <pool>` and read the message. A failed `MachineConfig`, such as a bad file, blocks the pool                         |
-| A VM migration fails                             | Run `oc describe vmim -A` for the reason. Check that its disks are ReadWriteMany and the target node has capacity                        |
+| Symptom                                           | Check                                                                                                                                    |
+| :---                                              | :---                                                                                                                                     |
+| `recommend` prints `no token is currently in use` | Log in with a token, such as `oc login -u kubeadmin`, instead of the installer's `kubeconfig`, to include the alert checks               |
+| No updates are listed                             | Check the channel with `oc get clusterversion -o jsonpath='{.items[0].spec.channel}'`. A disconnected cluster needs the release mirrored |
+| The update stops at a percentage                  | Run `oc adm upgrade status --details=all` and `oc get co` to find the Operator that is progressing or degraded, then read its conditions |
+| A node stays `SchedulingDisabled`                 | The drain is blocked. Run `oc get pdb -A` and look for `0` allowed disruptions, and check for VMs that cannot live-migrate               |
+| A node does not come back after the reboot        | Open the server's BMC console and check the boot. Then run `oc describe mcp worker` or `oc describe mcp master`                          |
+| A pool shows `DEGRADED` `True`                    | Run `oc describe mcp <pool>` and read the message. A failed `MachineConfig`, such as a bad file, blocks the pool                         |
+| A VM migration fails                              | Run `oc describe vmim -A` for the reason. Check that its disks are ReadWriteMany and the target node has capacity                        |
 
 If the update cannot finish, collect data for a support case:
 
