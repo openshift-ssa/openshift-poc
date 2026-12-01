@@ -28,6 +28,7 @@ Open http://localhost:8000/openshift-poc/.
 | `docs/configuration/`               | Configuration section                      |
 | `docs/operations/`                  | Operations section                         |
 | `docs/workloads/`                   | Workloads section                          |
+| `docs/red-hat-docs-mcp.md`          | Red Hat documentation MCP server           |
 | `docs/assets/stylesheets/extra.css` | Red Hat brand colors and typography        |
 | `docs/assets/javascripts/`          | Opens links to other sites in a new tab    |
 | `docs/assets/images/`               | Logo and favicon                           |

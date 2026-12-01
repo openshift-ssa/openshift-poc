@@ -9,6 +9,14 @@ This site covers planning, installing, configuring, operating, and running workl
 
 <div class="grid cards" markdown>
 
+-   :material-robot-outline:{ .lg .middle } **Red Hat documentation MCP**
+
+    ---
+
+    Search and read Red Hat product documentation from Claude, Microsoft Copilot, Codex, Grok, Cursor, and other AI assistants.
+
+    [Connect your assistant](red-hat-docs-mcp.md)
+
 -   :material-clipboard-check-outline:{ .lg .middle } **Prerequisites**
 
     ---
@@ -37,7 +45,7 @@ This site covers planning, installing, configuring, operating, and running workl
 
     ---
 
-    Day-2 tasks: updating the cluster and adding worker nodes.
+    Day-2 tasks: updating the cluster, adding worker nodes, and testing node failure.
 
     [Operate the cluster](operations/index.md)
 

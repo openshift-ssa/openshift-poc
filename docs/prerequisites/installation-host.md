@@ -210,11 +210,12 @@ oc completion bash | sudo tee /etc/bash_completion.d/oc > /dev/null
 
 Install these only when a POC workload needs them.
 
-| Tool        | Used for                                 | Where to get it                                                                            |
-| :---        | :---                                     | :---                                                                                       |
-| `helm`      | Installing applications from Helm charts | [Red Hat mirror: Helm](https://mirror.openshift.com/pub/openshift-v4/clients/helm/latest/) |
-| `kustomize` | Applying Kustomize overlays              | Built into `oc`: use `oc kustomize` or `oc apply -k`                                       |
-| `istioctl`  | Troubleshooting OpenShift Service Mesh   | [Red Hat mirror: Service Mesh](https://mirror.openshift.com/pub/cgw/servicemesh/latest/)   |
+| Tool         | Used for                                                                            | Where to get it                                                                                                                                                      |
+| :---         | :---                                                                                | :---                                                                                                                                                                 |
+| `helm`       | Installing applications from Helm charts                                            | [Red Hat mirror: Helm](https://mirror.openshift.com/pub/openshift-v4/clients/helm/latest/)                                                                           |
+| `kustomize`  | Applying Kustomize overlays                                                         | Built into `oc`: use `oc kustomize` or `oc apply -k`                                                                                                                 |
+| `istioctl`   | Troubleshooting OpenShift Service Mesh                                              | [Red Hat mirror: Service Mesh](https://mirror.openshift.com/pub/cgw/servicemesh/latest/)                                                                             |
+| AI assistant | Searching the Red Hat docs and inspecting the cluster through MCP, run from `~/poc` | Only an assistant your organization has approved. See [Red Hat documentation MCP](../red-hat-docs-mcp.md) and [OpenShift MCP server](../configuration/mcp-server.md) |
 
 !!! info "Disconnected install"
 
