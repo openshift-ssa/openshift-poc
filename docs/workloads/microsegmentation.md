@@ -11,6 +11,7 @@ Microsegmentation limits which workloads can talk to each other, so a compromise
 ## Before you start
 
 - You are logged in with `oc` as a user who can create projects. Part 3 also needs the `cluster-admin` role once, to enable multi-network policy.
+- To live-migrate the VM in part 2, you need the `cluster-admin` role or the `kubevirt.io:migrate` cluster role. A cluster administrator can grant it with `oc create rolebinding kvmigrate --clusterrole=kubevirt.io:migrate --user=<user> -n microseg-vm`.
 - For parts 2 and 3: OpenShift Virtualization is installed, and the `rhel9` boot source is available. See [OpenShift Virtualization](../configuration/virtualization.md). Check with:
 
     ```shell
@@ -173,7 +174,7 @@ spec:
           port: 8080
 EOF
 
-curl -s -o /dev/null -w 'route -> frontend %{http_code}\n' ${FRONTEND}    # 200 again
+curl -s -o /dev/null -w 'route -> frontend %{http_code}\n' ${FRONTEND}    # 403 again: the Apache test page, so the route works
 ```
 
 ### 1.5 Allow frontend to API and API to database
@@ -684,16 +685,16 @@ Leave multi-network policy enabled if you plan to use it. To turn it off, set `u
 
 ## Troubleshooting
 
-| Symptom                                         | Check                                                                                                                                               |
-| :---                                            | :---                                                                                                                                                |
-| `check` prints nothing or an error              | The workload is not running. Run `oc get pods -n <project>`                                                                                         |
-| An allowed flow prints `000`                    | Run `oc describe networkpolicy -n <project>` and compare the selectors with `oc get pods --show-labels`. A typo in a label silently blocks the flow |
-| The route fails after step 1.4                  | The policy must allow the frontend's container port, 8080, not the route or service port                                                            |
-| Names do not resolve after step 1.7             | The DNS rule must allow port 5353, not only 53                                                                                                      |
-| The VM test prints `000` before any policy      | cloud-init has not finished, or the web server did not start. Log in with `virtctl console web-vm -n microseg-vm` as `cloud-user`                   |
-| The VM does not start                           | Run `oc get dv -n microseg-vm` and `oc describe vm <name> -n microseg-vm`. Check that the `rhel9` boot source and a default storage class exist     |
-| A multi-network policy has no effect            | Check that `useMultiNetworkPolicy` is `true`, the `policy-for` annotation is `<project>/<nad>`, and the rules use `ipBlock`                         |
-| The client pods do not get the `l2-net` address | Run `oc describe pod l2-client -n microseg-vm` and check the `k8s.v1.cni.cncf.io/network-status` annotation                                         |
+| Symptom                                         | Check                                                                                                                                                                   |
+| :---                                            | :---                                                                                                                                                                    |
+| `check` prints nothing or an error              | The workload is not running. Run `oc get pods -n <project>`                                                                                                             |
+| An allowed flow prints `000`                    | Run `oc describe networkpolicy -n <project>` and compare the selectors with `oc get pods --show-labels`. A typo in a label silently blocks the flow                     |
+| The route fails after step 1.4                  | The policy must allow the frontend's container port, 8080, not the route or service port                                                                                |
+| Names do not resolve after step 1.7             | The DNS rule must allow port 5353, not only 53                                                                                                                          |
+| The VM test prints `000` before any policy      | cloud-init has not finished, or the VM was restarted: the web server starts only on the first boot. Log in with `virtctl console web-vm -n microseg-vm` as `cloud-user` |
+| The VM does not start                           | Run `oc get dv -n microseg-vm` and `oc describe vm <name> -n microseg-vm`. Check that the `rhel9` boot source and a default storage class exist                         |
+| A multi-network policy has no effect            | Check that `useMultiNetworkPolicy` is `true`, the `policy-for` annotation is `<project>/<nad>`, and the rules use `ipBlock`                                             |
+| The client pods do not get the `l2-net` address | Run `oc describe pod l2-client -n microseg-vm` and check the `k8s.v1.cni.cncf.io/network-status` annotation                                                             |
 
 ## More information
 

@@ -95,13 +95,7 @@ etcd is sensitive to disk write latency. Each control plane install disk must ha
 - Use local SSD or NVMe, preferably NVMe. Do not use NAS, SAN, iSCSI, NFS, or Ceph RBD.
 - Keep network round-trip time between control plane nodes under 50 ms.
 
-After the install, test each control plane disk from a debug shell on the node (`oc debug node/<node>`, then `chroot /host`):
-
-```shell
-sudo podman run --volume /var/lib/etcd:/var/lib/etcd:Z quay.io/cloud-bulldozer/etcd-perf
-```
-
-The output reports whether the 99th percentile fsync is fast enough for etcd.
+The install pages show how to test the control plane disks after the install.
 
 ## More information
 

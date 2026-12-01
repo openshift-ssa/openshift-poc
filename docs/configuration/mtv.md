@@ -89,6 +89,8 @@ A network map connects each source vSphere network to a network on the cluster. 
 - **VLAN 100 NAD:** MTV preserves VM MAC addresses, so VMs that land on the same VLAN keep their network identity. Use this for most POC VMs.
 - **Pod network:** VMs get a cluster-internal address. Use this only for VMs that do not need to keep their IP address.
 
+A NAD works only for VMs in its own project, so use `poc-vms` as the target namespace in migration plans, or create the NAD in the target namespace.
+
 ## 5. Create the storage map
 
 A storage map sends the disks from each source datastore to a storage class.
@@ -97,15 +99,15 @@ A storage map sends the disks from each source datastore to a storage class.
 2. Click **Create storage map** > **Create with form**.
 3. Fill in the fields below, click **Add mapping** for each extra datastore, and click **Create**.
 
-| Field                          | Value                                                                                                              |
-| :---                           | :---                                                                                                               |
-| Storage map name               | `vcenter-storage-map`                                                                                              |
-| Project                        | `openshift-mtv`                                                                                                    |
-| Source provider                | `vcenter`                                                                                                          |
-| Target provider                | `host`                                                                                                             |
-| Source storage                 | A datastore that holds the source VMs                                                                              |
-| Target storage                 | The default storage class from [Storage](storage.md), such as `ocs-storagecluster-ceph-rbd`                        |
-| Access mode (Advanced options) | **ReadWriteMany** if the storage class supports it, so migrated VMs can live migrate. The default is ReadWriteOnce |
+| Field                          | Value                                                                                                                                             |
+| :---                           | :---                                                                                                                                              |
+| Storage map name               | `vcenter-storage-map`                                                                                                                             |
+| Project                        | `openshift-mtv`                                                                                                                                   |
+| Source provider                | `vcenter`                                                                                                                                         |
+| Target provider                | `host`                                                                                                                                            |
+| Source storage                 | A datastore that holds the source VMs                                                                                                             |
+| Target storage                 | The virtualization default storage class from [OpenShift Virtualization](virtualization.md), such as `ocs-storagecluster-ceph-rbd-virtualization` |
+| Access mode (Advanced options) | **ReadWriteMany** if the storage class supports it, so migrated VMs can live migrate. The default is ReadWriteOnce                                |
 
 ??? info "Other source providers"
 
@@ -143,7 +145,7 @@ In the console, **Migration for Virtualization** > **Providers** shows both prov
 To collect data for a support case, run the MTV must-gather:
 
 ```shell
-oc adm must-gather --image=registry.redhat.io/migration-toolkit-virtualization/mtv-must-gather-rhel9:5.0.0
+oc adm must-gather --image=registry.redhat.io/migration-toolkit-virtualization/mtv-must-gather-rhel8:latest
 ```
 
 ## More information

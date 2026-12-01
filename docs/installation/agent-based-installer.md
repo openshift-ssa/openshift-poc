@@ -1,6 +1,6 @@
 # Agent-based Installer
 
-The Agent-based Installer runs entirely on the installation host. You describe the cluster in two files, `install-config.yaml` and `agent-config.yaml`, build a bootable agent ISO from them, and boot every node from it. One control plane node, the rendezvous host, runs the installation service and coordinates the others. It works with or without internet access, so use it for disconnected POCs.
+The Agent-based Installer runs entirely on the installation host. You describe the cluster in two files, `install-config.yaml` and `agent-config.yaml`, build a bootable agent ISO from them, and boot every node from it. One control plane node, the rendezvous host, runs the installation service and coordinates the others.
 
 ## Before you start
 
@@ -85,28 +85,19 @@ EOF
       -----END CERTIFICATE-----
     ```
 
-??? info "Disconnected install with a mirror registry"
-
-    Mirror the release images to your registry first, then add two fields to `install-config.yaml`:
-
-    - `imageContentSources`: copy it from the output of the mirroring command.
-    - `additionalTrustBundle`: the CA certificate of the mirror registry, in PEM format.
-
-    The [mirroring chapter](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/understanding-disconnected-installation-mirroring) covers both.
-
 ## 2. Create agent-config.yaml
 
 `agent-config.yaml` holds the per-node settings: host name, role, install disk, and static network configuration in NMState format. Add one entry under `hosts` for each of the six nodes. The installer matches each entry to a node by MAC address.
 
-| Field                  | Value                                                                                                                            |
-| :---                   | :---                                                                                                                             |
-| `rendezvousIP`         | IP address of one control plane node, such as `cp0`. It must have the `master` role                                              |
-| `additionalNTPSources` | NTP servers from the worksheet, such as `10.1.0.3`. Nodes with static IP addresses do not get NTP servers from DHCP              |
-| `hostname`             | Node host name from the worksheet                                                                                                |
-| `role`                 | `master` for control plane nodes, `worker` for workers                                                                           |
-| `interfaces`           | Each NIC the configuration uses: the name you refer to it by, and its MAC address                                                |
-| `rootDeviceHints`      | The install disk, by `serialNumber` or by `deviceName` with a `/dev/disk/by-path/` link. WWN vendor extensions are not supported |
-| `networkConfig`        | The node's static IP address, DNS servers, and default route                                                                     |
+| Field                  | Value                                                                                                                                                 |
+| :---                   | :---                                                                                                                                                  |
+| `rendezvousIP`         | IP address of one control plane node, such as `cp0`. It must have the `master` role                                                                   |
+| `additionalNTPSources` | NTP servers from the worksheet, such as `10.1.0.3`. Nodes with static IP addresses do not get NTP servers from DHCP                                   |
+| `hostname`             | Node host name from the worksheet                                                                                                                     |
+| `role`                 | `master` for control plane nodes, `worker` for workers                                                                                                |
+| `interfaces`           | Each NIC the configuration uses: the name you refer to it by, and its MAC address                                                                     |
+| `rootDeviceHints`      | The install disk, by `serialNumber`, `wwn` (use `ID_WWN_WITH_EXTENSION` if `udevadm info` shows it), or `deviceName` with a `/dev/disk/by-path/` link |
+| `networkConfig`        | The node's static IP address, DNS servers, and default route                                                                                          |
 
 === "No bond"
 
@@ -257,6 +248,15 @@ oc get clusterversion     # Available is True
 oc get clusteroperators   # every Operator Available, none Degraded
 ```
 
+??? info "Check etcd disk performance"
+
+    Test each control plane disk. The output reports whether the 99th percentile fsync is fast enough for etcd:
+
+    ```shell
+    oc debug node/cp0.poc.ocp.example.com -- chroot /host \
+      podman run --rm --volume /var/lib/etcd:/var/lib/etcd:Z quay.io/cloud-bulldozer/etcd-perf
+    ```
+
 Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, configure an [identity provider](../configuration/identity.md) so you can stop using `kubeadmin`.
 
 ## Troubleshooting
@@ -288,6 +288,5 @@ Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, configur
 - [Preparing to install with the Agent-based Installer](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer) — host roles, root device hints, rendezvous host ports, and bond and VLAN examples.
 - [Installing a cluster with customizations](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/installing-with-agent-based-installer) — the full install procedure, extra manifests, disk encryption, and MTU settings.
 - [Installation configuration parameters](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/installation-config-parameters-agent) — every field in `install-config.yaml` and `agent-config.yaml`.
-- [Mirroring for a disconnected installation](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/understanding-disconnected-installation-mirroring) — mirroring release images and configuring the installer to use them.
 - [Configuring the cluster-wide proxy](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/configuring_network_settings/enable-cluster-wide-proxy) — proxy settings, `noProxy` behavior, and trust bundles.
 - [NMState example policy configurations](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/kubernetes_nmstate/k8s-nmstate-updating-node-network-config#virt-nmstate-example-policy-configurations_k8s-nmstate-updating-node-network-config) — NMState syntax for Ethernet, bond, VLAN, and bridge interfaces; `networkConfig` in `agent-config.yaml` uses the same format.

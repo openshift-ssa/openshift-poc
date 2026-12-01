@@ -88,15 +88,16 @@ nav:
   - Home: index.md
   - Prerequisites:
       - prerequisites/index.md
-      - Installation host: prerequisites/installation-host.md
       - Hardware: prerequisites/hardware.md
-      - Networking: prerequisites/networking.md
       - Storage: prerequisites/storage.md
+      - Networking: prerequisites/networking.md
       - Integrations: prerequisites/integrations.md
+      - Installation host: prerequisites/installation-host.md
   - Installation:
       - installation/index.md
       - Assisted Installer: installation/assisted-installer.md
       - Agent-based Installer: installation/agent-based-installer.md
+      - Disconnected install: installation/disconnected.md
   - Configuration:
       - configuration/index.md
       - Mandatory configuration:

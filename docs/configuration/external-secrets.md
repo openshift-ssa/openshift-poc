@@ -108,7 +108,7 @@ oc get externalsecretsconfig cluster -o jsonpath='{range .status.conditions[*]}{
 A `SecretStore` tells the controller how to reach and authenticate to the secret store. It works only in its own project; use a `ClusterSecretStore` to share one connection across projects. This example uses a project named `poc-apps`:
 
 ```shell
-oc new-project poc-apps
+oc new-project poc-apps 2>/dev/null || oc project poc-apps
 ```
 
 Pick the tab for your secret store, create the credential secret, then save the `SecretStore` as `secretstore.yaml` and create it.

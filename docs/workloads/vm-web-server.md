@@ -13,6 +13,7 @@ Create a Red Hat Enterprise Linux (RHEL) 9 virtual machine that runs a web serve
 
 - `virtctl` is installed on the installation host. Download it from **?** > **Command Line Tools** in the web console.
 - You have the SSH key pair `~/.ssh/ocp-poc` from the installation.
+- To live-migrate in step 4, you need the `cluster-admin` role or the `kubevirt.io:migrate` cluster role. A cluster administrator can grant it with `oc create rolebinding kvmigrate --clusterrole=kubevirt.io:migrate --user=<user> -n poc-vm`.
 
 ## 1. Create the VM
 
@@ -149,7 +150,7 @@ oc get vmim -n poc-vm -w        # phase Succeeded; press Ctrl+C to stop
 oc get vmi -n poc-vm -o wide    # a different node
 ```
 
-The loop keeps printing `200`. The VM keeps its IP address, its uptime, and its open connections.
+The route keeps working, because the service follows the VM to its new pod. Expect a few failed requests during the switch: pod network traffic pauses briefly and the pod IP address changes. The VM keeps its uptime and memory state.
 
 ## 5. Stop and start the VM
 

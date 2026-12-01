@@ -243,6 +243,8 @@ Logging in does not grant any access. Get the admin group into OpenShift, then b
         oc create configmap ldap-group-syncer --from-file=sync.yaml=sync.yaml -n ldap-sync
         ```
 
+        If the LDAP server uses a public CA, skip `ca-config-map`, and remove the `ca:` line from `sync.yaml` and the `ldap-ca` volume and mount from the cron job.
+
         Save as `ldap-sync.yaml` and apply it:
 
         ```yaml

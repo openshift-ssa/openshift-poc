@@ -68,7 +68,7 @@ New clusters use the `stable-5.0` channel, which receives patch releases after R
 
 ??? info "Minor update, such as 5.0 to 5.1"
 
-    First update to the latest patch release in your current channel. Then switch to the channel for the next minor version and check the recommendations again:
+    Updating to the latest patch release in your current channel first is recommended. Then switch to the channel for the next minor version and check the recommendations again:
 
     ```shell
     oc adm upgrade channel stable-5.1
@@ -105,16 +105,21 @@ watch -n 30 oc adm upgrade status
 
 The update runs in two phases:
 
-| Phase             | What happens                                                                         | What you see                                                       |
-| :---              | :---                                                                                 | :---                                                               |
-| Cluster Operators | The Cluster Version Operator updates each Operator in order. The API stays available | `Completion` rises in the control plane section                    |
-| Nodes             | Each node is cordoned, drained, updated, rebooted, and uncordoned                    | Nodes go `Ready,SchedulingDisabled`, then `NotReady`, then `Ready` |
+| Phase             | What happens                                                                         | What you see                                                                          |
+| :---              | :---                                                                                 | :---                                                                                  |
+| Cluster Operators | The Cluster Version Operator updates each Operator in order. The API stays available | `Completion` rises in the control plane section                                       |
+| Nodes             | Each node is cordoned, drained, updated, rebooted, and uncordoned                    | Nodes go `Ready,SchedulingDisabled`, then `NotReady,SchedulingDisabled`, then `Ready` |
 
-While the nodes update, check that the workload keeps serving. For the web server, poll its route; for VMs, watch them move between nodes:
+While the nodes update, check that the workload keeps serving. In one terminal, poll the web server's route:
 
 ```shell
 WEB=https://$(oc get route web -n poc-web -o jsonpath='{.spec.host}')
 while true; do curl -sk -o /dev/null -w "$(date +%T) %{http_code}\n" --max-time 3 ${WEB}; sleep 5; done
+```
+
+In a second terminal, watch the VMs move between nodes:
+
+```shell
 oc get vmi -A -o wide -w
 ```
 

@@ -38,7 +38,7 @@ oc get pods -n openshift-nmstate   # all pods Running
 
 ## 3. Create the node network policy
 
-Pick the tab below that matches the plan you chose on the [Networking prerequisites](../prerequisites/networking.md#decisions) page, save it as `nncp-worker0.yaml`, and change the values to match the worksheet.
+Pick the tab below that matches the plan you chose on the [Networking prerequisites](../prerequisites/networking.md#decisions) page, save it as `nncp-worker0.yaml`, and change the values to match the [prerequisites worksheet](../prerequisites/prerequisites.docx).
 
 - **One policy per node when it sets IP addresses.** Each example that assigns an IP address targets one node with `kubernetes.io/hostname`. Create a copy for each worker, changing the policy name, the node name, and the IP address. Get node names with `oc get nodes`.
 - **Keep related interfaces in one policy.** Put a bond and its VLANs, or a VLAN and its bridge, in the same policy. The Operator does not control the order in which separate policies are applied after a reboot, so splitting them can leave a node with a broken network.

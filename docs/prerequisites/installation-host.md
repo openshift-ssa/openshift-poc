@@ -160,7 +160,7 @@ Select your install method, then your operating system.
 
 === "Agent-based Installer"
 
-    The boot ISO is built on the host, so the host needs internet access to `mirror.openshift.com`, `quay.io`, and `registry.redhat.io`, or a mirror registry for disconnected installs. The install writes the cluster's `kubeconfig` file to `<install_dir>/auth/kubeconfig`.
+    The boot ISO is built on the host, so the host needs internet access to `mirror.openshift.com`, `quay.io`, and `registry.redhat.io`. The install writes the cluster's `kubeconfig` file to `<install_dir>/auth/kubeconfig`.
 
     !!! note "macOS and Windows"
 
@@ -215,6 +215,10 @@ Install these only when a POC workload needs them.
 | `helm`      | Installing applications from Helm charts | [Red Hat mirror: Helm](https://mirror.openshift.com/pub/openshift-v4/clients/helm/latest/) |
 | `kustomize` | Applying Kustomize overlays              | Built into `oc`: use `oc kustomize` or `oc apply -k`                                       |
 | `istioctl`  | Troubleshooting OpenShift Service Mesh   | [Red Hat mirror: Service Mesh](https://mirror.openshift.com/pub/cgw/servicemesh/latest/)   |
+
+??? info "Disconnected install"
+
+    A [disconnected install](../installation/disconnected.md) with a mirror registry also needs `oc-mirror` on a host that reaches the internet. Download it from the [Hybrid Cloud Console downloads](https://console.redhat.com/openshift/downloads) page, under **OpenShift disconnected installation tools**.
 
 ## Visual Studio Code
 

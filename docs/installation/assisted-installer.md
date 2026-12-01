@@ -1,6 +1,6 @@
 # Assisted Installer
 
-The Assisted Installer runs in the Red Hat Hybrid Cloud Console. You create the cluster in a web wizard, boot each node from a discovery ISO, and the installer validates the hardware and network before it installs. The nodes need internet access for the whole install; for a disconnected POC, use the Agent-based Installer instead.
+The Assisted Installer runs in the Red Hat Hybrid Cloud Console. You create the cluster in a web wizard, boot each node from a discovery ISO, and the installer validates the hardware and network before it installs. The nodes need internet access for the whole install.
 
 ## Before you start
 
@@ -145,6 +145,15 @@ oc get nodes              # 3 control plane and 3 worker nodes, all Ready
 oc get clusterversion     # Available is True
 oc get clusteroperators   # every Operator Available, none Degraded
 ```
+
+??? info "Check etcd disk performance"
+
+    Test each control plane disk. The output reports whether the 99th percentile fsync is fast enough for etcd:
+
+    ```shell
+    oc debug node/cp0.poc.ocp.example.com -- chroot /host \
+      podman run --rm --volume /var/lib/etcd:/var/lib/etcd:Z quay.io/cloud-bulldozer/etcd-perf
+    ```
 
 Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, configure an [identity provider](../configuration/identity.md) so you can stop using `kubeadmin`.
 

@@ -155,13 +155,13 @@ HOST=$(oc get route default-route -n openshift-image-registry --template='{{ .sp
 echo $HOST    # default-route-openshift-image-registry.apps.poc.ocp.example.com
 ```
 
-Log in with a user that has a token, such as `kubeadmin`:
+Log in with a user that has a token, such as the `admin` user from [Identity](identity.md):
 
 ```shell
-podman login -u kubeadmin -p $(oc whoami -t) --tls-verify=false $HOST
+podman login -u admin -p $(oc whoami -t) --tls-verify=false $HOST
 ```
 
-Use `--tls-verify=false` only while the cluster uses its self-signed ingress certificate. To trust it instead, extract the certificate with the `oc extract` command from the object storage tab, copy `tls.crt` to `/etc/pki/ca-trust/source/anchors/`, run `sudo update-ca-trust enable`, and log in without the flag.
+Use `--tls-verify=false` only while the cluster uses its self-signed ingress certificate. To trust it instead, extract the certificate with the `oc extract` command from the object storage tab, copy `tls.crt` to `/etc/pki/ca-trust/source/anchors/`, run `sudo update-ca-trust`, and log in without the flag.
 
 ## Troubleshooting
 
@@ -171,7 +171,7 @@ Use `--tls-verify=false` only while the cluster uses its self-signed ingress cer
 | The PVC stays `Pending`                                                              | Run `oc describe pvc -n openshift-image-registry`. The storage class name is wrong or does not support the access mode       |
 | A registry pod stays `Pending` or `ContainerCreating` with RWO                       | Two replicas cannot share an RWO volume. Set `replicas` to `1` and `rolloutStrategy` to `Recreate`                           |
 | `oc get co image-registry` shows `Available` `False`                                 | Read the `MESSAGE` column and run `oc get configs.imageregistry.operator.openshift.io cluster -o yaml` to see the conditions |
-| `oc whoami -t` fails                                                                 | You are logged in with the installer kubeconfig, which has no token. Log in with `oc login -u kubeadmin`                     |
+| `oc whoami -t` fails                                                                 | You are logged in with the installer kubeconfig, which has no token. Log in with `oc login -u admin`                         |
 | `podman login` fails with an `x509` certificate error                                | Trust the ingress certificate, or add `--tls-verify=false`                                                                   |
 
 ## More information

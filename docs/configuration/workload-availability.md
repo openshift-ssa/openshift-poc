@@ -63,7 +63,7 @@ The node health check points to a remediation template that tells the remediatio
 
 === "Fence Agents Remediation"
 
-    Create a `FenceAgentsRemediationTemplate` with the fence agent and the BMC address of each node. Save it as `far-template.yaml`, change the values to match the worksheet, and apply it.
+    Create a `FenceAgentsRemediationTemplate` with the fence agent and the BMC address of each node. Save it as `far-template.yaml`, change the values to match the [prerequisites worksheet](../prerequisites/prerequisites.docx), and apply it.
 
     ```yaml
     apiVersion: fence-agents-remediation.medik8s.io/v1alpha1

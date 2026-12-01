@@ -16,7 +16,7 @@ The cert-manager Operator for Red Hat OpenShift issues and renews TLS certificat
 
 !!! warning "Schedule this outside a demo"
 
-    Adding the CA to the cluster trust bundle restarts services on each node, and nodes show `NotReady` briefly. Adding the API server certificate rolls out new API server pods. Both take several minutes.
+    Adding the CA to the cluster trust bundle rolls out to every node through the machine config pools. Adding the API server certificate rolls out new API server pods. Both take several minutes.
 
 !!! warning "Leave `api-int` on the cluster CA"
 
@@ -221,6 +221,7 @@ oc wait --for=condition=Ready certificate/api-cert -n openshift-config --timeout
 The installer's `kubeconfig` trusts only the cluster CA, so `oc` fails once the API presents the new certificate. Before you patch the API server, make your `kubeconfig` trust both CAs, and check that `oc` still works:
 
 ```shell
+export KUBECONFIG=${KUBECONFIG:-$HOME/.kube/config}
 cp ${KUBECONFIG} ${KUBECONFIG}.bak
 CLUSTER=$(oc config view --minify -o jsonpath='{.clusters[0].name}')
 oc config view --raw --minify -o jsonpath='{.clusters[0].cluster.certificate-authority-data}' | base64 -d > cluster-ca.crt
@@ -250,7 +251,7 @@ Other workstations log in with `oc login https://api.poc.ocp.example.com:6443 --
 ## 6. Verify
 
 ```shell
-oc get certificate -A                           # cluster-ca, ingress-cert, and api-cert READY True
+oc get certificate -A                           # ingress-cert and api-cert READY True, and cluster-ca for a self-signed root
 for host in console-openshift-console.apps.poc.ocp.example.com:443 api.poc.ocp.example.com:6443; do
   echo | openssl s_client -connect ${host} -servername ${host%:*} -CAfile ca.crt 2>&1 | grep -E 'issuer=|Verify return code'
 done                                            # issuer is your CA, Verify return code: 0 (ok)
@@ -301,9 +302,9 @@ oc wait --for=condition=Ready certificate/shop-tls -n poc-apps --timeout=180s
 oc create role secret-reader --verb=get,list,watch --resource=secrets --resource-name=shop-tls -n poc-apps
 oc create rolebinding secret-reader-binding --role=secret-reader --serviceaccount=openshift-ingress:router -n poc-apps
 
-oc create route edge shop --service=shop --hostname=shop.apps.poc.ocp.example.com -n poc-apps
+oc create route edge shop --service=shop --port=8080-tcp --hostname=shop.apps.poc.ocp.example.com -n poc-apps
 oc patch route shop -n poc-apps --type=merge -p '{"spec":{"tls":{"externalCertificate":{"name":"shop-tls"}}}}'
-curl -IsS --cacert ca.crt https://shop.apps.poc.ocp.example.com    # HTTP 200
+curl -IsS --cacert ca.crt https://shop.apps.poc.ocp.example.com    # an HTTP response (403 from the httpd test page), with no certificate error
 ```
 
 ??? info "Mount a certificate in a pod"

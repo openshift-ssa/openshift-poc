@@ -38,7 +38,7 @@ OpenShift also uses internal pod (`10.128.0.0/14`, host prefix `/23`) and servic
 | :---            | :---                                          | :---                                                                                           |
 | Switch ports    | Access ports, untagged                        | Trunk ports: record the VLAN ID; nodes need static network configuration with a VLAN interface |
 | NICs            | Single NIC, or one bond with `802.3ad` (LACP) | `active-backup` bond if the switch has no LACP port channel                                    |
-| Outbound access | Direct internet access                        | HTTP proxy, or a mirror registry for disconnected installs                                     |
+| Outbound access | Direct internet access                        | HTTP proxy                                                                                     |
 
 With VIPs, all control plane nodes and both VIPs must be in the same subnet and layer 2 broadcast domain, because the VIPs fail over between nodes. Every node port must carry the machine network VLAN. VIPs are **cluster-managed networking** in the Assisted Installer and the **`baremetal` platform** in the Agent-based Installer.
 
@@ -148,8 +148,6 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
     | `console.redhat.com`                       | Red Hat Hybrid Cloud Console and the Assisted Installer   |
     | `sso.redhat.com`                           | Red Hat account login                                     |
 
-    The Assisted Installer needs internet access, so a disconnected POC must use the Agent-based Installer with a mirror registry.
-
     ??? info "Telemetry, cluster routes, and firewalls without wildcards"
 
         Unless you disable Telemetry, also allow `cert-api.access.redhat.com`, `api.access.redhat.com`, and `infogw.api.openshift.com`.
@@ -183,6 +181,17 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
         cat intermediate-ca.pem root-ca.pem > proxy-ca-bundle.pem
         curl --cacert proxy-ca-bundle.pem -sI https://quay.io | head -1           # verify trust
         ```
+
+??? info "Disconnected install"
+
+    If the nodes cannot reach the internet, use a [disconnected install](../installation/disconnected.md): the Agent-based Installer with a mirror registry or a pull-through cache. The nodes then need the registry instead of the internet hosts above. Add these requests:
+
+    | Request  | Details                                                                                             |
+    | :---     | :---                                                                                                |
+    | Registry | A host for the mirror registry, or remote repositories in Artifactory or Nexus with internet access |
+    | DNS      | An A record for the registry, such as `registry.ocp.example.com`                                    |
+    | Firewall | TCP 8443, or your registry's port, from every node and the installation host to the registry        |
+    | TLS      | A certificate for the registry and its CA certificate in PEM format                                 |
 
 ## Verify
 
