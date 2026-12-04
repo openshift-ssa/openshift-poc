@@ -79,3 +79,4 @@ Everything on this site uses Red Hat branding, following the [Red Hat brand stan
 - Install Operators through the web console (**Ecosystem** > **Software Catalog**), including creating the Operator's instance. Do not give CLI steps for Operator installs. Use `oc` for verification and for configuration after the install.
 - Keep pages short: put rarely needed detail in admonitions (`!!!`), never collapsible ones (`???`), and group parallel topics in content tabs.
 - Tables: align the pipes in the raw file, use exactly three dashes in separator cells, and always include an alignment colon (`:---`, `:---:`, or `---:`).
+- Use the OpenShift GUI as much as possible to assist in the steps. 
