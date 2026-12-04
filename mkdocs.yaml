@@ -83,6 +83,9 @@ markdown_extensions:
 
 plugins:
   - search
+  - redirects:
+      redirect_maps:
+        home.md: index.md
 
 nav:
   - Home: index.md
