@@ -1,0 +1,2808 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Prerequisites, installation, configuration, operations, and workloads for Red Hat OpenShift 5.">
+      
+      
+      
+        <link rel="canonical" href="https://openshift-ssa.github.io/openshift-poc/prerequisites/networking/">
+      
+      
+        <link rel="prev" href="../storage/">
+      
+      
+        <link rel="next" href="../integrations/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Networking - OpenShift POC documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CRed+Hat+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"Red Hat Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#networking" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenShift POC documentation" class="md-header__button md-logo" aria-label="OpenShift POC documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenShift POC documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Networking
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/openshift-ssa/openshift-poc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    openshift-ssa/openshift-poc
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Prerequisites
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../configuration/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../workloads/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Workloads
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenShift POC documentation" class="md-nav__button md-logo" aria-label="OpenShift POC documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    OpenShift POC documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/openshift-ssa/openshift-poc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    openshift-ssa/openshift-poc
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prerequisites
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cluster-network-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cluster network planning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requests-for-other-teams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requests for other teams
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More information
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation-host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../installation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/assisted-installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assisted Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/agent-based-installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent-based Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/disconnected/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disconnected install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../configuration/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mandatory configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mandatory configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/registry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/workload-availability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workload availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Additional configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Additional configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/mcp-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift MCP server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/cert-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificate management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/external-secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Virtualization
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OpenShift Virtualization
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Virtualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/mtv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Toolkit for Virtualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../operations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/cluster-upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/add-worker-node/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a worker node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/node-failure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Node failure simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../workloads/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workloads
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workloads
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/web-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy a web server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/spring-petclinic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy Spring PetClinic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/vm-web-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy a VM with a web server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/virtual-appliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy a virtual appliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/microsegmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Microsegmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/autoscaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pod autoscaling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cluster-network-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cluster network planning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requests-for-other-teams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requests for other teams
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More information
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Prerequisites
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="networking">Networking<a class="headerlink" href="#networking" title="Permanent link">&para;</a></h1>
+<p>The cluster needs one routable machine network for all six nodes, two virtual IP addresses (VIPs), DNS records, NTP, and outbound internet access. Request DNS and firewall changes early; they often take the longest to get approved.</p>
+<h2 id="cluster-network-planning">Cluster network planning<a class="headerlink" href="#cluster-network-planning" title="Permanent link">&para;</a></h2>
+<p>Fill in these tables before the install. The example values are used throughout this page.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Cluster name</td>
+<td style="text-align: left;"><code>poc</code></td>
+<td style="text-align: left;">Becomes part of every cluster host name</td>
+</tr>
+<tr>
+<td style="text-align: left;">Base domain</td>
+<td style="text-align: left;"><code>ocp.example.com</code></td>
+<td style="text-align: left;">The cluster domain is <code>&lt;cluster_name&gt;.&lt;base_domain&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Machine network</td>
+<td style="text-align: left;"><code>10.1.0.0/24</code></td>
+<td style="text-align: left;">Must contain all node IPs and both VIPs; cannot be changed after install</td>
+</tr>
+<tr>
+<td style="text-align: left;">Default gateway</td>
+<td style="text-align: left;"><code>10.1.0.1</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">VLAN ID</td>
+<td style="text-align: left;"><code>10</code></td>
+<td style="text-align: left;">Only if node switch ports are trunked; leave blank for access ports</td>
+</tr>
+<tr>
+<td style="text-align: left;">API VIP</td>
+<td style="text-align: left;"><code>10.1.0.5</code></td>
+<td style="text-align: left;">Unused address in the machine network</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ingress VIP</td>
+<td style="text-align: left;"><code>10.1.0.6</code></td>
+<td style="text-align: left;">Unused address in the machine network</td>
+</tr>
+<tr>
+<td style="text-align: left;">DNS servers</td>
+<td style="text-align: left;"><code>10.1.0.2</code></td>
+<td style="text-align: left;">Existing servers where you can create the <a href="#requests-for-other-teams">DNS records</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">NTP servers</td>
+<td style="text-align: left;"><code>10.1.0.3</code></td>
+<td style="text-align: left;">Reachable on UDP 123; with static IPs, nodes do not get them from DHCP, so enter them in the installer</td>
+</tr>
+<tr>
+<td style="text-align: left;">Proxy</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">HTTP and HTTPS proxy URLs, only if outbound traffic must use a proxy</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Node</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">IP address</th>
+<th style="text-align: left;">NIC</th>
+<th style="text-align: left;">MAC address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>cp0</code></td>
+<td style="text-align: left;">Control plane</td>
+<td style="text-align: left;"><code>10.1.0.11</code></td>
+<td style="text-align: left;"><code>eno1</code></td>
+<td style="text-align: left;"><code>aa:bb:cc:dd:ee:00</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cp1</code></td>
+<td style="text-align: left;">Control plane</td>
+<td style="text-align: left;"><code>10.1.0.12</code></td>
+<td style="text-align: left;"><code>eno1</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cp2</code></td>
+<td style="text-align: left;">Control plane</td>
+<td style="text-align: left;"><code>10.1.0.13</code></td>
+<td style="text-align: left;"><code>eno1</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>worker0</code></td>
+<td style="text-align: left;">Worker</td>
+<td style="text-align: left;"><code>10.1.0.21</code></td>
+<td style="text-align: left;"><code>eno1</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>worker1</code></td>
+<td style="text-align: left;">Worker</td>
+<td style="text-align: left;"><code>10.1.0.22</code></td>
+<td style="text-align: left;"><code>eno1</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>worker2</code></td>
+<td style="text-align: left;">Worker</td>
+<td style="text-align: left;"><code>10.1.0.23</code></td>
+<td style="text-align: left;"><code>eno1</code></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>Give every node a static IP address. Both installers apply each node's static network configuration by matching its MAC address. Do not reuse node addresses for the VIPs, gateway, DNS servers, or installation host.</p>
+<p>OpenShift also uses internal pod (<code>10.128.0.0/14</code>, host prefix <code>/23</code>) and service (<code>172.30.0.0/16</code>) networks. They are not routed outside the cluster, but they <strong>must not overlap</strong> with the machine network or any network the cluster needs to reach. Keep the defaults unless they overlap. You can expand the pod network after the install, but you cannot move either network to a different range, so choose now. OVN-Kubernetes also uses <code>100.64.0.0/16</code>, <code>100.88.0.0/16</code>, and <code>169.254.0.0/17</code> internally: the machine network and any network the cluster reaches <strong>must not overlap</strong> them either.</p>
+<h2 id="decisions">Decisions<a class="headerlink" href="#decisions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Decision</th>
+<th style="text-align: left;">POC recommendation</th>
+<th style="text-align: left;">Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Switch ports</td>
+<td style="text-align: left;">Access ports, untagged</td>
+<td style="text-align: left;">Trunk ports: record the VLAN ID; nodes need static network configuration with a VLAN interface</td>
+</tr>
+<tr>
+<td style="text-align: left;">NICs</td>
+<td style="text-align: left;">Single NIC, or one bond with <code>802.3ad</code> (LACP)</td>
+<td style="text-align: left;"><code>active-backup</code> bond if the switch has no LACP port channel</td>
+</tr>
+<tr>
+<td style="text-align: left;">Outbound access</td>
+<td style="text-align: left;">Direct internet access</td>
+<td style="text-align: left;">HTTP proxy</td>
+</tr>
+</tbody>
+</table>
+<p>With VIPs, all control plane nodes and both VIPs must be in the same subnet and layer 2 broadcast domain, because the VIPs fail over between nodes. Every node port must carry the machine network VLAN. VIPs are <strong>cluster-managed networking</strong> in the Assisted Installer and the <strong><code>baremetal</code> platform</strong> in the Agent-based Installer.</p>
+<div class="admonition warning">
+<p class="admonition-title">MTU and storage</p>
+<p>If a storage array or storage VLAN uses jumbo frames (MTU 9000), the node interface that carries storage traffic must also use MTU 9000 end to end. Either run storage on the same bond at MTU 1500 without jumbo frames on the array, or give storage a dedicated interface or VLAN at MTU 9000.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Multiple bonds and VLANs</p>
+<p>Clusters with OpenShift Virtualization can separate traffic across multiple bonds, with the machine network on its own VLAN. It is not needed for a POC. The VLANs on <code>bond1</code> can be configured after the install.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Bond</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Mode</th>
+<th style="text-align: right;">MTU</th>
+<th style="text-align: left;">Switch port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>bond0</code></td>
+<td style="text-align: left;">Machine network</td>
+<td style="text-align: left;"><code>802.3ad</code></td>
+<td style="text-align: right;">1500</td>
+<td style="text-align: left;">Access or trunk</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bond1</code></td>
+<td style="text-align: left;">Data plane, multiple VLANs</td>
+<td style="text-align: left;"><code>802.3ad</code></td>
+<td style="text-align: right;">9000</td>
+<td style="text-align: left;">Trunk</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">VLAN on <code>bond1</code></th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: right;">MTU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">100</td>
+<td style="text-align: left;">Virtual machine traffic</td>
+<td style="text-align: right;">9000</td>
+</tr>
+<tr>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">Storage</td>
+<td style="text-align: right;">9000</td>
+</tr>
+<tr>
+<td style="text-align: left;">300</td>
+<td style="text-align: left;">Live migration</td>
+<td style="text-align: right;">9000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="requests-for-other-teams">Requests for other teams<a class="headerlink" href="#requests-for-other-teams" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">DNS</label><label for="__tabbed_1_2">Firewall</label><label for="__tabbed_1_3">Internet access</label><label for="__tabbed_1_4">Proxy</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Create these records before you install. In each name, replace <code>&lt;cluster&gt;</code> with the cluster name and <code>&lt;domain&gt;</code> with the base domain.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Record</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Points to</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>api.&lt;cluster&gt;.&lt;domain&gt;</code></td>
+<td style="text-align: left;">A and PTR</td>
+<td style="text-align: left;">API VIP</td>
+<td style="text-align: left;"><code>api.poc.ocp.example.com</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>api-int.&lt;cluster&gt;.&lt;domain&gt;</code></td>
+<td style="text-align: left;">A and PTR</td>
+<td style="text-align: left;">API VIP</td>
+<td style="text-align: left;"><code>api-int.poc.ocp.example.com</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*.apps.&lt;cluster&gt;.&lt;domain&gt;</code></td>
+<td style="text-align: left;">Wildcard A</td>
+<td style="text-align: left;">Ingress VIP</td>
+<td style="text-align: left;"><code>*.apps.poc.ocp.example.com</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>&lt;node&gt;.&lt;cluster&gt;.&lt;domain&gt;</code></td>
+<td style="text-align: left;">A and PTR</td>
+<td style="text-align: left;">Each node's IP</td>
+<td style="text-align: left;"><code>cp0.poc.ocp.example.com</code>, <code>worker0.poc.ocp.example.com</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Do not create a wildcard for the whole cluster domain, such as <code>*.poc.ocp.example.com</code>. The installation does not proceed if one exists.</li>
+<li>PTR records let nodes get their host names from DNS. Without a PTR record, the Assisted Installer names each node after its MAC address.</li>
+<li>The Assisted Installer can finish a cluster-managed networking install before external DNS exists, but you still need the records to reach the cluster. Create them up front.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Open these ports for traffic that crosses a firewall:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Protocol</th>
+<th style="text-align: left;">From</th>
+<th style="text-align: left;">To</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">6443</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Users, installation host</td>
+<td style="text-align: left;">API VIP</td>
+<td style="text-align: left;">Kubernetes API and <code>oc</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">443</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Users</td>
+<td style="text-align: left;">Ingress VIP</td>
+<td style="text-align: left;">Web console and application routes (HTTPS)</td>
+</tr>
+<tr>
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Users</td>
+<td style="text-align: left;">Ingress VIP</td>
+<td style="text-align: left;">Application routes (HTTP)</td>
+</tr>
+<tr>
+<td style="text-align: left;">22623</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Nodes</td>
+<td style="text-align: left;">API VIP</td>
+<td style="text-align: left;">Machine Config Server (TLS)</td>
+</tr>
+<tr>
+<td style="text-align: left;">22624</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Nodes</td>
+<td style="text-align: left;">API VIP</td>
+<td style="text-align: left;">Machine Config Server (non-TLS)</td>
+</tr>
+<tr>
+<td style="text-align: left;">8090</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">All nodes</td>
+<td style="text-align: left;">Rendezvous host</td>
+<td style="text-align: left;">Agent-based Installer only, during install</td>
+</tr>
+<tr>
+<td style="text-align: left;">123</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Nodes</td>
+<td style="text-align: left;">NTP servers</td>
+<td style="text-align: left;">Time synchronization</td>
+</tr>
+<tr>
+<td style="text-align: left;">53</td>
+<td style="text-align: left;">TCP/UDP</td>
+<td style="text-align: left;">Nodes</td>
+<td style="text-align: left;">DNS servers</td>
+<td style="text-align: left;">Name resolution</td>
+</tr>
+<tr>
+<td style="text-align: left;">443</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Installation host</td>
+<td style="text-align: left;">Node BMCs</td>
+<td style="text-align: left;">Redfish virtual media for booting the ISO</td>
+</tr>
+<tr>
+<td style="text-align: left;">623</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">Installation host</td>
+<td style="text-align: left;">Node BMCs</td>
+<td style="text-align: left;">IPMI power control, if used</td>
+</tr>
+</tbody>
+</table>
+<p>Allow all traffic between the cluster nodes if you can.</p>
+<div class="admonition info">
+<p class="admonition-title">Node-to-node ports, if traffic between nodes is filtered</p>
+<p>The <a href="https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installation_configuration/configuring-firewall">network flow matrix</a> has the complete list.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Protocol</th>
+<th style="text-align: left;">Between</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2379–2380</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Control plane nodes</td>
+<td style="text-align: left;">etcd</td>
+</tr>
+<tr>
+<td style="text-align: left;">6443</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">All nodes to control plane</td>
+<td style="text-align: left;">Kubernetes API</td>
+</tr>
+<tr>
+<td style="text-align: left;">22623–22624</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">All nodes to control plane</td>
+<td style="text-align: left;">Machine Config Server</td>
+</tr>
+<tr>
+<td style="text-align: left;">10250–10259</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">All nodes</td>
+<td style="text-align: left;">Kubelet, scheduler, and controller manager</td>
+</tr>
+<tr>
+<td style="text-align: left;">9000–9999</td>
+<td style="text-align: left;">TCP/UDP</td>
+<td style="text-align: left;">All nodes</td>
+<td style="text-align: left;">Host-level services, such as node metrics</td>
+</tr>
+<tr>
+<td style="text-align: left;">6081</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">All nodes</td>
+<td style="text-align: left;">Geneve overlay (OVN-Kubernetes)</td>
+</tr>
+<tr>
+<td style="text-align: left;">1936</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">All nodes to workers</td>
+<td style="text-align: left;">Ingress router health checks and metrics</td>
+</tr>
+<tr>
+<td style="text-align: left;">30000–32767</td>
+<td style="text-align: left;">TCP/UDP</td>
+<td style="text-align: left;">All nodes</td>
+<td style="text-align: left;">NodePort services, only if you use them</td>
+</tr>
+<tr>
+<td style="text-align: left;">500, 4500</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">All nodes</td>
+<td style="text-align: left;">IPsec, only if you enable OVN IPsec</td>
+</tr>
+<tr>
+<td style="text-align: left;">ESP</td>
+<td style="text-align: left;">IP</td>
+<td style="text-align: left;">All nodes</td>
+<td style="text-align: left;">IPsec, only if you enable OVN IPsec</td>
+</tr>
+<tr>
+<td style="text-align: left;">ICMP</td>
+<td style="text-align: left;">IP</td>
+<td style="text-align: left;">All nodes</td>
+<td style="text-align: left;">Network reachability tests</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Storage protocol ports, if you use an external array</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Protocol</th>
+<th style="text-align: left;">Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">3260</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">iSCSI</td>
+</tr>
+<tr>
+<td style="text-align: left;">4420</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">NVMe over TCP</td>
+</tr>
+<tr>
+<td style="text-align: left;">8009</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">NVMe over TCP discovery</td>
+</tr>
+<tr>
+<td style="text-align: left;">2049</td>
+<td style="text-align: left;">TCP/UDP</td>
+<td style="text-align: left;">NFS</td>
+</tr>
+<tr>
+<td style="text-align: left;">111</td>
+<td style="text-align: left;">TCP/UDP</td>
+<td style="text-align: left;">NFS rpcbind, if the array needs it</td>
+</tr>
+</tbody>
+</table>
+<p>Fibre Channel does not use Ethernet ports; configure zoning on the FC fabric instead.</p>
+</div>
+</div>
+<div class="tabbed-block">
+<p>The nodes and the installation host need outbound HTTPS (443) to these hosts:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Host</th>
+<th style="text-align: left;">Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>registry.redhat.io</code></td>
+<td style="text-align: left;">Red Hat container images, including Operators</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>registry.access.redhat.com</code></td>
+<td style="text-align: left;">Red Hat container images, such as UBI</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>registry.connect.redhat.com</code></td>
+<td style="text-align: left;">Third-party certified Operator images</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>access.redhat.com</code></td>
+<td style="text-align: left;">Signature store for verifying container images</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>quay.io</code></td>
+<td style="text-align: left;">OpenShift release images</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>*.quay.io</code></td>
+<td style="text-align: left;">Image content delivery for <code>quay.io</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>quayio-production-s3.s3.amazonaws.com</code></td>
+<td style="text-align: left;">Quay image content in AWS</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mirror.openshift.com</code></td>
+<td style="text-align: left;">Client downloads, install content, and release signatures</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rhcos.mirror.openshift.com</code></td>
+<td style="text-align: left;">Red Hat Enterprise Linux CoreOS (RHCOS) images</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>storage.googleapis.com/openshift-release</code></td>
+<td style="text-align: left;">Release image signatures</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>api.openshift.com</code></td>
+<td style="text-align: left;">Update information and the Assisted Installer API</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>console.redhat.com</code></td>
+<td style="text-align: left;">Red Hat Hybrid Cloud Console and the Assisted Installer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sso.redhat.com</code></td>
+<td style="text-align: left;">Red Hat account login</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Telemetry, cluster routes, and firewalls without wildcards</p>
+<p>Unless you disable Telemetry, also allow <code>cert-api.access.redhat.com</code>, <code>api.access.redhat.com</code>, and <code>infogw.api.openshift.com</code>.</p>
+<p>If traffic from the nodes to the cluster's own routes passes through the firewall or proxy, allow <code>*.apps.&lt;cluster&gt;.&lt;domain&gt;</code> for Operator health checks.</p>
+<p>If the firewall does not allow wildcards, list <code>cdn.quay.io</code> and <code>cdn01.quay.io</code> through <code>cdn06.quay.io</code> instead of <code>*.quay.io</code>. Instead of <code>*.apps</code>, list <code>oauth-openshift</code>, <code>console-openshift-console</code>, and <code>canary-openshift-ingress-canary</code> under <code>.apps.&lt;cluster&gt;.&lt;domain&gt;</code>.</p>
+</div>
+</div>
+<div class="tabbed-block">
+<p>Only if outbound traffic must use an HTTP proxy. Gather the HTTP and HTTPS proxy URLs and a <code>noProxy</code> list. The installer adds the machine, pod, and service networks to <code>noProxy</code> automatically; add the base domain, other internal networks, and any addresses outside the machine network. A typical list for the example values:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Entry</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>.ocp.example.com</code></td>
+<td style="text-align: left;">Internal domain, including the cluster</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>10.1.0.0/24</code></td>
+<td style="text-align: left;">Machine network</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>10.128.0.0/14</code></td>
+<td style="text-align: left;">Pod network</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>172.30.0.0/16</code></td>
+<td style="text-align: left;">Service network</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>localhost</code>, <code>127.0.0.1</code></td>
+<td style="text-align: left;">Loopback</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>.cluster.local</code>, <code>.svc</code></td>
+<td style="text-align: left;">In-cluster DNS names</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">TLS-intercepting proxy</p>
+<p>Some proxies decrypt and re-sign HTTPS traffic with an internal certificate authority (CA). If yours does, the nodes must trust that CA, or image pulls from Red Hat registries fail during the install. The <a href="#verify">verification checks</a> show whether this applies.</p>
+<p>Get the root and any intermediate CA certificates from your security or network team. The installer needs them as one PEM file (Base64 text between <code>-----BEGIN CERTIFICATE-----</code> and <code>-----END CERTIFICATE-----</code> lines), which you provide as the additional trust bundle:</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>proxy-ca.der<span class="w"> </span>-inform<span class="w"> </span>DER<span class="w"> </span>-out<span class="w"> </span>proxy-ca.pem<span class="w">             </span><span class="c1"># DER to PEM</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>openssl<span class="w"> </span>pkcs7<span class="w"> </span>-in<span class="w"> </span>proxy-ca.p7b<span class="w"> </span>-inform<span class="w"> </span>DER<span class="w"> </span>-print_certs<span class="w"> </span>-out<span class="w"> </span>proxy-ca.pem<span class="w"> </span><span class="c1"># PKCS #7 to PEM</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cat<span class="w"> </span>intermediate-ca.pem<span class="w"> </span>root-ca.pem<span class="w"> </span>&gt;<span class="w"> </span>proxy-ca-bundle.pem
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>curl<span class="w"> </span>--cacert<span class="w"> </span>proxy-ca-bundle.pem<span class="w"> </span>-sI<span class="w"> </span>https://quay.io<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w">           </span><span class="c1"># verify trust</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Disconnected install</p>
+<p>If the nodes cannot reach the internet, use a <a href="../../installation/disconnected/">disconnected install</a>: the Agent-based Installer with a mirror registry or a pull-through cache. The nodes then need the registry instead of the internet hosts above. Add these requests:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Request</th>
+<th style="text-align: left;">Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Registry</td>
+<td style="text-align: left;">A host for the mirror registry, or remote repositories in Artifactory or Nexus with internet access</td>
+</tr>
+<tr>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: left;">An A record for the registry, such as <code>registry.ocp.example.com</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Firewall</td>
+<td style="text-align: left;">TCP 8443, or your registry's port, from every node and the installation host to the registry</td>
+</tr>
+<tr>
+<td style="text-align: left;">TLS</td>
+<td style="text-align: left;">A certificate for the registry and its CA certificate in PEM format</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="verify">Verify<a class="headerlink" href="#verify" title="Permanent link">&para;</a></h2>
+<p>Run these from the installation host, or another machine on the machine network, once the requests are done:</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># DNS: each name returns the expected VIP, and the PTR lookup returns the node name</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>dig<span class="w"> </span>+short<span class="w"> </span>api.poc.ocp.example.com
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>dig<span class="w"> </span>+short<span class="w"> </span>api-int.poc.ocp.example.com
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>dig<span class="w"> </span>+short<span class="w"> </span>test.apps.poc.ocp.example.com
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>dig<span class="w"> </span>+short<span class="w"> </span>-x<span class="w"> </span><span class="m">10</span>.1.0.11
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># Internet access: each host prints an HTTP status code, not 000</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">for</span><span class="w"> </span>host<span class="w"> </span><span class="k">in</span><span class="w"> </span>console.redhat.com<span class="w"> </span>quay.io<span class="w"> </span>registry.redhat.io<span class="w"> </span>mirror.openshift.com<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">host</span><span class="si">}</span><span class="s2">: </span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}'</span><span class="w"> </span>https://<span class="si">${</span><span class="nv">host</span><span class="si">}</span><span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">done</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1"># TLS interception: a public CA issuer is expected; an internal CA means you need a trust bundle</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>quay.io:443<span class="w"> </span>&lt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-issuer
+</span></code></pre></div>
+<h2 id="more-information">More information<a class="headerlink" href="#more-information" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/prerequisites">Assisted Installer: networking requirements</a> — ports, DNS records, and example BIND zone files for Assisted Installer clusters.</li>
+<li><a href="https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer">Agent-based Installer: preparing to install</a> — rendezvous host ports, static network configuration, and supported platforms.</li>
+<li><a href="https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking_overview/cidr-range-definitions">CIDR range definitions</a> — default and reserved internal network ranges and how they must not overlap.</li>
+<li><a href="https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installation_configuration/configuring-firewall">Configuring your firewall</a> — the full list of URLs the cluster needs for installation, updates, and Telemetry.</li>
+<li><a href="https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/configuring_network_settings/enable-cluster-wide-proxy">Configuring the cluster-wide proxy</a> — proxy settings, <code>noProxy</code> behavior, and trust bundles.</li>
+<li><a href="https://access.redhat.com/labs/ocpnc/">Red Hat OpenShift Network Calculator</a> — helps size pod and service networks before install.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../storage/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Storage">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Storage
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../integrations/" class="md-footer__link md-footer__link--next" aria-label="Next: Integrations">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Integrations
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/external-links.js"></script>
+      
+    
+  </body>
+</html>
