@@ -198,7 +198,7 @@ EOF
       # Repeat the entry for cp1, cp2, worker0, worker1, and worker2
     ```
 
-    Use `active-backup` instead of `802.3ad` if the switch has no LACP port channel. If the switch ports are trunks, put the IP address on a VLAN interface on top of the bond, such as `bond0.10`, as in the [bond and VLAN example](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer).
+    Use `active-backup` instead of `802.3ad` if the switch has no LACP port channel. If the switch ports are trunks, put the IP address on a VLAN interface on top of the bond, such as `bond0.10`, as in the [bond and VLAN example](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer).
 
 ## 3. Create the agent ISO
 
@@ -285,8 +285,8 @@ Open the web console URL, log in as `kubeadmin`, and bookmark it. Next, continue
 
 ## More information
 
-- [Preparing to install with the Agent-based Installer](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer) — host roles, root device hints, rendezvous host ports, and bond and VLAN examples.
-- [Installing a cluster with customizations](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/installing-with-agent-based-installer) — the full install procedure, extra manifests, disk encryption, and MTU settings.
-- [Installation configuration parameters](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/installation-config-parameters-agent) — every field in `install-config.yaml` and `agent-config.yaml`.
-- [Configuring the cluster-wide proxy](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/configuring_network_settings/enable-cluster-wide-proxy) — proxy settings, `noProxy` behavior, and trust bundles.
-- [NMState example policy configurations](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/kubernetes_nmstate/k8s-nmstate-updating-node-network-config#virt-nmstate-example-policy-configurations_k8s-nmstate-updating-node-network-config) — NMState syntax for Ethernet, bond, VLAN, and bridge interfaces; `networkConfig` in `agent-config.yaml` uses the same format.
+- [Preparing to install with the Agent-based Installer](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer) — host roles, root device hints, rendezvous host ports, and bond and VLAN examples.
+- [Installing a cluster with customizations](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/installing_an_on-premise_cluster_with_the_agent-based_installer/installing-with-agent-based-installer) — the full install procedure, extra manifests, disk encryption, and MTU settings.
+- [Installation configuration parameters](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/installing_an_on-premise_cluster_with_the_agent-based_installer/installation-config-parameters-agent) — every field in `install-config.yaml` and `agent-config.yaml`.
+- [Configuring the cluster-wide proxy](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/configuring_network_settings/enable-cluster-wide-proxy) — proxy settings, `noProxy` behavior, and trust bundles.
+- [NMState example policy configurations](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/kubernetes_nmstate/k8s-nmstate-updating-node-network-config#virt-nmstate-example-policy-configurations_k8s-nmstate-updating-node-network-config) — NMState syntax for Ethernet, bond, VLAN, and bridge interfaces; `networkConfig` in `agent-config.yaml` uses the same format.

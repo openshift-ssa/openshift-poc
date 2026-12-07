@@ -412,6 +412,6 @@ oc delete nncp worker0-bond1
 
 ## More information
 
-- [Kubernetes NMState Operator](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking_operators/k8s-nmstate-about-the-k8s-nmstate-operator) — installing, monitoring, and uninstalling the Operator.
-- [Observing and updating the node network state and configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/kubernetes_nmstate/k8s-nmstate-updating-node-network-config) — policy rules, reserved interface names, and examples for bonds, VLANs, bridges, and static IP addresses.
-- [Troubleshooting node network configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/kubernetes_nmstate/k8s-nmstate-troubleshooting-node-network) — reading enactments and fixing failed policies.
+- [Kubernetes NMState Operator](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/networking_operators/k8s-nmstate-about-the-k8s-nmstate-operator) — installing, monitoring, and uninstalling the Operator.
+- [Observing and updating the node network state and configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/kubernetes_nmstate/k8s-nmstate-updating-node-network-config) — policy rules, reserved interface names, and examples for bonds, VLANs, bridges, and static IP addresses.
+- [Troubleshooting node network configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/kubernetes_nmstate/k8s-nmstate-troubleshooting-node-network) — reading enactments and fixing failed policies.

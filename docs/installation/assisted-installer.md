@@ -24,7 +24,7 @@ In the Hybrid Cloud Console, go to **OpenShift** > click **Create cluster with A
 | Disconnected environment toggle           | Off                                                       |
 | Cluster name                              | Cluster name from the worksheet, such as `poc`            |
 | Base domain                               | Base domain from the worksheet, such as `ocp.example.com` |
-| OpenShift version                         | The latest OpenShift 5.0 release                          |
+| OpenShift version                         | The latest OpenShift {{ ocp_version }} release                          |
 | CPU architecture                          | `x86_64`                                                  |
 | Integrate with external partner platforms | No platform integration                                   |
 | Number of control plane nodes             | 3 (highly available cluster)                              |

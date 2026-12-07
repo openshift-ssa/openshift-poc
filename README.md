@@ -37,6 +37,12 @@ Open http://localhost:8000/openshift-poc/.
 
 To add a page, create a Markdown file in the matching section folder and add it under that section in `nav` in `mkdocs.yaml`.
 
+## OpenShift version
+
+The OpenShift major and minor version, such as `5.0`, is set once as `ocp_version` under `extra` in `mkdocs.yaml`. Pages use it as `{{ ocp_version }}` in text, doc URLs, and update channels, through the [mkdocs-macros](https://mkdocs-macros-plugin.readthedocs.io/) plugin. Patch releases are written as `{{ ocp_version }}.x`, never as a specific number. To move the site to a new release, change that one value.
+
+Code that uses `{{ }}` itself, such as `oc` Go templates, must be wrapped in `{% raw %}` and `{% endraw %}`, or the build fails.
+
 ## Worksheets
 
 `docs/prerequisites/prerequisites.docx` is a static Word file that covers every page in the Prerequisites section. When you change a prerequisites page, edit the worksheet in Word to match.

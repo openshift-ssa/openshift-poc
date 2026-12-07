@@ -31,7 +31,7 @@ After the install, the cluster has no storage class for persistent volumes. Add 
 
     | Field               | Value                                      |
     | :---                | :---                                       |
-    | Update channel      | `stable-5.0`                               |
+    | Update channel      | `stable-5.x`                               |
     | Installation mode   | **A specific namespace on the cluster**    |
     | Installed Namespace | `openshift-storage` (Operator recommended) |
     | Update approval     | **Automatic** or **Manual**                |
@@ -90,7 +90,7 @@ After the install, the cluster has no storage class for persistent volumes. Add 
     An external array is connected through the vendor's CSI driver, usually installed by a certified Operator, such as Dell Container Storage Modules, NetApp Trident, or Portworx. Steps and YAML differ by vendor, so follow the vendor's OpenShift guide for each step below.
 
     1. **Prepare the nodes.** For Fibre Channel and iSCSI, configure [multipathing](#multipathing) on the workers. If the vendor guide needs other node services, such as NVMe/TCP, apply its `MachineConfig`. The workers reboot one at a time. Some Operators do this for you.
-    2. **Install the Operator.** Go to **Ecosystem** > **Software Catalog**, search for the vendor name, pick the certified Operator, and click **Install**. Confirm that it is certified for OpenShift 5.0 in the [Red Hat Ecosystem Catalog](https://catalog.redhat.com/).
+    2. **Install the Operator.** Go to **Ecosystem** > **Software Catalog**, search for the vendor name, pick the certified Operator, and click **Install**. Confirm that it is certified for OpenShift {{ ocp_version }} in the [Red Hat Ecosystem Catalog](https://catalog.redhat.com/).
     3. **Create the driver instance.** On the Operator page, under **Provided APIs**, click **Create Instance** for the driver or cluster resource that the vendor guide names.
     4. **Connect the array.** Create the secret with the array API credentials and the backend resource, as the vendor guide describes.
     5. **Create the storage class.** Use the `provisioner` and `parameters` from the vendor guide. Set `allowVolumeExpansion: true` if the driver supports it, and add a `VolumeSnapshotClass` if it supports snapshots.
@@ -327,7 +327,7 @@ size=10G features='1 queue_if_no_path' hwhandler='1 alua' wp=rw
 
 !!! info "Multipathing the boot disk"
 
-    This section covers volumes from the array. If the nodes boot from a SAN LUN, Red Hat recommends enabling multipathing for the boot disk at install time. Turning it on after the install needs the `rd.multipath=default` and `root=/dev/disk/by-label/dm-mpath-root` kernel arguments, and the `blacklist` above must not block the boot LUN. See [Enable multipathing with kernel arguments on RHCOS](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/machine_configuration/machine-configs-configure#rhcos-enabling-multipath-day-2_machine-configs-configure).
+    This section covers volumes from the array. If the nodes boot from a SAN LUN, Red Hat recommends enabling multipathing for the boot disk at install time. Turning it on after the install needs the `rd.multipath=default` and `root=/dev/disk/by-label/dm-mpath-root` kernel arguments, and the `blacklist` above must not block the boot LUN. See [Enable multipathing with kernel arguments on RHCOS](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/machine_configuration/machine-configs-configure#rhcos-enabling-multipath-day-2_machine-configs-configure).
 
 ## Troubleshooting
 
@@ -348,7 +348,7 @@ size=10G features='1 queue_if_no_path' hwhandler='1 alua' wp=rw
 - [Deploying ODF using local storage devices](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html/deploying_openshift_data_foundation_using_bare_metal_infrastructure/deploy-using-local-storage-devices_local-bare-metal) — the full bare metal procedure, including encryption, erasure coding, and every wizard option.
 - [Verifying ODF deployment](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html/deploying_openshift_data_foundation_using_bare_metal_infrastructure/verifying-odf-deployment_local-bare-metal) — the expected pods, health checks, storage classes, and Multus verification.
 - [ODF: preparing to deploy on bare metal](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html/deploying_openshift_data_foundation_using_bare_metal_infrastructure/preparing-to-deploy-odf-baremetal_rhodf) — node and disk requirements for local storage devices.
-- [Dynamic provisioning](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/storage/dynamic-provisioning) — storage class parameters and changing the default storage class.
-- [Enable multipathing with kernel arguments on RHCOS](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/machine_configuration/machine-configs-configure#rhcos-enabling-multipath-day-2_machine-configs-configure) — multipathing the boot disk after the install, and how machine configs roll out.
-- [Using Container Storage Interface (CSI)](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/storage/using-container-storage-interface-csi) — how CSI drivers work, snapshots, cloning, and the drivers that ship with OpenShift.
+- [Dynamic provisioning](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/storage/dynamic-provisioning) — storage class parameters and changing the default storage class.
+- [Enable multipathing with kernel arguments on RHCOS](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/machine_configuration/machine-configs-configure#rhcos-enabling-multipath-day-2_machine-configs-configure) — multipathing the boot disk after the install, and how machine configs roll out.
+- [Using Container Storage Interface (CSI)](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/storage/using-container-storage-interface-csi) — how CSI drivers work, snapshots, cloning, and the drivers that ship with OpenShift.
 - [Red Hat Ecosystem Catalog](https://catalog.redhat.com/) — certified CSI drivers and Operators for your storage array.

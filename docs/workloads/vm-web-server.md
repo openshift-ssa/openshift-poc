@@ -181,7 +181,7 @@ oc delete project poc-vm        # deletes the VM and its disk
 
 ## More information
 
-- [Creating virtual machines](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/creating-virtual-machines) — instance types and preferences, boot sources, cloud-init, and creating VMs from the web console or the CLI.
-- [Managing VMs](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/managing-vms) — connecting with SSH and the console, editing, snapshots, and VM power states.
-- [Live migration](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/live-migration) — migration requirements, policies, limits, and monitoring.
-- [Virtualization networking](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/networking) — exposing VMs with services, and connecting them to secondary networks.
+- [Creating virtual machines](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/creating-virtual-machines) — instance types and preferences, boot sources, cloud-init, and creating VMs from the web console or the CLI.
+- [Managing VMs](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/managing-vms) — connecting with SSH and the console, editing, snapshots, and VM power states.
+- [Live migration](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/live-migration) — migration requirements, policies, limits, and monitoring.
+- [Virtualization networking](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/networking) — exposing VMs with services, and connecting them to secondary networks.

@@ -247,5 +247,5 @@ oc annotate externalsecret demo -n poc-apps force-sync=$(date +%s) --overwrite
 
 ## More information
 
-- [External Secrets Operator for Red Hat OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/external-secrets-operator-for-red-hat-openshift) — supported secret stores, installing the Operator and the instance, network policies, proxy, private CAs, monitoring, and the `ExternalSecretsConfig` API.
-- [External Secrets Management Console Plug-in](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/external-secrets-management-console-plug-in) — a Technology Preview web console view of secret stores and external secrets.
+- [External Secrets Operator for Red Hat OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/security_and_compliance/external-secrets-operator-for-red-hat-openshift) — supported secret stores, installing the Operator and the instance, network policies, proxy, private CAs, monitoring, and the `ExternalSecretsConfig` API.
+- [External Secrets Management Console Plug-in](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/security_and_compliance/external-secrets-management-console-plug-in) — a Technology Preview web console view of secret stores and external secrets.

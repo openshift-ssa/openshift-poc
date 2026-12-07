@@ -293,7 +293,7 @@ oc delete project poc-failover    # deletes the workloads, the VM, and their vol
 
 ## More information
 
-- [Virtual machine recovery from node failures](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/postinstallation-configuration#virt-vm-recovery-from-node-failures) — run strategies, health check durations, Self Node Remediation with hyperconverged storage, and failover capacity.
+- [Virtual machine recovery from node failures](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/postinstallation-configuration#virt-vm-recovery-from-node-failures) — run strategies, health check durations, Self Node Remediation with hyperconverged storage, and failover capacity.
 - [Node Health Check Operator](https://docs.redhat.com/en/documentation/workload_availability_for_red_hat_openshift/5.8-0/discover-rhwa_node_health_check_operator_about) — how unhealthy nodes are detected and remediations are created.
 - [Configure the Self Node Remediation Operator](https://docs.redhat.com/en/documentation/workload_availability_for_red_hat_openshift/5.8-0/configure-rhwa_self_node_remediation_operator_configure) — remediation strategies, watchdog devices, and timing settings.
 - [Troubleshoot operator setup and node remediation issues](https://docs.redhat.com/en/documentation/workload_availability_for_red_hat_openshift/5.8-0/troubleshoot-rhwa_troubleshoot_issues) — fixes for each Operator and how to gather data for support.

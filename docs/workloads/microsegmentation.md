@@ -699,8 +699,8 @@ Leave multi-network policy enabled if you plan to use it. To turn it off, set `u
 
 ## More information
 
-- [Network policy](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/network_security/network-policy) — creating, viewing, and editing network policies, default policies for new projects, and multitenant isolation.
-- [Admin network policy](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/network_security/admin-network-policy) — AdminNetworkPolicy and BaselineAdminNetworkPolicy: cluster-wide rules that apply before and after project network policies.
-- [Secondary networks](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/multiple_networks/secondary-networks) — OVN-Kubernetes layer 2 and localnet networks, and configuring multi-network policy.
-- [Connecting a VM to an OVN-Kubernetes layer 2 secondary network](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/networking#virt-connecting-vm-to-ovn-secondary-network) — the layer 2 NAD for VMs, IP addressing, and multi-network policy limits for VMs.
-- [Zero trust networking](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/network_security/zero-trust-networking) — how network policy fits with other OpenShift security controls.
+- [Network policy](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/network_security/network-policy) — creating, viewing, and editing network policies, default policies for new projects, and multitenant isolation.
+- [Admin network policy](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/network_security/admin-network-policy) — AdminNetworkPolicy and BaselineAdminNetworkPolicy: cluster-wide rules that apply before and after project network policies.
+- [Secondary networks](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/multiple_networks/secondary-networks) — OVN-Kubernetes layer 2 and localnet networks, and configuring multi-network policy.
+- [Connecting a VM to an OVN-Kubernetes layer 2 secondary network](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/networking#virt-connecting-vm-to-ovn-secondary-network) — the layer 2 NAD for VMs, IP addressing, and multi-network policy limits for VMs.
+- [Zero trust networking](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/network_security/zero-trust-networking) — how network policy fits with other OpenShift security controls.

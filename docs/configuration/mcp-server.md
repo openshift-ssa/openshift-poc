@@ -15,7 +15,7 @@
 
     The installation host is a RHEL Workstation, so MCP logins open in its browser like on any desktop. Work on it directly, or from your laptop through VS Code Remote - SSH.
 
-OpenShift 5.0 includes the MCP server for Red Hat OpenShift, which is generally available. It lets an AI assistant, such as Claude, Microsoft Copilot, Codex, Gemini, or Grok, read and act on the cluster through the Model Context Protocol (MCP): list pods, read logs and events, and diagnose problems from a prompt such as "Why does this pod keep restarting?". This page shows how to run the server and connect the assistants your organization already uses. To give the same assistants access to Red Hat product documentation instead, see [Red Hat documentation MCP server](../red-hat-docs-mcp.md).
+OpenShift {{ ocp_version }} includes the MCP server for Red Hat OpenShift, which is generally available. It lets an AI assistant, such as Claude, Microsoft Copilot, Codex, Gemini, or Grok, read and act on the cluster through the Model Context Protocol (MCP): list pods, read logs and events, and diagnose problems from a prompt such as "Why does this pod keep restarting?". This page shows how to run the server and connect the assistants your organization already uses. To give the same assistants access to Red Hat product documentation instead, see [Red Hat documentation MCP server](../red-hat-docs-mcp.md).
 
 ## How it fits together
 
@@ -63,7 +63,7 @@ Install the Operators in the web console from **Ecosystem** > **Software Catalog
 1. **MCP gateway:** install the Red Hat Connectivity Link Operator and the MCP gateway. See [Install the MCP gateway](https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.4/html/install_the_mcp_gateway/index).
 2. **MCP Lifecycle Operator:** install Red Hat OpenShift AI and enable MCP server lifecycle management. The OpenShift 5.0 docs require the **beta** channel and version **3.6.0-ae.2** for this step. See [Enable MCP server lifecycle management](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/working_with_the_mcp_catalog/enabling-mcp-lifecycle-management).
 3. **MCP server:** deploy **MCP server for Red Hat OpenShift** from the MCP Catalog in OpenShift AI. Deploy it into a project named `openshift-mcp-server`; the rest of this page uses that name. See [Deploy MCP servers from the MCP Catalog](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/working_with_the_mcp_catalog/deploying-and-managing-mcp-servers#deploying-mcp-servers-from-the-mcp-catalog_deploying-mcp-servers).
-4. **Register the server with the gateway:** create the `HTTPRoute` and the `MCPServerRegistration`, as in [Configure the MCP gateway](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/ai_applications/mcp-server).
+4. **Register the server with the gateway:** create the `HTTPRoute` and the `MCPServerRegistration`, as in [Configure the MCP gateway](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/ai_applications/mcp-server).
 5. **Login:** set up gateway authentication and authorization with your identity provider, as in the same chapter.
 
 !!! warning "The MCP Lifecycle Operator is a Technology Preview"
@@ -273,7 +273,7 @@ oc delete mcpserver --all --all-namespaces                     # remove the MCP 
 
 ## More information
 
-- [MCP server for Red Hat OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/ai_applications/mcp-server) — AI safety guidance, the full install procedure, gateway login, RBAC, toolsets, and the `config.toml` reference.
+- [MCP server for Red Hat OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/ai_applications/mcp-server) — AI safety guidance, the full install procedure, gateway login, RBAC, toolsets, and the `config.toml` reference.
 - [Install the MCP gateway](https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.4/html/install_the_mcp_gateway/index) — installing the Connectivity Link MCP gateway that fronts the MCP server.
 - [Working with the MCP Catalog](https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/working_with_the_mcp_catalog/enabling-mcp-lifecycle-management) — enabling the MCP Lifecycle Operator and deploying servers from the catalog in OpenShift AI.
 - [Claude Code: MCP](https://code.claude.com/docs/en/mcp) — adding remote servers, scopes, `.mcp.json`, and OAuth login.

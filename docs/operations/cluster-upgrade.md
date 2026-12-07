@@ -1,6 +1,6 @@
 # Cluster update
 
-OpenShift updates itself in place: the Cluster Version Operator updates every cluster Operator, then the Machine Config Operator drains, updates, and reboots the nodes one at a time. Running an update during the POC shows that the cluster can be maintained while applications and VMs keep running. This page covers a patch update, such as 5.0.3 to 5.0.5, and a minor update, such as 5.0 to 5.1, when one is available.
+OpenShift updates itself in place: the Cluster Version Operator updates every cluster Operator, then the Machine Config Operator drains, updates, and reboots the nodes one at a time. Running an update during the POC shows that the cluster can be maintained while applications and VMs keep running. This page covers a patch update within {{ ocp_version }}.x and a minor update, such as 5.0 to 5.1, when one is available.
 
 Plan for about 2 hours. The Operators take about an hour, then each node drains and reboots; bare metal servers can take 15 minutes or more to reboot. The control plane and worker nodes update at the same time, one node of each at a time.
 
@@ -64,7 +64,7 @@ oc -n openshift-machine-api annotate mhc <mhc_name> cluster.x-k8s.io/paused=""
 oc adm upgrade recommend
 ```
 
-New clusters use the `stable-5.0` channel, which receives patch releases after Red Hat has seen them run on other clusters. Choose only versions listed as recommended.
+New clusters use the `stable-{{ ocp_version }}` channel, which receives patch releases after Red Hat has seen them run on other clusters. Choose only versions listed as recommended.
 
 !!! info "Minor update, such as 5.0 to 5.1"
 
@@ -162,8 +162,8 @@ oc get clusterversion -o yaml > clusterversion.yaml
 
 ## More information
 
-- [Understanding OpenShift updates](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/updating_clusters/understanding-openshift-updates-1) — channels, conditional updates, how the update proceeds, and estimating its duration.
-- [Preparing to update a cluster](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/updating_clusters/preparing-to-update-a-cluster) — update risks, `oc adm upgrade recommend`, and best practices for alerts, spare capacity, and pod disruption budgets.
-- [Performing a cluster update](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/updating_clusters/performing-a-cluster-update) — web console and CLI procedures, `oc adm upgrade status`, Control Plane Only updates, and canary rollouts.
-- [Troubleshooting a cluster update](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/updating_clusters/troubleshooting-a-cluster-update) — gathering logs and the cluster version history for a support case.
-- [Control plane backup and restore](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/control-plane-backup-and-restore) — backing up etcd and restoring to an earlier cluster state.
+- [Understanding OpenShift updates](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/updating_clusters/understanding-openshift-updates-1) — channels, conditional updates, how the update proceeds, and estimating its duration.
+- [Preparing to update a cluster](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/updating_clusters/preparing-to-update-a-cluster) — update risks, `oc adm upgrade recommend`, and best practices for alerts, spare capacity, and pod disruption budgets.
+- [Performing a cluster update](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/updating_clusters/performing-a-cluster-update) — web console and CLI procedures, `oc adm upgrade status`, Control Plane Only updates, and canary rollouts.
+- [Troubleshooting a cluster update](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/updating_clusters/troubleshooting-a-cluster-update) — gathering logs and the cluster version history for a support case.
+- [Control plane backup and restore](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/backup_and_restore/control-plane-backup-and-restore) — backing up etcd and restoring to an earlier cluster state.

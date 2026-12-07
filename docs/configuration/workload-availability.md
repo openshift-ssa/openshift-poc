@@ -17,7 +17,7 @@ This page uses Workload Availability 5.8-0, the release aligned with OpenShift 5
 
 !!! warning "Self Node Remediation and OpenShift Data Foundation"
 
-    This POC uses Self Node Remediation only. The OpenShift Virtualization docs say not to use it with hyperconverged storage, such as OpenShift Data Foundation on the workers, because a node that loses API access can reboot and affect storage protection. With ODF on the workers, keep **Min healthy** at `2` so that only one worker is remediated at a time, and see [Virtual machine recovery from node failures](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/postinstallation-configuration#virt-vm-recovery-from-node-failures).
+    This POC uses Self Node Remediation only. The OpenShift Virtualization docs say not to use it with hyperconverged storage, such as OpenShift Data Foundation on the workers, because a node that loses API access can reboot and affect storage protection. With ODF on the workers, keep **Min healthy** at `2` so that only one worker is remediated at a time, and see [Virtual machine recovery from node failures](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/postinstallation-configuration#virt-vm-recovery-from-node-failures).
 
 ## 1. Install the Operators
 
@@ -175,4 +175,4 @@ Put a node into maintenance before hardware work. The Operator cordons the node 
 - [Configure the Self Node Remediation Operator](https://docs.redhat.com/en/documentation/workload_availability_for_red_hat_openshift/5.8-0/configure-rhwa_self_node_remediation_operator_configure) — remediation strategies, watchdog devices, and timing settings.
 - [Set a node to maintenance mode](https://docs.redhat.com/en/documentation/workload_availability_for_red_hat_openshift/5.8-0/administer-rhwa_set_node_to_maintenance_mode) — starting, checking, and ending node maintenance.
 - [Troubleshoot operator setup and node remediation issues](https://docs.redhat.com/en/documentation/workload_availability_for_red_hat_openshift/5.8-0/troubleshoot-rhwa_troubleshoot_issues) — fixes for each Operator and how to gather data for support.
-- [Virtual machine recovery from node failures](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/postinstallation-configuration#virt-vm-recovery-from-node-failures) — OpenShift Virtualization guidance on run strategies, health check durations, Self Node Remediation with hyperconverged storage, and failover capacity.
+- [Virtual machine recovery from node failures](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/postinstallation-configuration#virt-vm-recovery-from-node-failures) — OpenShift Virtualization guidance on run strategies, health check durations, Self Node Remediation with hyperconverged storage, and failover capacity.

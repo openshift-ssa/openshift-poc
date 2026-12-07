@@ -141,10 +141,12 @@ oc adm node-image monitor --ip-addresses 10.1.0.24
 
 The node joins after you approve two rounds of CSRs: one for the kubelet client certificate, then one for the kubelet serving certificate a minute later. Approve them when the monitor shows them, or check yourself. The monitor does not show CSRs if the node's PTR record is missing:
 
+{% raw %}
 ```shell
 oc get csr | grep Pending
 oc get csr -o go-template='{{range .items}}{{if not .status}}{{.metadata.name}}{{"\n"}}{{end}}{{end}}' | xargs -r oc adm certificate approve
 ```
+{% endraw %}
 
 Run both commands again after a minute for the second round. Approve only CSRs you expect; each pending CSR asks for access to the cluster.
 
@@ -194,6 +196,6 @@ Nodes added either way are not part of a machine set. To remove one later, drain
 
 ## More information
 
-- [Adding worker nodes to an on-premise cluster](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/working-with-nodes#adding-node-iso) — every `nodes-config.yaml` parameter and `oc adm node-image` flag, including PXE assets and adding a single node with flags.
+- [Adding worker nodes to an on-premise cluster](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/nodes/working-with-nodes#adding-node-iso) — every `nodes-config.yaml` parameter and `oc adm node-image` flag, including PXE assets and adding a single node with flags.
 - [Expanding the cluster](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/expanding-the-cluster) — adding hosts to an Assisted Installer cluster from the Hybrid Cloud Console or the API.
 - [Scaling storage of an ODF cluster](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html/scaling_storage/index) — adding capacity and nodes to OpenShift Data Foundation.

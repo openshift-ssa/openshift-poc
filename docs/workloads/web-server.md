@@ -165,6 +165,6 @@ oc delete project poc-web
 
 ## More information
 
-- [Deployments](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/building_applications/deployments) — deployment strategies, rollouts and rollbacks, and blue-green and canary releases.
-- [Routes](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/ingress_and_load_balancing/routes) — edge, passthrough, and re-encrypt routes, custom certificates, and route annotations.
-- [Building applications](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/building_applications/index) — projects, quotas, health probes, and the other ways to create applications, such as from source code.
+- [Deployments](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/building_applications/deployments) — deployment strategies, rollouts and rollbacks, and blue-green and canary releases.
+- [Routes](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/ingress_and_load_balancing/routes) — edge, passthrough, and re-encrypt routes, custom certificates, and route annotations.
+- [Building applications](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/building_applications/index) — projects, quotas, health probes, and the other ways to create applications, such as from source code.

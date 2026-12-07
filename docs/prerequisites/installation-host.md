@@ -61,7 +61,7 @@ Select your install method, then your operating system.
         2. Download `oc`, verify the checksum, and extract it to `~/bin`, which is on the `PATH` by default on RHEL:
 
             ```shell
-            MIRROR=https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-5.0
+            MIRROR=https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-{{ ocp_version }}
             mkdir -p ~/bin ~/downloads && cd ~/downloads
 
             curl -LO ${MIRROR}/openshift-client-linux.tar.gz
@@ -93,7 +93,7 @@ Select your install method, then your operating system.
         2. Download `oc`, verify the checksum, and extract it to `~/bin`. Use `openshift-client-mac-arm64.tar.gz` on Apple silicon and `openshift-client-mac.tar.gz` on Intel.
 
             ```shell
-            MIRROR=https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-5.0
+            MIRROR=https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-{{ ocp_version }}
             FILE=openshift-client-mac-arm64.tar.gz
             mkdir -p ~/bin ~/downloads && cd ~/downloads
 
@@ -133,7 +133,7 @@ Select your install method, then your operating system.
         2. Download `oc`, verify the checksum, extract it to `$HOME\bin`, and add that folder to your user `PATH`:
 
             ```powershell
-            $Mirror = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-5.0"
+            $Mirror = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-{{ ocp_version }}"
             New-Item -ItemType Directory -Force "$HOME\bin", "$HOME\downloads" | Out-Null
             Set-Location "$HOME\downloads"
 
@@ -175,7 +175,7 @@ Select your install method, then your operating system.
     2. Download `oc` and `openshift-install`, verify the checksums, and extract them to `~/bin`, which is on the `PATH` by default on RHEL and Fedora:
 
         ```shell
-        MIRROR=https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-5.0
+        MIRROR=https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-{{ ocp_version }}
         mkdir -p ~/bin ~/downloads && cd ~/downloads
 
         curl -LO ${MIRROR}/openshift-client-linux.tar.gz
@@ -187,7 +187,7 @@ Select your install method, then your operating system.
         tar -xzf openshift-install-linux.tar.gz -C ~/bin openshift-install
         ```
 
-        The `openshift-install` version determines the OpenShift version that gets installed. To pin a specific release instead of the latest, replace `stable-5.0` with that version, for example `5.0.1`.
+        The `openshift-install` version determines the OpenShift version that gets installed. To pin a specific release instead of the latest, replace `stable-{{ ocp_version }}` with the exact release, in the form `{{ ocp_version }}.x`.
 
     3. Verify the tools:
 
@@ -253,8 +253,8 @@ code --install-extension ms-vscode-remote.remote-ssh
 
 ## More information
 
-- [Agent-based Installer: installing a cluster with customizations](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/installing-with-agent-based-installer) — where to download the installer, and the `nmstatectl` dependency.
+- [Agent-based Installer: installing a cluster with customizations](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/installing_an_on-premise_cluster_with_the_agent-based_installer/installing-with-agent-based-installer) — where to download the installer, and the `nmstatectl` dependency.
 - [Assisted Installer: prerequisites](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/prerequisites) — what you need before starting an Assisted Installer install.
 - [Red Hat Hybrid Cloud Console: downloads](https://console.redhat.com/openshift/downloads) — all OpenShift command-line tools and your pull secret.
-- [OpenShift 5.0 clients on the Red Hat mirror](https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-5.0/) — every client and installer build, with checksums.
+- [OpenShift {{ ocp_version }} clients on the Red Hat mirror](https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-{{ ocp_version }}/) — every client and installer build, with checksums.
 - [VS Code on Linux](https://code.visualstudio.com/docs/setup/linux) — Microsoft's install instructions for other Linux distributions.

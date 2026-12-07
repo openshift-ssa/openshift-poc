@@ -33,5 +33,5 @@ If the LDAP server, OIDC issuer, or secret store uses a private CA, get the CA c
 
 ## More information
 
-- [Understanding identity provider configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/understanding-identity-provider) — the identity providers OpenShift supports and what each needs.
+- [Understanding identity provider configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/authentication_and_authorization/understanding-identity-provider) — the identity providers OpenShift supports and what each needs.
 - [MTV: VMware prerequisites](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html-single/planning_your_migration_to_red_hat_openshift_virtualization/index#ref_vmware-privileges_mtv) — the vCenter privileges and network ports MTV needs.

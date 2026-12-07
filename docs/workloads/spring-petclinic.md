@@ -168,7 +168,7 @@ oc delete project poc-petclinic
 
 ## More information
 
-- [Using build strategies](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/builds_using_buildconfig/build-strategies) — how S2I builds work, incremental builds, and build environment variables.
-- [Performing and configuring basic builds](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/builds_using_buildconfig/basic-build-operations) — starting, canceling, and viewing builds, and reading build logs.
-- [Creating applications](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/building_applications/creating-applications) — `oc new-app` from source code, images, and templates.
+- [Using build strategies](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/builds_using_buildconfig/build-strategies) — how S2I builds work, incremental builds, and build environment variables.
+- [Performing and configuring basic builds](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/builds_using_buildconfig/basic-build-operations) — starting, canceling, and viewing builds, and reading build logs.
+- [Creating applications](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/building_applications/creating-applications) — `oc new-app` from source code, images, and templates.
 - [Spring PetClinic on GitHub](https://github.com/spring-projects/spring-petclinic) — the application source, its database profiles, and configuration properties.

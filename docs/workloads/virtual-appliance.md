@@ -205,6 +205,6 @@ oc delete project poc-appliance    # deletes the VM and its disk
 
 ## More information
 
-- [Creating virtual machines](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/creating-virtual-machines) — uploading images with `virtctl` and the web console, importing from a web server or a container registry, and supported image formats.
-- [Virtualization networking](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/networking) — Linux bridge networks, exposing VMs with services, and the QEMU guest agent.
+- [Creating virtual machines](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/creating-virtual-machines) — uploading images with `virtctl` and the web console, importing from a web server or a container registry, and supported image formats.
+- [Virtualization networking](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/networking) — Linux bridge networks, exposing VMs with services, and the QEMU guest agent.
 - [Planning a migration from OVA](https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-ova_mtv) — the MTV OVA provider for OVAs exported from vSphere, with its NFS share requirements and web upload.

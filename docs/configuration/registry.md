@@ -149,11 +149,13 @@ oc get pvc -n openshift-image-registry                               # Bound (no
 
 The registry is reachable only from inside the cluster by default. To push images from your workstation, turn on the default route. It uses re-encrypt TLS.
 
+{% raw %}
 ```shell
 oc patch configs.imageregistry.operator.openshift.io cluster --type merge -p '{"spec":{"defaultRoute":true}}'
 HOST=$(oc get route default-route -n openshift-image-registry --template='{{ .spec.host }}')
 echo $HOST    # default-route-openshift-image-registry.apps.poc.ocp.example.com
 ```
+{% endraw %}
 
 Log in with a user that has a token, such as `kubeadmin` or the `admin` user from [Identity](identity.md):
 
@@ -176,7 +178,7 @@ Use `--tls-verify=false` only while the cluster uses its self-signed ingress cer
 
 ## More information
 
-- [Configuring the registry for bare metal](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/registry/setting-up-and-configuring-the-registry#configuring-registry-storage-baremetal) — management state, the 100 GiB minimum, RWO and RWX rules, and the ODF CephFS, Ceph RGW, and Multicloud Object Gateway procedures.
-- [Image Registry Operator in OpenShift Container Platform](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/registry/configuring-registry-operator) — every field in the registry configuration, including storage, replicas, routes, and rollout strategy.
-- [Accessing the registry](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/registry/accessing-the-registry) — logging in from inside the cluster, pushing and pulling images, and registry permissions.
-- [Exposing the registry](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/registry/securing-exposing-registry) — the default route, custom routes with your own certificate, and trusting the ingress certificate.
+- [Configuring the registry for bare metal](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/registry/setting-up-and-configuring-the-registry#configuring-registry-storage-baremetal) — management state, the 100 GiB minimum, RWO and RWX rules, and the ODF CephFS, Ceph RGW, and Multicloud Object Gateway procedures.
+- [Image Registry Operator in OpenShift Container Platform](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/registry/configuring-registry-operator) — every field in the registry configuration, including storage, replicas, routes, and rollout strategy.
+- [Accessing the registry](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/registry/accessing-the-registry) — logging in from inside the cluster, pushing and pulling images, and registry permissions.
+- [Exposing the registry](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/registry/securing-exposing-registry) — the default route, custom routes with your own certificate, and trusting the ingress certificate.

@@ -159,7 +159,7 @@ Ask questions that need current documentation, and ask the assistant to cite the
 
 | Prompt                                                                                       | What it shows                                     |
 | :---                                                                                         | :---                                              |
-| What are the minimum hardware requirements for an OpenShift 5.0 control plane node?          | Search and a precise answer from the install docs |
+| What are the minimum hardware requirements for an OpenShift {{ ocp_version }} control plane node?          | Search and a precise answer from the install docs |
 | How do I configure a static IP address and a bond in `agent-config.yaml`? Cite the doc page. | Fetching a full page and quoting from it          |
 | Which ports does the Agent-based Installer need between the nodes and the rendezvous host?   | Answers checked against the current release       |
 | Compare Self Node Remediation and Fence Agents Remediation for OpenShift Virtualization      | Combining several pages into one answer           |

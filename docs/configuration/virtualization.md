@@ -271,10 +271,10 @@ oc get vmi <vm_name> -n poc-vms -o jsonpath='{.status.migrationState.targetNodeA
 
 ## More information
 
-- [Installing OpenShift Virtualization](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/installing) — CPU, storage, and resource overhead requirements, and the web console install procedure.
-- [Postinstallation configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/postinstallation-configuration) — automated defaults, node placement, network setup, and the self validation checkup.
-- [Storage](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/storage) — storage profiles and the default and virt-default storage classes.
-- [Networking](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/networking) — Linux bridge NADs, OVN-Kubernetes localnet as an alternative, and attaching virtual machines to networks.
-- [Live migration](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/live-migration) — requirements, permissions, limits and timeouts, and the dedicated migration network.
-- [Getting started](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/getting-started) — installing and using `virtctl`.
-- [Creating virtual machines](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/creating-virtual-machines) — creating virtual machines from templates, instance types, and the CLI.
+- [Installing OpenShift Virtualization](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/installing) — CPU, storage, and resource overhead requirements, and the web console install procedure.
+- [Postinstallation configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/postinstallation-configuration) — automated defaults, node placement, network setup, and the self validation checkup.
+- [Storage](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/storage) — storage profiles and the default and virt-default storage classes.
+- [Networking](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/networking) — Linux bridge NADs, OVN-Kubernetes localnet as an alternative, and attaching virtual machines to networks.
+- [Live migration](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/live-migration) — requirements, permissions, limits and timeouts, and the dedicated migration network.
+- [Getting started](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/getting-started) — installing and using `virtctl`.
+- [Creating virtual machines](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/creating-virtual-machines) — creating virtual machines from templates, instance types, and the CLI.

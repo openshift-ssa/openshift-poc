@@ -49,6 +49,7 @@ Before committing, run `mkdocs build --strict` and fix every warning.
 - Downloadable files, such as Word worksheets, are static files stored next to the page that links to them. Do not generate them with scripts.
 - Every mention of the prerequisites worksheet links to the Word file, `docs/prerequisites/prerequisites.docx`.
 - When you add a page, add it to `nav` in `mkdocs.yaml` under its section.
+- Write the OpenShift version as `{{ ocp_version }}` (major and minor, such as `5.0`, set in `mkdocs.yaml`), never as a literal. Never name a specific patch release; write `{{ ocp_version }}.x` instead. Other products, such as ODF and MTV, keep their own literal versions. Wrap code that uses `{{ }}` itself, such as `oc` Go templates, in `{% raw %}` and `{% endraw %}`.
 - Prefer Markdown extensions and Material features (admonitions, content tabs, details, code annotations, Mermaid diagrams, grid cards) over custom HTML, CSS, or JavaScript.
 - Links to other sites open in a new tab automatically through `docs/assets/javascripts/external-links.js`. Write them as plain Markdown links; do not add `target` attributes.
 - Keep `README.md` up to date when setup, layout, or deployment changes.

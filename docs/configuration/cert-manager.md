@@ -379,6 +379,6 @@ curl -IsS --cacert ca.crt https://shop.apps.poc.ocp.example.com    # an HTTP res
 
 ## More information
 
-- [cert-manager Operator for Red Hat OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/cert-manager-operator-for-red-hat-openshift) — issuer types, ACME issuers, certificates for the API server, ingress, and routes, trust-manager, and monitoring.
-- [Replacing the default ingress certificate](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/configuring-certificates#replacing-default-ingress) — certificate requirements, the trusted CA config map, and renewal.
-- [Adding an API server named certificate](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/configuring-certificates#customize-certificates-api-add-named_api-server-certificates) — certificate chain order and why `api-int` must stay on the cluster CA.
+- [cert-manager Operator for Red Hat OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/security_and_compliance/cert-manager-operator-for-red-hat-openshift) — issuer types, ACME issuers, certificates for the API server, ingress, and routes, trust-manager, and monitoring.
+- [Replacing the default ingress certificate](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/security_and_compliance/configuring-certificates#replacing-default-ingress) — certificate requirements, the trusted CA config map, and renewal.
+- [Adding an API server named certificate](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/security_and_compliance/configuring-certificates#customize-certificates-api-add-named_api-server-certificates) — certificate chain order and why `api-int` must stay on the cluster CA.

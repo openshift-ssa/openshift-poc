@@ -61,7 +61,7 @@ Both options give the cluster the same thing: a registry host that serves Red Ha
     podman login --authfile $XDG_RUNTIME_DIR/containers/auth.json -u admin registry.ocp.example.com:8443
     ```
 
-    **Create the image set configuration.** Set `minVersion` and `maxVersion` to the version that `openshift-install version` reports, and list the Operators the POC uses. Find package names with `oc mirror list operators --catalog=registry.redhat.io/redhat/redhat-operator-index:v5.0 --v2`. oc-mirror v2 does not add dependencies, so also list every package an Operator depends on, such as the ODF packages below; check the Operator's documentation for its list. Also add the packages for the other Operators you install from the Configuration and Workloads pages, such as cert-manager, External Secrets, Workload Availability, and the Vertical Pod Autoscaler. Save it as `imageset-config.yaml`:
+    **Create the image set configuration.** Set `minVersion` and `maxVersion` to the version that `openshift-install version` reports, and list the Operators the POC uses. Find package names with `oc mirror list operators --catalog=registry.redhat.io/redhat/redhat-operator-index:v{{ ocp_version }} --v2`. oc-mirror v2 does not add dependencies, so also list every package an Operator depends on, such as the ODF packages below; check the Operator's documentation for its list. Also add the packages for the other Operators you install from the Configuration and Workloads pages, such as cert-manager, External Secrets, Workload Availability, and the Vertical Pod Autoscaler. Save it as `imageset-config.yaml`:
 
     ```yaml
     kind: ImageSetConfiguration
@@ -69,12 +69,12 @@ Both options give the cluster the same thing: a registry host that serves Red Ha
     mirror:
       platform:
         channels:
-          - name: stable-5.0
-            minVersion: 5.0.1
-            maxVersion: 5.0.1
+          - name: stable-{{ ocp_version }}
+            minVersion: {{ ocp_version }}.x
+            maxVersion: {{ ocp_version }}.x
         graph: true
       operators:
-        - catalog: registry.redhat.io/redhat/redhat-operator-index:v5.0
+        - catalog: registry.redhat.io/redhat/redhat-operator-index:v{{ ocp_version }}
           packages:
             - name: kubernetes-nmstate-operator
             - name: odf-operator                # ODF and its dependencies
@@ -271,7 +271,7 @@ On each node, the agent console checks that it can pull the release image. In a 
 
 !!! info "Cluster updates while disconnected"
 
-    The cluster cannot reach the Red Hat update service or release signatures. With a mirror registry, `graph: true` mirrors the update graph image and oc-mirror writes an `UpdateService` resource and the release signatures, which you use with the OpenShift Update Service Operator. Without it, update to an explicit release digest. See [Updating a cluster in a disconnected environment](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html-single/disconnected_environments/index#updating-disconnected-cluster).
+    The cluster cannot reach the Red Hat update service or release signatures. With a mirror registry, `graph: true` mirrors the update graph image and oc-mirror writes an `UpdateService` resource and the release signatures, which you use with the OpenShift Update Service Operator. Without it, update to an explicit release digest. See [Updating a cluster in a disconnected environment](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html-single/disconnected_environments/index#updating-disconnected-cluster).
 
 ## Troubleshooting
 
@@ -286,10 +286,10 @@ On each node, the agent console checks that it can pull the release image. In a 
 
 ## More information
 
-- [Mirroring images with the oc-mirror plugin v2](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html-single/disconnected_environments/index#about-installing-oc-mirror-v2) — image set configuration, mirror-to-disk and disk-to-mirror workflows, and the generated cluster resources.
-- [Mirror registry for Red Hat OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html-single/disconnected_environments/index#installing-mirroring-creating-registry) — requirements, install flags, and limits of the included registry.
-- [Understanding disconnected installation mirroring](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/understanding-disconnected-installation-mirroring) — how the Agent-based Installer uses mirrored images and the registry CA.
-- [Configuring image registry repository mirroring](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html-single/disconnected_environments/index#images-configuration-registry-mirror_updating-disconnected-cluster) — `ImageDigestMirrorSet` and `ImageTagMirrorSet` fields and behavior.
-- [Disabling the default software catalog sources](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html-single/disconnected_environments/index#olm-restricted-networks-operatorhub_olm-restricted-networks) — using only mirrored catalogs.
+- [Mirroring images with the oc-mirror plugin v2](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html-single/disconnected_environments/index#about-installing-oc-mirror-v2) — image set configuration, mirror-to-disk and disk-to-mirror workflows, and the generated cluster resources.
+- [Mirror registry for Red Hat OpenShift](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html-single/disconnected_environments/index#installing-mirroring-creating-registry) — requirements, install flags, and limits of the included registry.
+- [Understanding disconnected installation mirroring](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/installing_an_on-premise_cluster_with_the_agent-based_installer/understanding-disconnected-installation-mirroring) — how the Agent-based Installer uses mirrored images and the registry CA.
+- [Configuring image registry repository mirroring](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html-single/disconnected_environments/index#images-configuration-registry-mirror_updating-disconnected-cluster) — `ImageDigestMirrorSet` and `ImageTagMirrorSet` fields and behavior.
+- [Disabling the default software catalog sources](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html-single/disconnected_environments/index#olm-restricted-networks-operatorhub_olm-restricted-networks) — using only mirrored catalogs.
 - [Artifactory: Docker repositories](https://docs.jfrog.com/artifactory/docs/docker-repositories) — vendor guide to creating remote Docker repositories and the repository path method.
 - [Nexus: proxy repository for Docker](https://help.sonatype.com/en/proxy-repository-for-docker.html) — vendor guide to Docker proxy repositories and connector ports.

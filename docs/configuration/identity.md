@@ -372,8 +372,8 @@ oc auth can-i '*' '*' --all-namespaces                  # yes for a cluster admi
 
 ## More information
 
-- [Understanding identity provider configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/understanding-identity-provider) — supported identity providers, mapping methods, and identity provider parameters.
-- [Configuring identity providers](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/configuring-identity-providers) — every field of the HTPasswd, LDAP, OIDC, GitHub, and other identity providers, and the web console steps.
-- [Syncing LDAP groups](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/ldap-syncing) — RFC 2307, Active Directory, and augmented Active Directory sync files, nested groups, pruning, and the cron job.
-- [Using RBAC to define and apply permissions](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/using-rbac) — default cluster roles and binding roles to users and groups.
-- [Removing the kubeadmin user](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/removing-kubeadmin) — when and how to remove `kubeadmin`.
+- [Understanding identity provider configuration](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/authentication_and_authorization/understanding-identity-provider) — supported identity providers, mapping methods, and identity provider parameters.
+- [Configuring identity providers](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/authentication_and_authorization/configuring-identity-providers) — every field of the HTPasswd, LDAP, OIDC, GitHub, and other identity providers, and the web console steps.
+- [Syncing LDAP groups](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/authentication_and_authorization/ldap-syncing) — RFC 2307, Active Directory, and augmented Active Directory sync files, nested groups, pruning, and the cron job.
+- [Using RBAC to define and apply permissions](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/authentication_and_authorization/using-rbac) — default cluster roles and binding roles to users and groups.
+- [Removing the kubeadmin user](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/authentication_and_authorization/removing-kubeadmin) — when and how to remove `kubeadmin`.

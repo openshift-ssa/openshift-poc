@@ -7,6 +7,7 @@ repo_url: https://github.com/openshift-ssa/openshift-poc
 
 extra:
   generator: false
+  ocp_version: "5.0"
 
 theme:
   name: material
@@ -83,6 +84,9 @@ markdown_extensions:
 
 plugins:
   - search
+  - macros:
+      on_undefined: strict
+      on_error_fail: true
   - redirects:
       redirect_maps:
         home.md: index.md

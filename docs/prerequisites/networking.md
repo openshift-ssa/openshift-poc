@@ -99,7 +99,7 @@ With VIPs, all control plane nodes and both VIPs must be in the same subnet and 
 
     !!! info "Node-to-node ports, if traffic between nodes is filtered"
 
-        The [network flow matrix](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installation_configuration/configuring-firewall) has the complete list.
+        The [network flow matrix](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/installation_configuration/configuring-firewall) has the complete list.
 
         | Port        | Protocol | Between                    | Purpose                                    |
         | :---        | :---     | :---                       | :---                                       |
@@ -215,8 +215,8 @@ openssl s_client -connect quay.io:443 </dev/null 2>/dev/null | openssl x509 -noo
 ## More information
 
 - [Assisted Installer: networking requirements](https://docs.redhat.com/en/documentation/assisted_installer_for_openshift_container_platform/2026/html/installing_openshift_container_platform_with_the_assisted_installer/prerequisites) — ports, DNS records, and example BIND zone files for Assisted Installer clusters.
-- [Agent-based Installer: preparing to install](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer) — rendezvous host ports, static network configuration, and supported platforms.
-- [CIDR range definitions](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking_overview/cidr-range-definitions) — default and reserved internal network ranges and how they must not overlap.
-- [Configuring your firewall](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/installation_configuration/configuring-firewall) — the full list of URLs the cluster needs for installation, updates, and Telemetry.
-- [Configuring the cluster-wide proxy](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/configuring_network_settings/enable-cluster-wide-proxy) — proxy settings, `noProxy` behavior, and trust bundles.
+- [Agent-based Installer: preparing to install](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/installing_an_on-premise_cluster_with_the_agent-based_installer/preparing-to-install-with-agent-based-installer) — rendezvous host ports, static network configuration, and supported platforms.
+- [CIDR range definitions](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/networking_overview/cidr-range-definitions) — default and reserved internal network ranges and how they must not overlap.
+- [Configuring your firewall](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/installation_configuration/configuring-firewall) — the full list of URLs the cluster needs for installation, updates, and Telemetry.
+- [Configuring the cluster-wide proxy](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/configuring_network_settings/enable-cluster-wide-proxy) — proxy settings, `noProxy` behavior, and trust bundles.
 - [Red Hat OpenShift Network Calculator](https://access.redhat.com/labs/ocpnc/) — helps size pod and service networks before install.

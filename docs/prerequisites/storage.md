@@ -10,7 +10,7 @@ Decide where the cluster's persistent storage comes from and gather the details 
 | Portworx                                | Worker [secondary disks](hardware.md#cluster-node-sizing) | You already use or plan to evaluate Portworx                                          |
 | External array with a vendor CSI driver | An existing SAN or NAS array                              | The array is already in place and the vendor has a certified driver for OpenShift 5   |
 
-Both SDS options need the extra worker CPU and memory listed on the [Hardware](hardware.md) page. For an external array, confirm with the vendor that their CSI driver or Operator is certified for OpenShift 5.0 and supports the array firmware.
+Both SDS options need the extra worker CPU and memory listed on the [Hardware](hardware.md) page. For an external array, confirm with the vendor that their CSI driver or Operator is certified for OpenShift {{ ocp_version }} and supports the array firmware.
 
 ## Storage requirements
 
@@ -35,7 +35,7 @@ Skip this section if you use ODF or Portworx.
 
 | Question                                                  | Why it matters                                                                  |
 | :---                                                      | :---                                                                            |
-| Array model and firmware version                          | Must match the vendor's CSI support matrix for OpenShift 5.0                    |
+| Array model and firmware version                          | Must match the vendor's CSI support matrix for OpenShift {{ ocp_version }}                    |
 | Protocol: Fibre Channel, iSCSI, NVMe/TCP, NVMe/FC, or NFS | Decides cabling, network, and node configuration                                |
 | Management API endpoint and an account for the CSI driver | The CSI driver creates and deletes volumes through the array API                |
 | RWX support                                               | Needed for the registry with 2 replicas and for virtual machine live migration  |
@@ -99,13 +99,13 @@ The install pages show how to test the control plane disks after the install.
 
 ## More information
 
-- [Understanding persistent storage](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/storage/understanding-persistent-storage) — persistent volumes, claims, access modes, and volume modes.
-- [Using Container Storage Interface (CSI)](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/storage/using-container-storage-interface-csi) — how CSI drivers work in OpenShift and which drivers ship with it.
-- [Setting up and configuring the registry](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/registry/setting-up-and-configuring-the-registry) — registry storage requirements for bare metal, including RWX and RWO rules.
+- [Understanding persistent storage](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/storage/understanding-persistent-storage) — persistent volumes, claims, access modes, and volume modes.
+- [Using Container Storage Interface (CSI)](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/storage/using-container-storage-interface-csi) — how CSI drivers work in OpenShift and which drivers ship with it.
+- [Setting up and configuring the registry](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/registry/setting-up-and-configuring-the-registry) — registry storage requirements for bare metal, including RWX and RWO rules.
 - [Storing and recording data for core platform monitoring](https://docs.redhat.com/en/documentation/monitoring_stack_for_red_hat_openshift/5.0/html/configuring_core_platform_monitoring/storing-and-recording-data) — persistent storage prerequisites and retention settings for Prometheus and Alertmanager.
 - [Verifying cluster prerequisites for logging](https://docs.redhat.com/en/documentation/red_hat_openshift_logging/6.4/html/installing_logging/verifying-cluster-prerequisites) — the block and object storage Loki needs, and the required S3 permissions.
 - [Configuring object storage for LokiStack](https://docs.redhat.com/en/documentation/red_hat_openshift_logging/6.4/html/installing_logging/configuring-storage-for-lokistack) — supported object storage backends and CA bundle requirements.
-- [OpenShift Virtualization storage](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/storage) — storage features and recommended storage classes for virtual machines.
-- [Recommended etcd practices](https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/etcd/etcd-practices) — disk and network latency targets, and how to test disks.
+- [OpenShift Virtualization storage](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/virtualization/storage) — storage features and recommended storage classes for virtual machines.
+- [Recommended etcd practices](https://docs.redhat.com/en/documentation/openshift_container_platform/{{ ocp_version }}/html/etcd/etcd-practices) — disk and network latency targets, and how to test disks.
 - [ODF: infrastructure requirements](https://docs.redhat.com/en/documentation/red_hat_openshift_data_foundation/5.0/html/planning_your_deployment/infrastructure-requirements_rhodf) — CPU, memory, and disk requirements for ODF nodes.
 - [Red Hat Ecosystem Catalog](https://catalog.redhat.com/) — find certified CSI drivers and Operators for your storage array.
