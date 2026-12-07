@@ -1,0 +1,2687 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Prerequisites, installation, configuration, operations, and workloads for Red Hat OpenShift 5.">
+      
+      
+      
+        <link rel="canonical" href="https://openshift-ssa.github.io/openshift-poc/configuration/mtv/">
+      
+      
+        <link rel="prev" href="../virtualization/">
+      
+      
+        <link rel="next" href="../../operations/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Migration Toolkit for Virtualization - OpenShift POC documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Red+Hat+Text:300,300i,400,400i,700,700i%7CRed+Hat+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Red Hat Text";--md-code-font:"Red Hat Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#migration-toolkit-for-virtualization" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenShift POC documentation" class="md-header__button md-logo" aria-label="OpenShift POC documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenShift POC documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Migration Toolkit for Virtualization
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/openshift-ssa/openshift-poc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    openshift-ssa/openshift-poc
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../prerequisites/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Prerequisites
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Configuration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../workloads/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Workloads
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenShift POC documentation" class="md-nav__button md-logo" aria-label="OpenShift POC documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    OpenShift POC documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/openshift-ssa/openshift-poc" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    openshift-ssa/openshift-poc
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../prerequisites/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prerequisites
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prerequisites/hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prerequisites/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prerequisites/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prerequisites/integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prerequisites/installation-host/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation host
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../installation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/assisted-installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assisted Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/agent-based-installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent-based Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/disconnected/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disconnected install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mandatory configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mandatory configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../registry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workload-availability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workload availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Additional configuration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Additional configuration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift MCP server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cert-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certificate management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Secrets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Virtualization
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OpenShift Virtualization
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../virtualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenShift Virtualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Toolkit for Virtualization
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Toolkit for Virtualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-install-the-mtv-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Install the MTV Operator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-create-the-forkliftcontroller-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Create the ForkliftController instance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-add-the-vsphere-source-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Add the vSphere source provider
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-choose-a-disk-copy-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Choose a disk copy method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Choose a disk copy method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-up-storage-copy-offload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up storage copy offload
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-create-the-network-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Create the network map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-create-the-storage-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Create the storage map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More information
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../operations/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/cluster-upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster update
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/add-worker-node/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a worker node
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/node-failure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Node failure simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../workloads/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workloads
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workloads
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/web-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy a web server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/spring-petclinic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy Spring PetClinic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/vm-web-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy a VM with a web server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/virtual-appliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy a virtual appliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/microsegmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Microsegmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workloads/autoscaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pod autoscaling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-install-the-mtv-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Install the MTV Operator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-create-the-forkliftcontroller-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Create the ForkliftController instance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-add-the-vsphere-source-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Add the vSphere source provider
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-choose-a-disk-copy-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Choose a disk copy method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Choose a disk copy method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#set-up-storage-copy-offload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up storage copy offload
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-create-the-network-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Create the network map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-create-the-storage-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Create the storage map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Verify
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#more-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        More information
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../virtualization/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    OpenShift Virtualization
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="migration-toolkit-for-virtualization">Migration Toolkit for Virtualization<a class="headerlink" href="#migration-toolkit-for-virtualization" title="Permanent link">&para;</a></h1>
+<p>Migration Toolkit for Virtualization (MTV) moves virtual machines from VMware vSphere and other platforms to OpenShift Virtualization. This page installs MTV 5.0, connects it to vCenter, and creates the network and storage maps that migration plans use. To create and run migration plans, see <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/migrating_your_virtual_machines_to_red_hat_openshift_virtualization/assembly_migrating-from-vmware_mtv">Migrating from VMware vSphere</a>.</p>
+<h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
+<ul>
+<li>You are logged in to the web console and with <code>oc</code> as a user with the <code>cluster-admin</code> role.</li>
+<li>OpenShift Virtualization is installed, and the VM network on VLAN 100 exists. See <a href="../virtualization/">OpenShift Virtualization</a>.</li>
+<li>A default storage class exists. See <a href="../storage/">Storage</a>.</li>
+<li>
+<p>The firewall lets the OpenShift nodes reach vCenter and the ESXi hosts that run the source VMs. See <a href="../../prerequisites/integrations/#firewall-rules">Firewall rules</a> on the Integrations prerequisites page.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Port</th>
+<th style="text-align: left;">Protocol</th>
+<th style="text-align: left;">From</th>
+<th style="text-align: left;">To</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">443</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">OpenShift nodes</td>
+<td style="text-align: left;">vCenter</td>
+<td style="text-align: left;">Provider inventory, disk transfer login</td>
+</tr>
+<tr>
+<td style="text-align: left;">443</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">OpenShift nodes</td>
+<td style="text-align: left;">ESXi hosts</td>
+<td style="text-align: left;">Disk transfer authentication</td>
+</tr>
+<tr>
+<td style="text-align: left;">902</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">OpenShift nodes</td>
+<td style="text-align: left;">ESXi hosts</td>
+<td style="text-align: left;">Disk transfer data copy</td>
+</tr>
+<tr>
+<td style="text-align: left;">22</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">OpenShift nodes</td>
+<td style="text-align: left;">ESXi hosts</td>
+<td style="text-align: left;">Storage copy offload, SSH clone method</td>
+</tr>
+<tr>
+<td style="text-align: left;">443</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">OpenShift nodes</td>
+<td style="text-align: left;">Storage array management</td>
+<td style="text-align: left;">Storage copy offload, array API. Check the vendor's port</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>vCenter runs vSphere 6.5 or later.</p>
+</li>
+<li>You have the vCenter URL and user, and the port groups and datastores to map, from the <strong>Migration source (vCenter)</strong> table of the <a href="../../prerequisites/prerequisites.docx">prerequisites worksheet</a>.</li>
+<li>You have a vCenter user, such as <code>mtv@vsphere.local</code>, with a role that has the <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html-single/planning_your_migration_to_red_hat_openshift_virtualization/index#ref_vmware-privileges_mtv">minimum MTV privileges</a> on the data center, propagated to child objects.</li>
+</ul>
+<h2 id="1-install-the-mtv-operator">1. Install the MTV Operator<a class="headerlink" href="#1-install-the-mtv-operator" title="Permanent link">&para;</a></h2>
+<p>In the web console:</p>
+<ol>
+<li>Go to <strong>Ecosystem</strong> &gt; <strong>Software Catalog</strong>.</li>
+<li>Search for <code>mtv-operator</code> and click <strong>Migration Toolkit for Virtualization Operator</strong>.</li>
+<li>Click <strong>Install</strong>, keep the default settings, and click <strong>Install</strong> again. The Operator installs into the <code>openshift-mtv</code> project.</li>
+</ol>
+<h2 id="2-create-the-forkliftcontroller-instance">2. Create the ForkliftController instance<a class="headerlink" href="#2-create-the-forkliftcontroller-instance" title="Permanent link">&para;</a></h2>
+<p>The <code>ForkliftController</code> starts the MTV controller, API, validation, and console plugin pods.</p>
+<ol>
+<li>When the <strong>Create ForkliftController</strong> button becomes active, click it.</li>
+<li>Keep the default settings and click <strong>Create</strong>.</li>
+<li>When the console prompts you to reload the page, reload it. <strong>Migration for Virtualization</strong> appears in the navigation.</li>
+</ol>
+<p>Confirm that the Operator and its pods are running:</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>oc<span class="w"> </span>get<span class="w"> </span>csv<span class="w"> </span>-n<span class="w"> </span>openshift-mtv<span class="w">                   </span><span class="c1"># mtv-operator shows Succeeded</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>oc<span class="w"> </span>get<span class="w"> </span>forkliftcontroller<span class="w"> </span>-n<span class="w"> </span>openshift-mtv
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>oc<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>openshift-mtv<span class="w">                  </span><span class="c1"># forklift-* pods Running</span>
+</span></code></pre></div>
+<p>The local cluster is already available as a destination provider named <code>host</code> in <code>openshift-mtv</code>. You do not need to add it.</p>
+<h2 id="3-add-the-vsphere-source-provider">3. Add the vSphere source provider<a class="headerlink" href="#3-add-the-vsphere-source-provider" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Go to <strong>Migration for Virtualization</strong> &gt; <strong>Providers</strong>.</li>
+<li>Click <strong>Create Provider</strong>, select the <code>openshift-mtv</code> project, and click <strong>VMware</strong>.</li>
+<li>Fill in the fields below and click <strong>Create provider</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Provider resource name</td>
+<td style="text-align: left;"><code>vcenter</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Endpoint type</td>
+<td style="text-align: left;"><strong>vCenter</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">URL</td>
+<td style="text-align: left;"><code>https://vcenter.example.com/sdk</code>. If you use a CA certificate, the host name must match it</td>
+</tr>
+<tr>
+<td style="text-align: left;">Username</td>
+<td style="text-align: left;">The vCenter user, such as <code>mtv@vsphere.local</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Password</td>
+<td style="text-align: left;">The vCenter user's password</td>
+</tr>
+<tr>
+<td style="text-align: left;">CA certificate</td>
+<td style="text-align: left;">Upload the vCenter CA, or click <strong>Fetch certificate from URL</strong>. Leave empty to use the system CA</td>
+</tr>
+<tr>
+<td style="text-align: left;">Skip certificate validation</td>
+<td style="text-align: left;">Turn on only for a quick test against a self-signed vCenter</td>
+</tr>
+<tr>
+<td style="text-align: left;">SDK acceleration</td>
+<td style="text-align: left;">Select the option to skip SDK acceleration. This POC copies disks with network copy or storage copy offload</td>
+</tr>
+</tbody>
+</table>
+<p>The provider can take a few minutes to reach <strong>Ready</strong>.</p>
+<div class="admonition info">
+<p class="admonition-title">Use a dedicated migration network</p>
+<p>By default, disks are copied over the ESXi management network. To use a faster network, click the number in the <strong>Hosts</strong> column of the provider, select hosts, click <strong>Select migration network</strong>, and enter the network and ESXi admin credentials. The network needs at least 10 Gbps, and a non-default MTU must match the OpenShift transfer network. See <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html-single/planning_your_migration_to_red_hat_openshift_virtualization/index#proc_selecting-migration-network-for-vmware-source-provider_vmware">Selecting a migration network for a VMware source provider</a>.</p>
+</div>
+<h2 id="4-choose-a-disk-copy-method">4. Choose a disk copy method<a class="headerlink" href="#4-choose-a-disk-copy-method" title="Permanent link">&para;</a></h2>
+<p>For cold migration, MTV copies disks in one of two ways:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Network copy (default)</td>
+<td style="text-align: left;">Any VM that is not on vSAN. Nothing extra to set up, but slower than storage copy offload</td>
+</tr>
+<tr>
+<td style="text-align: left;">Storage copy offload (XCOPY)</td>
+<td style="text-align: left;">The VMs are on an iSCSI or Fibre Channel datastore on a supported array, and the cluster uses the same array through its CSI driver</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Network copy:</strong> MTV copies the disks from vSphere over the network and converts them with <code>virt-v2v</code>. The VMs are powered off for the whole copy, so test with small VMs, or plan a longer downtime for large ones.</li>
+<li><strong>Storage copy offload:</strong> the ESXi host tells the array to clone each disk to a new OpenShift volume on the same array, so no disk data crosses the network. The supported arrays are Hitachi Vantara, NetApp ONTAP, Pure Storage FlashArray, Dell PowerMax, PowerFlex, and PowerStore, HPE 3PAR and Primera, Infinidat InfiniBox, and IBM FlashSystem. The target is the array's storage class, not OpenShift Data Foundation. Storage copy offload also supports warm migration. Warm migration needs changed block tracking (CBT) on each source VM and each VM disk, snapshot management privileges for the vCenter user, and a disk transfer component outside this POC's scope.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Out of scope for this POC</p>
+<p>Plan cold migrations only. Leave out warm migration, VMs on vSAN datastores, and Deep Inspection: they need a disk transfer component that this POC does not use.</p>
+</div>
+<h3 id="set-up-storage-copy-offload">Set up storage copy offload<a class="headerlink" href="#set-up-storage-copy-offload" title="Permanent link">&para;</a></h3>
+<p>Skip this if you use network copy only. Do it before you create the storage map. You need the array's CSI driver installed and its storage class working, a vCenter user with a <code>StorageOffloader</code> role, and SSH access to the ESXi hosts. Follow <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-vmware_mtv#con_about-storage-copy-offload_vmware">Migrating VMware virtual machines by using storage copy offload</a> for the details of each step:</p>
+<ol>
+<li>
+<p>Turn on the feature:</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>oc<span class="w"> </span>patch<span class="w"> </span>forkliftcontrollers.forklift.konveyor.io<span class="w"> </span>forklift-controller<span class="w"> </span>-n<span class="w"> </span>openshift-mtv<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>--type<span class="w"> </span>merge<span class="w"> </span>-p<span class="w"> </span><span class="s1">'{"spec": {"feature_copy_offload": "true"}}'</span>
+</span></code></pre></div>
+</li>
+<li>
+<p>Set up the SSH clone method, the recommended one, so that MTV can run <code>vmkfstools</code> on the ESXi hosts.</p>
+</li>
+<li>Create a <code>Secret</code> in <code>openshift-mtv</code> with the array API credentials. The keys depend on the vendor.</li>
+<li>In the storage map in step 6, set <strong>Offload plugin</strong> to <strong>vSphere XCOPY</strong>, and select the storage secret and the storage product.</li>
+</ol>
+<p>Delete existing snapshots of the VMs before you migrate them. With snapshots, the copy falls back to a slower software clone. A migration plan must use offload for every storage mapping or for none.</p>
+<h2 id="5-create-the-network-map">5. Create the network map<a class="headerlink" href="#5-create-the-network-map" title="Permanent link">&para;</a></h2>
+<p>A network map connects each source vSphere network to a network on the cluster. Create it once, and reuse it in migration plans.</p>
+<ol>
+<li>Go to <strong>Migration for Virtualization</strong> &gt; <strong>Network maps</strong>.</li>
+<li>Click <strong>Create network map</strong> &gt; <strong>Create with form</strong>.</li>
+<li>Fill in the fields below, click <strong>Add mapping</strong> for each extra source network, and click <strong>Create</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Network map name</td>
+<td style="text-align: left;"><code>vcenter-network-map</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Project</td>
+<td style="text-align: left;"><code>openshift-mtv</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Source provider</td>
+<td style="text-align: left;"><code>vcenter</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Target provider</td>
+<td style="text-align: left;"><code>host</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Source network</td>
+<td style="text-align: left;">A vSphere port group, such as <code>VM Network</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Target network</td>
+<td style="text-align: left;">The VLAN 100 NAD from <a href="../virtualization/">OpenShift Virtualization</a>, such as <code>poc-vms/vlan100</code>, or the <strong>Pod network</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>VLAN 100 NAD:</strong> MTV preserves VM MAC addresses, so VMs that land on the same VLAN keep their network identity. Use this for most POC VMs.</li>
+<li><strong>Pod network:</strong> VMs get a cluster-internal address. Use this only for VMs that do not need to keep their IP address.</li>
+</ul>
+<p>A NAD works only for VMs in its own project, so use <code>poc-vms</code> as the target namespace in migration plans, or create the NAD in the target namespace.</p>
+<h2 id="6-create-the-storage-map">6. Create the storage map<a class="headerlink" href="#6-create-the-storage-map" title="Permanent link">&para;</a></h2>
+<p>A storage map sends the disks from each source datastore to a storage class.</p>
+<ol>
+<li>Go to <strong>Migration for Virtualization</strong> &gt; <strong>Storage maps</strong>.</li>
+<li>Click <strong>Create storage map</strong> &gt; <strong>Create with form</strong>.</li>
+<li>Fill in the fields below, click <strong>Add mapping</strong> for each extra datastore, and click <strong>Create</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Storage map name</td>
+<td style="text-align: left;"><code>vcenter-storage-map</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Project</td>
+<td style="text-align: left;"><code>openshift-mtv</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Source provider</td>
+<td style="text-align: left;"><code>vcenter</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Target provider</td>
+<td style="text-align: left;"><code>host</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Source storage</td>
+<td style="text-align: left;">A datastore that holds the source VMs</td>
+</tr>
+<tr>
+<td style="text-align: left;">Target storage</td>
+<td style="text-align: left;">The virtualization default storage class from <a href="../virtualization/">OpenShift Virtualization</a>, such as <code>ocs-storagecluster-ceph-rbd-virtualization</code>. For storage copy offload, the storage class of the array that holds the datastore</td>
+</tr>
+<tr>
+<td style="text-align: left;">Access mode (Advanced options)</td>
+<td style="text-align: left;"><strong>ReadWriteMany</strong> if the storage class supports it, so migrated VMs can live migrate. The default is ReadWriteOnce</td>
+</tr>
+<tr>
+<td style="text-align: left;">Offload options (Advanced options)</td>
+<td style="text-align: left;">Storage copy offload only: <strong>Offload plugin</strong> <strong>vSphere XCOPY</strong>, the array storage secret, and the storage product. Leave empty for network copy</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Other source providers</p>
+<p>MTV also migrates from these platforms. Each has its own prerequisites and provider form:</p>
+<ul>
+<li><strong>Red Hat Virtualization</strong> 4.4 SP1 or later. See <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-rhv_mtv">Planning a migration from Red Hat Virtualization</a>.</li>
+<li><strong>OpenStack</strong> 16.1 or later. See <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-osp_mtv">Planning a migration from OpenStack</a>.</li>
+<li><strong>OVA files</strong> exported from vSphere, on an NFS share. See <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-ova_mtv">Planning a migration from OVA</a>.</li>
+<li><strong>Microsoft Hyper-V</strong> on Windows Server 2019 or later. See <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-hyperv_mtv">Planning a migration from Microsoft Hyper-V</a>.</li>
+<li><strong>Another OpenShift Virtualization cluster</strong>, including live migration between clusters. See <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-cnv_mtv">Planning a migration from OpenShift Virtualization</a>.</li>
+<li><strong>Amazon EC2</strong> (Technology Preview). See <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-aws_mtv">Planning a migration from AWS EC2</a>.</li>
+<li><strong>Nutanix</strong> (Technology Preview). See the <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/release_notes/ref_rn-5-0_release-notes">MTV 5.0 release notes</a>.</li>
+</ul>
+</div>
+<h2 id="7-verify">7. Verify<a class="headerlink" href="#7-verify" title="Permanent link">&para;</a></h2>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>oc<span class="w"> </span>get<span class="w"> </span>forkliftcontroller<span class="w"> </span>-n<span class="w"> </span>openshift-mtv
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>oc<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-n<span class="w"> </span>openshift-mtv<span class="w">                     </span><span class="c1"># all pods Running</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>oc<span class="w"> </span>get<span class="w"> </span>providers<span class="w"> </span>-n<span class="w"> </span>openshift-mtv<span class="w">                </span><span class="c1"># host and vcenter both Ready</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>oc<span class="w"> </span>get<span class="w"> </span>networkmaps,storagemaps<span class="w"> </span>-n<span class="w"> </span>openshift-mtv
+</span></code></pre></div>
+<p>In the console, <strong>Migration for Virtualization</strong> &gt; <strong>Providers</strong> shows both providers as <strong>Ready</strong>, and the <code>vcenter</code> provider lists your hosts and VMs.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Migration for Virtualization</strong> is not in the console</td>
+<td style="text-align: left;">Reload the page. Check that the <code>forklift-ui-plugin</code> pod is running with <code>oc get pods -n openshift-mtv</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">No <code>forklift-*</code> pods except the Operator</td>
+<td style="text-align: left;">The <code>ForkliftController</code> was not created. Create it from the Operator page</td>
+</tr>
+<tr>
+<td style="text-align: left;">The vSphere provider stays not ready</td>
+<td style="text-align: left;">Open the provider and read its conditions. Check that the URL ends in <code>/sdk</code>, the credentials are correct, and port 443 to vCenter is open</td>
+</tr>
+<tr>
+<td style="text-align: left;">The provider shows a certificate error</td>
+<td style="text-align: left;">The URL host name does not match the vCenter certificate, or the CA is missing. Upload the CA, or fetch it from the URL</td>
+</tr>
+<tr>
+<td style="text-align: left;">The provider is ready but lists no VMs</td>
+<td style="text-align: left;">The vCenter user's role is missing privileges, or was not propagated to child objects</td>
+</tr>
+<tr>
+<td style="text-align: left;">The VLAN 100 network is not in the target list</td>
+<td style="text-align: left;">The network attachment definition is missing or in another project. See <a href="../virtualization/">OpenShift Virtualization</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">A storage copy offload migration is slow, or the plan fails</td>
+<td style="text-align: left;">The VM has snapshots, the array is not on the supported list, or the plan mixes offload and non-offload mappings. See <a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/migrating_your_virtual_machines_to_red_hat_openshift_virtualization/assembly_troubleshooting-migration_mtv#ref_troubleshooting-storage-copy-offload_mtv">Troubleshooting storage copy offload</a></td>
+</tr>
+</tbody>
+</table>
+<p>To collect data for a support case, run the MTV must-gather:</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>oc<span class="w"> </span>adm<span class="w"> </span>must-gather<span class="w"> </span>--image<span class="o">=</span>registry.redhat.io/migration-toolkit-virtualization/mtv-must-gather-rhel8:latest
+</span></code></pre></div>
+<h2 id="more-information">More information<a class="headerlink" href="#more-information" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_installing-mtv-operator_mtv">Installing and configuring the MTV Operator</a> — web console and CLI installs, and every <code>ForkliftController</code> parameter.</li>
+<li><a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html-single/planning_your_migration_to_red_hat_openshift_virtualization/index#ref_compatibility-guidelines_mtv">Software compatibility guidelines</a> — supported OpenShift, OpenShift Virtualization, and source platform versions for MTV 5.0.</li>
+<li><a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html-single/planning_your_migration_to_red_hat_openshift_virtualization/index#ref_ports_mtv">Ports</a> — firewall ports for every source platform.</li>
+<li><a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_provider-specific-requirements-for-migration_mtv">VMware prerequisites</a> — source VM requirements, the full privilege list, and creating a vCenter role.</li>
+<li><a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-vmware_mtv">Planning a migration from VMware vSphere</a> — adding providers, network and storage maps, migration networks, and creating migration plans.</li>
+<li><a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_planning-migration-vmware_mtv#con_about-storage-copy-offload_vmware">Migrating VMware virtual machines by using storage copy offload</a> — supported arrays, the SSH and VIB clone methods, vendor secret keys, and the offload storage map.</li>
+<li><a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/planning_your_migration_to_red_hat_openshift_virtualization/assembly_mapping-networks-storage_mtv">Mapping networks and storage in migration plans</a> — ownerless and plan-specific maps, and static IP options per vNIC.</li>
+<li><a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/migrating_your_virtual_machines_to_red_hat_openshift_virtualization/assembly_troubleshooting-migration_mtv">Troubleshooting migration</a> — logs, error messages, and the must-gather tool.</li>
+<li><a href="https://docs.redhat.com/en/documentation/migration_toolkit_for_virtualization/5.0/html/release_notes">MTV 5.0 release notes</a> — new features, known issues, and fixed issues.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../virtualization/" class="md-footer__link md-footer__link--prev" aria-label="Previous: OpenShift Virtualization">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                OpenShift Virtualization
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../operations/" class="md-footer__link md-footer__link--next" aria-label="Next: Operations">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Operations
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.indexes", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/external-links.js"></script>
+      
+    
+  </body>
+</html>
